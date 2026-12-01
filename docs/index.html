@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumi · your little desk pet</title>
+<meta name="description" content="Lumi is a cute pixel desk pet for Windows that wanders your screen, checks on your mood, reminds you to drink water, plays mini games and keeps you company. Works fully offline.">
+<link rel="icon" href="img/lumi.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F8FF; --card:#FFFFFF; --ink:#22324A; --soft:#5B6B85; --blue:#3F7CC9; --blue2:#5E9EEB; --sky:#D5E8FF;
+  --cream:#FFFBF3; --line:#DCE6F5; --pink:#FF8FB1; --shadow:0 10px 30px rgba(40,70,120,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#121A28; --card:#1B2536; --ink:#E8EEF8; --soft:#A8B5CA; --blue:#7FB2F0; --blue2:#5E9EEB; --sky:#22324A; --cream:#1F2A3C; --line:#2C3A52; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+:root[data-theme="dark"]{ --bg:#121A28; --card:#1B2536; --ink:#E8EEF8; --soft:#A8B5CA; --blue:#7FB2F0; --blue2:#5E9EEB; --sky:#22324A; --cream:#1F2A3C; --line:#2C3A52; --shadow:0 10px 30px rgba(0,0,0,.35); }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--blue)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+nav .logo{font-weight:900;font-size:1.35rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+nav .logo img{width:30px;height:30px;image-rendering:pixelated}
+nav .links{margin-left:auto;display:flex;gap:18px;font-weight:700}
+nav .links a{text-decoration:none;color:var(--soft)}
+nav .links a:hover{color:var(--blue)}
+@media (max-width:720px){nav .links a:not(.dl){display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:800;padding:12px 22px;border-radius:999px;text-decoration:none;box-shadow:0 6px 0 #2D5E9F;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--blue);box-shadow:none;border:2px solid var(--blue)}
+nav .btn{padding:8px 16px;box-shadow:none;color:#fff}
+.hero{padding:64px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:0 0 14px;font-weight:900}
+.hero h1 span{color:var(--blue)}
+.hero p.lead{font-size:1.2rem;color:var(--soft);margin:0 0 26px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero small{display:block;margin-top:14px;color:var(--soft)}
+.pair{display:flex;justify-content:center;gap:10px}
+.pair figure{margin:0;background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:10px;width:48%}
+.pair figcaption{text-align:center;font-weight:800;color:var(--soft);padding-bottom:6px}
+.pix{image-rendering:pixelated}
+section{padding:56px 0}
+section h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:0 0 6px;font-weight:900}
+section .sub{color:var(--soft);margin:0 0 28px;font-size:1.08rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card .shot{background:linear-gradient(160deg,#2A3B5C,#3A5684);padding:8px}
+.card .shot img{margin:0 auto;max-height:260px}
+.card .txt{padding:14px 16px 16px}
+.card h3{margin:0 0 4px;font-size:1.08rem;font-weight:800}
+.card p{margin:0;color:var(--soft);font-size:.95rem}
+.alt{background:var(--card)}
+.alt .card{background:var(--bg)}
+.wide{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.wide .shot{background:var(--sky);padding:16px}
+.wide .shot img{max-height:420px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pill{background:var(--sky);color:var(--ink);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.92rem}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;background:var(--blue);color:#fff;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.step h3{margin:6px 0 6px}
+.step p{margin:0;color:var(--soft)}
+.privacy{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.privacy div{background:var(--cream);border:2px solid var(--line);border-radius:18px;padding:16px}
+.privacy b{display:block;margin-bottom:4px}
+kbd{background:var(--sky);border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:800;font-size:.9em}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+td,th{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--sky)}
+.tablewrap{overflow-x:auto}
+footer{padding:40px 0;text-align:center;color:var(--soft)}
+.cta-band{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-radius:28px;padding:40px 24px;text-align:center}
+.cta-band h2{color:#fff}
+.cta-band .btn{background:#fff;color:var(--blue);box-shadow:0 6px 0 rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><img src="img/girl.png" alt="">Lumi</a>
+  <div class="links">
+    <a href="#features">Features</a><a href="#looks">Looks</a><a href="#games">Games</a><a href="#panel">Panel</a><a href="#privacy">Privacy</a>
+    <a class="btn dl" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">Download</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>Meet <span>Lumi</span>,<br>your little desk pet.</h1>
+    <p class="lead">A tiny pixel friend who lives on your Windows desktop. Lumi wanders around, checks in on how you feel, reminds you to drink water, dances to your music, plays games with you and grows a little garden every time you focus. Everything runs on your own PC.</p>
+    <div class="ctas">
+      <a class="btn" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">⬇ Download Lumi.exe</a>
+      <a class="btn ghost" href="#features">See what Lumi does</a>
+    </div>
+    <small>Windows 10 / 11 (64-bit) · free · no install wizard, no account, works offline</small>
+  </div>
+  <div class="pair">
+    <figure><img class="pix" src="img/girl.png" alt="Lumi as a girl with curly hair and glasses"><figcaption>girl</figcaption></figure>
+    <figure><img class="pix" src="img/boy.png" alt="Lumi as a boy with a leaf sprout"><figcaption>boy</figcaption></figure>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>Lumi keeps you company</h2>
+  <p class="sub">Pick a girl or boy pet, give them any name you like, and they'll live in a corner of your screen.</p>
+  <div class="grid">
+    <div class="card"><div class="shot"><img class="pix" src="img/walking.png" alt=""></div><div class="txt"><h3>Wanders your screen</h3><p>Lumi walks around on their own, legs and all, and can even climb on top of your open windows. Drag them anywhere.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/checkin.png" alt=""></div><div class="txt"><h3>Mood check-ins</h3><p>A few times a day Lumi asks how you're doing (1–5). Your answers build a private mood chart over the week.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/happy.png" alt=""></div><div class="txt"><h3>Celebrates good days</h3><p>Great day? Lumi gets excited with you and remembers it.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/sad.png" alt=""></div><div class="txt"><h3>Gentle on hard days</h3><p>Rough day? Lumi is kind about it and offers a breathing break instead of a pep talk.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/breathe-in.png" alt=""></div><div class="txt"><h3>Breathe in…</h3><p>A guided breathing exercise. Lumi's chest rises with a soft glowing ring.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/breathe-out.png" alt=""></div><div class="txt"><h3>…and breathe out</h3><p>Slow exhale, calm face. Great between study sessions.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/focus.png" alt=""></div><div class="txt"><h3>Focus timer</h3><p>25-minute focus sessions with a 5-minute break. Lumi stays quiet and focused with you.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/garden.png" alt=""></div><div class="txt"><h3>Focus garden</h3><p>Every finished focus session grows a little plant beside Lumi. Skip too many days and it wilts!</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/exam.png" alt=""></div><div class="txt"><h3>Exam mode</h3><p>Quiet mode: no wandering, no interruptions. Just Lumi reading along with you.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/music.png" alt=""></div><div class="txt"><h3>Vibes to your music</h3><p>Play a song in Spotify, YouTube or any player: Lumi puts on headphones and reacts to the vibe.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/notification.png" alt=""></div><div class="txt"><h3>Notifications</h3><p>Lumi can show your Windows notifications in a cute bubble (you choose, it's off-able).</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/reminder.png" alt=""></div><div class="txt"><h3>Reminders</h3><p>"Submit assignment at 5pm", "in 20 min", "tomorrow 9am" — Lumi pops up and reminds you. Repeat daily if you like.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/water.png" alt=""></div><div class="txt"><h3>Water tracker</h3><p>Hourly water nudges and a daily glass counter with your own goal.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/battery.png" alt=""></div><div class="txt"><h3>Battery buddy</h3><p>Low battery? Lumi worries and asks you to plug in.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/charging.png" alt=""></div><div class="txt"><h3>Charging</h3><p>Plugged in, Lumi happily "eats" the electricity ⚡.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/eating.png" alt=""></div><div class="txt"><h3>Feed Lumi</h3><p>Cookies, apples, mango, chocolate, chai and maggi. Keep the tummy bar full.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/pats.png" alt=""></div><div class="txt"><h3>Head pats</h3><p>Rub your mouse over Lumi's hair and hearts float up. Friendship goes up too.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/mochi.png" alt=""></div><div class="txt"><h3>Mochi the kitten</h3><p>Lumi's little cat follows them around. Pat and feed Mochi too.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/morning.png" alt=""></div><div class="txt"><h3>Good morning</h3><p>A stretch, a greeting and a small daily quote when you start your day.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/yawn.png" alt=""></div><div class="txt"><h3>Late-night nudges</h3><p>Still up at 1 am? Lumi yawns and gently suggests sleep.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/sleep.png" alt=""></div><div class="txt"><h3>Naps</h3><p>When you step away from the PC, Lumi dozes off. Wiggle the mouse to wake them.</p></div></div>
+  </div>
+  <div class="pills" style="margin-top:26px">
+    <span class="pill">👀 eye-rest 20-20-20</span><span class="pill">📱 screen-time nudges</span><span class="pill">📓 journal</span><span class="pill">🗓 class timetable</span><span class="pill">📝 sticky notes</span><span class="pill">📊 weekly mood chart</span><span class="pill">🏅 16 badges</span><span class="pill">📸 photo mode</span><span class="pill">🌐 English · Hinglish · Gujarati</span><span class="pill">💾 backup &amp; restore</span><span class="pill">📏 resize Lumi</span>
+  </div>
+</div></section>
+
+<section id="looks" class="alt"><div class="wrap">
+  <h2>Outfits &amp; festivals</h2>
+  <p class="sub">Unlock clothes and accessories as your friendship grows. Lumi also dresses up for festivals by themselves (you can turn this off).</p>
+  <div class="grid">
+    <div class="card"><div class="shot"><img class="pix" src="img/hoodie.png" alt=""></div><div class="txt"><h3>Pink hoodie + cat ears</h3></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/kurti.png" alt=""></div><div class="txt"><h3>Kurti + flower crown</h3></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/pajamas.png" alt=""></div><div class="txt"><h3>Pajamas + night cap</h3></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/beanie.png" alt=""></div><div class="txt"><h3>Hoodie + beanie</h3></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/sweater.png" alt=""></div><div class="txt"><h3>Christmas sweater</h3></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/navratri.png" alt=""></div><div class="txt"><h3>Navratri garba</h3><p>Chaniya choli and dandiya sticks.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/diwali.png" alt=""></div><div class="txt"><h3>Diwali</h3><p>A glowing diya beside Lumi.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/uttarayan.png" alt=""></div><div class="txt"><h3>Uttarayan</h3><p>Kai po che! Kite flying.</p></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/winter.png" alt=""></div><div class="txt"><h3>Winter snow</h3></div></div>
+    <div class="card"><div class="shot"><img class="pix" src="img/birthday.png" alt=""></div><div class="txt"><h3>Your birthday</h3><p>Party hat and cake on your special day.</p></div></div>
+  </div>
+</div></section>
+
+<section id="games"><div class="wrap">
+  <h2>Mini games</h2>
+  <p class="sub">Six little games for short breaks. Every game works with the keyboard too.</p>
+  <div class="wide">
+    <div class="card"><div class="shot"><img class="pix" src="img/catch.png" alt=""></div><div class="txt"><h3>Snack Catch</h3><p>Snacks fall from the top of your screen. Move Lumi with the mouse or <kbd>←</kbd> <kbd>→</kbd>.</p></div></div>
+    <div class="card"><div class="shot"><img src="img/tictactoe.png" alt=""></div><div class="txt"><h3>Tic-tac-toe</h3><p>Play against Lumi. Keys <kbd>1</kbd>–<kbd>9</kbd> or arrows + <kbd>Enter</kbd>.</p></div></div>
+    <div class="card"><div class="shot"><img src="img/memory.png" alt=""></div><div class="txt"><h3>Snack memory</h3><p>Flip cards and find the matching snack pairs.</p></div></div>
+  </div>
+  <div class="pills" style="margin-top:20px"><span class="pill">✊ Rock Paper Scissors</span><span class="pill">🙈 Hide &amp; Seek</span><span class="pill">🍪 Guess my snack</span></div>
+</div></section>
+
+<section id="panel" class="alt"><div class="wrap">
+  <h2>Everything in one panel</h2>
+  <p class="sub">Right-click Lumi to open the panel. It stays open until you close it.</p>
+  <div class="wide">
+    <div class="card"><div class="shot"><img src="img/panel-care.png" alt=""></div><div class="txt"><h3>Care</h3><p>Status bars, snacks, clothes and accessories.</p></div></div>
+    <div class="card"><div class="shot"><img src="img/panel-me.png" alt=""></div><div class="txt"><h3>Me</h3><p>Check-in, breathe, focus, journal, weekly mood and focus stats, exam mode.</p></div></div>
+    <div class="card"><div class="shot"><img src="img/panel-play.png" alt=""></div><div class="txt"><h3>Play</h3><p>All six mini games and your badges.</p></div></div>
+    <div class="card"><div class="shot"><img src="img/panel-tools.png" alt=""></div><div class="txt"><h3>Tools</h3><p>Reminders, water and eye rest, timetable, sticky notes, music.</p></div></div>
+    <div class="card"><div class="shot"><img src="img/panel-settings.png" alt=""></div><div class="txt"><h3>Settings</h3><p>Rename, girl or boy, language, panel colour, and every feature toggle.</p></div></div>
+    <div class="card"><div class="shot"><img src="img/reminder-dialog.png" alt=""></div><div class="txt"><h3>New reminder</h3><p>Type times the way you talk: "5pm", "in 20 min", "tomorrow 9am".</p></div></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Get Lumi in 3 steps</h2>
+  <p class="sub">One file. No .NET or anything else to install.</p>
+  <div class="steps">
+    <div class="step"><h3>Download</h3><p>Get <b>Lumi.exe</b> from the <a href="https://github.com/divijmodi/Lumi/releases/latest">latest release</a>.</p></div>
+    <div class="step"><h3>Run it</h3><p>Double-click. If Windows SmartScreen shows "Windows protected your PC", click <b>More info → Run anyway</b> (the app isn't code-signed yet).</p></div>
+    <div class="step"><h3>Say hi</h3><p>Choose girl or boy, type a name, done. Lumi installs itself for your user and starts with Windows (turn it off any time in ⚙).</p></div>
+  </div>
+  <div class="tablewrap" style="margin-top:28px"><table>
+    <tr><th>How to…</th><th>Do this</th></tr>
+    <tr><td>Open the panel</td><td>Right-click Lumi</td></tr>
+    <tr><td>Move Lumi</td><td>Drag with the left mouse button</td></tr>
+    <tr><td>Head pats</td><td>Rub the mouse over Lumi's hair</td></tr>
+    <tr><td>Close the panel</td><td>✕, <kbd>Esc</kbd> or click outside it</td></tr>
+    <tr><td>Uninstall</td><td>Panel → ⚙ → Uninstall Lumi</td></tr>
+  </table></div>
+</div></section>
+
+<section id="privacy" class="alt"><div class="wrap">
+  <h2>Private by design</h2>
+  <p class="sub">Lumi is a friend, not a tracker.</p>
+  <div class="privacy">
+    <div><b>🏠 100% offline</b>Lumi doesn't connect to the internet or any server. No accounts, no ads, no analytics.</div>
+    <div><b>📁 Your data stays on your PC</b>Moods, journal and notes are saved only in <code>%APPDATA%\Lumi</code>.</div>
+    <div><b>📷 No camera, no mic</b>Lumi never uses your camera or microphone.</div>
+    <div><b>🙈 Hidden from screen share</b>By default Lumi is invisible in screenshots, recordings and screen sharing, so Lumi stays just for you.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cta-band">
+    <h2>Ready to meet Lumi?</h2>
+    <p>Free for Windows 10 and 11 (64-bit).</p>
+    <a class="btn" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">⬇ Download Lumi.exe</a>
+  </div>
+</div></section>
+
+<footer>Made with ♥ · Lumi v1.0.0 · <a href="https://github.com/divijmodi/Lumi">GitHub</a></footer>
+</body>
+</html>

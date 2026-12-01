@@ -1,0 +1,6 @@
+*.exe
+*.cs
+*.csproj
+bin/
+obj/
+
