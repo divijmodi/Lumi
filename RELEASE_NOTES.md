@@ -1,6 +1,6 @@
 ## Lumi v1.0.0
 
-The first public release of Lumi, your little desk pet for Windows.
+The first public release of Lumi, your little desk pet for Windows, made by [Divij Modi](https://github.com/divijmodi).
 
 **Download `Lumi.exe` below**, double-click it, pick a girl or boy pet and give them a name.
 

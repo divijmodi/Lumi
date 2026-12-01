@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumi · your little desk pet</title>
 <meta name="description" content="Lumi is a cute pixel desk pet for Windows. It wanders your screen, checks on your mood, reminds you to drink water, plays mini games and keeps you company, fully offline.">
+<meta name="author" content="Divij Modi">
 <meta property="og:title" content="Lumi · your little desk pet">
 <meta property="og:description" content="A cute pixel companion for your Windows desktop. Free and offline.">
 <meta property="og:image" content="img/girl.png">
@@ -268,6 +269,12 @@ code{background:var(--bg2);padding:1px 6px;border-radius:6px;font-size:.88em}
 footer{padding:56px 0 110px;text-align:center;color:var(--muted);font-weight:700;font-size:.92rem}
 footer a{color:var(--soft);text-decoration:none}
 footer .hand{display:block;font-size:1.6rem;color:var(--blue);margin-bottom:6px}
+footer .dev{display:inline-flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px 22px 10px 10px;margin-bottom:26px;text-align:left;transition:transform .2s,border-color .2s}
+footer .dev:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--blue2)}
+footer .dev img{width:56px;height:56px;border-radius:16px;background:var(--sky)}
+footer .dev small{display:block;color:var(--muted);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+footer .dev b{display:block;font-family:Fredoka;font-weight:600;font-size:1.3rem;color:var(--ink);line-height:1.2}
+footer .dev em{display:block;font-style:normal;color:var(--blue);font-size:.88rem}
 
 /* walking lumi */
 #walker{position:fixed;bottom:0;left:0;width:78px;z-index:70;cursor:pointer;transition:opacity .3s;will-change:transform}
@@ -318,7 +325,7 @@ footer .hand .i{color:#FF8FB1;width:.8em;height:.8em}
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="pill"><b>v1.0</b> free for Windows 10 &amp; 11</span>
+    <span class="pill"><b>v1.0</b> free for Windows 10 &amp; 11 · by Divij Modi</span>
     <h1>Say hi to <span class="hl">Lumi<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 C 40 2, 80 2, 110 10 S 170 18, 198 6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span><span class="wave"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg></span><br>your little desk&nbsp;pet.</h1>
     <p class="lead">A tiny pixel friend who lives on your desktop. Lumi wanders around, checks in on how you feel, reminds you to drink water, vibes to your music and grows a garden every time you focus.</p>
     <div class="ctas">
@@ -568,8 +575,12 @@ footer .hand .i{color:#FF8FB1;width:.8em;height:.8em}
 </section>
 
 <footer>
+  <a class="dev" href="https://github.com/divijmodi">
+    <img src="https://github.com/divijmodi.png?size=120" alt="Divij Modi" width="56" height="56" loading="lazy">
+    <span><small>designed &amp; developed by</small><b>Divij Modi</b><em>@divijmodi on GitHub</em></span>
+  </a>
   <span class="hand">made with <svg class="i" aria-hidden="true"><use href="#i-heartf"/></svg> for anyone who needs a little friend</span>
-  Lumi v1.0.0 · <a href="https://github.com/divijmodi/Lumi">GitHub</a> · <a href="https://github.com/divijmodi/Lumi/releases">Releases</a>
+  Lumi v1.0.0 · © 2026 Divij Modi · <a href="https://github.com/divijmodi/Lumi">GitHub</a> · <a href="https://github.com/divijmodi/Lumi/releases">Releases</a>
 </footer>
 
 <div id="walker" title="pat me!" aria-hidden="true"><div class="say" id="walkSay">hi!</div><img src="img/walking.png" alt=""></div>
