@@ -2,7 +2,9 @@
 
 The first public release of Lumi, your little desk pet for Windows, made by [Divij Modi](https://github.com/divijmodi).
 
-**Download `Lumi.exe` below**, double-click it, pick a girl or boy pet and give them a name.
+**Windows:** download `Lumi.exe` below, double-click it, pick a girl or boy pet and give them a name.
+
+**Mac (new!):** download `Lumi-mac-AppleSilicon.zip` (M1–M4 Macs) or `Lumi-mac-Intel.zip`, open it and drag **Lumi.app** to Applications. The first time, right-click Lumi → **Open**. If macOS says it "is damaged", run `xattr -cr /Applications/Lumi.app` in Terminal. Needs macOS 12+.
 
 ### Highlights
 - Pixel desk pet that wanders your screen and climbs on windows
@@ -16,6 +18,9 @@ The first public release of Lumi, your little desk pet for Windows, made by [Div
 - Offline and private; hidden from screen capture by default
 
 ### Requirements
-Windows 10 (2004+) or 11, 64-bit. No other installs needed.
+- Windows 10 (2004+) or 11, 64-bit
+- macOS 12 Monterey or newer (Apple Silicon or Intel)
+
+The Mac version has the core features; notification bubbles, window climbing, mini games and screen-share hiding are Windows-only for now.
 
 > SmartScreen may warn because the app isn't code-signed yet: click **More info → Run anyway**.

@@ -4,7 +4,7 @@
 
 # Lumi
 
-### your little desk pet for Windows
+### your little desk pet for Windows & Mac
 
 <sub>designed &amp; developed by <a href="https://github.com/divijmodi"><b>Divij Modi</b></a></sub>
 
@@ -13,12 +13,15 @@ reminds you to drink water, vibes to your music and grows a garden every time yo
 
 <br>
 
-[![Download Lumi.exe](https://img.shields.io/badge/Download-Lumi.exe-3F7CC9?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)
+[![Download for Windows](https://img.shields.io/badge/Windows-Lumi.exe-3F7CC9?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)
+&nbsp;
+[![Download for Mac](https://img.shields.io/badge/Mac-Apple%20Silicon%20%7C%20Intel-5E9EEB?style=for-the-badge&logo=apple&logoColor=white)](#mac)
 &nbsp;
 [![Website](https://img.shields.io/badge/Website-divijmodi.github.io%2FLumi-5E9EEB?style=for-the-badge)](https://divijmodi.github.io/Lumi/)
 
 ![Version](https://img.shields.io/github/v/release/divijmodi/Lumi?style=flat-square&color=3F7CC9&label=version)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-5E9EEB?style=flat-square)
+![macOS](https://img.shields.io/badge/macOS-12%2B-5E9EEB?style=flat-square)
 ![Offline](https://img.shields.io/badge/works-offline-2FA36B?style=flat-square)
 ![Price](https://img.shields.io/badge/price-free-FF8FB1?style=flat-square)
 
@@ -122,13 +125,31 @@ Right-click Lumi to open it. It stays open until you close it.
 
 ## Install
 
-1. Download **[Lumi.exe](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)** from the [latest release](https://github.com/divijmodi/Lumi/releases/latest).
+### Windows
+
+1. Download **[Lumi.exe](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)**.
 2. Double-click it. If SmartScreen says *"Windows protected your PC"*, click **More info → Run anyway** (the app isn't code-signed yet).
 3. Pick a girl or boy pet and give them a name. That's it.
 
 Lumi installs itself for your user in `%LOCALAPPDATA%\Programs\Lumi`, adds a Start menu shortcut and starts with Windows. No admin rights needed; auto-start can be switched off in Settings.
+**Needs:** Windows 10 (2004+) or Windows 11, 64-bit.
 
-**Requirements:** Windows 10 (version 2004 or newer) or Windows 11, 64-bit. Nothing else to install.
+<a id="mac"></a>
+### Mac
+
+1. Download the zip for your Mac:
+   - **[Apple Silicon (M1–M4)](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-AppleSilicon.zip)** — most Macs from 2020 on
+   - **[Intel Mac](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-Intel.zip)**
+
+   Not sure? Apple menu → *About This Mac*. "Chip: Apple M…" means Apple Silicon.
+2. Open the zip and drag **Lumi.app** into **Applications**.
+3. The first time, **right-click Lumi → Open → Open**. On macOS 15, if it's blocked, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+4. If macOS says the app *"is damaged"*, open Terminal and run `xattr -cr /Applications/Lumi.app`, then open it again. (This happens because the app isn't notarized by Apple yet.)
+
+Lumi has no Dock icon; she lives on your desktop. Right-click her for the panel (and **Settings → Quit**). "Open at login" can be switched on in Settings.
+**Needs:** macOS 12 Monterey or newer.
+
+The Mac version has the core features: wandering, mood check-ins, breathing, focus timer & garden, reminders, water, snacks, head pats, outfits, festivals, Mochi and battery alerts. Notification bubbles, window climbing, mini games and screen-share hiding are Windows-only for now.
 
 | How to… | Do this |
 |---|---|
@@ -136,7 +157,7 @@ Lumi installs itself for your user in `%LOCALAPPDATA%\Programs\Lumi`, adds a Sta
 | Move Lumi | Drag with the left mouse button |
 | Give head pats | Rub the mouse over Lumi's hair |
 | Close the panel | Close button, `Esc`, or click outside |
-| Uninstall | Panel → Settings → **Uninstall Lumi** |
+| Uninstall | Windows: Panel → Settings → **Uninstall Lumi** · Mac: quit Lumi and drag it to the Bin |
 
 <br>
 
@@ -157,6 +178,7 @@ Lumi installs itself for your user in `%LOCALAPPDATA%\Programs\Lumi`, adds a Sta
 <details><summary><b>Is the source code available?</b></summary>No. This repository hosts the app download and its website only.</details>
 <details><summary><b>Where is my data saved?</b></summary>In <code>%APPDATA%\Lumi</code>. Use Settings → Backup to save a copy.</details>
 <details><summary><b>Can I use Lumi on another PC?</b></summary>Yes. Download Lumi.exe there, then use Backup / Restore to bring your data along.</details>
+<details><summary><b>Is there an iPhone or Android app?</b></summary>Not yet. Lumi is a desktop pet for Windows and Mac.</details>
 <details><summary><b>Why does Windows show a warning?</b></summary>The exe isn't code-signed yet, so SmartScreen doesn't recognise it. Click More info → Run anyway.</details>
 
 <br>
