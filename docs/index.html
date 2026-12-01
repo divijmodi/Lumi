@@ -4,220 +4,655 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumi · your little desk pet</title>
-<meta name="description" content="Lumi is a cute pixel desk pet for Windows that wanders your screen, checks on your mood, reminds you to drink water, plays mini games and keeps you company. Works fully offline.">
+<meta name="description" content="Lumi is a cute pixel desk pet for Windows. It wanders your screen, checks on your mood, reminds you to drink water, plays mini games and keeps you company, fully offline.">
+<meta property="og:title" content="Lumi · your little desk pet">
+<meta property="og:description" content="A cute pixel companion for your Windows desktop. Free and offline.">
+<meta property="og:image" content="img/girl.png">
 <link rel="icon" href="img/lumi.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F4F8FF; --card:#FFFFFF; --ink:#22324A; --soft:#5B6B85; --blue:#3F7CC9; --blue2:#5E9EEB; --sky:#D5E8FF;
-  --cream:#FFFBF3; --line:#DCE6F5; --pink:#FF8FB1; --shadow:0 10px 30px rgba(40,70,120,.10);
+  --bg:#F3F8FF; --bg2:#E6F0FF; --card:#FFFFFF; --ink:#1B2740; --soft:#56667F; --muted:#8B99AF;
+  --blue:#3F7CC9; --blue-d:#2B5B98; --blue2:#5E9EEB; --sky:#D9E9FF; --sky2:#BFD8FA; --line:#DDE7F5;
+  --c-blue:#D6E7FF; --c-mint:#D3F2E4; --c-lav:#E4DEFF; --c-peach:#FFE6D6; --c-pink:#FFDDE8; --c-sun:#FFF1C9;
+  --dot:rgba(63,124,201,.13);
+  --shadow-s:0 2px 0 rgba(30,60,110,.06),0 4px 14px rgba(30,60,110,.06);
+  --shadow:0 18px 40px -12px rgba(30,60,110,.25);
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --bg:#121A28; --card:#1B2536; --ink:#E8EEF8; --soft:#A8B5CA; --blue:#7FB2F0; --blue2:#5E9EEB; --sky:#22324A; --cream:#1F2A3C; --line:#2C3A52; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  :root:not([data-theme="light"]){
+    --bg:#0E1524; --bg2:#131D31; --card:#18233A; --ink:#EAF0FA; --soft:#AAB7CC; --muted:#7D8BA3;
+    --blue:#7DB3F2; --blue-d:#3F7CC9; --sky:#1E2C47; --sky2:#28406A; --line:#26344D;
+    --c-blue:#1F3150; --c-mint:#1C3A33; --c-lav:#2A2850; --c-peach:#3E2D27; --c-pink:#3D2433; --c-sun:#3A3423;
+    --dot:rgba(125,179,242,.08);
+    --shadow-s:0 2px 10px rgba(0,0,0,.3); --shadow:0 18px 40px -12px rgba(0,0,0,.6);
+  }
 }
-:root[data-theme="dark"]{ --bg:#121A28; --card:#1B2536; --ink:#E8EEF8; --soft:#A8B5CA; --blue:#7FB2F0; --blue2:#5E9EEB; --sky:#22324A; --cream:#1F2A3C; --line:#2C3A52; --shadow:0 10px 30px rgba(0,0,0,.35); }
+:root[data-theme="dark"]{
+  --bg:#0E1524; --bg2:#131D31; --card:#18233A; --ink:#EAF0FA; --soft:#AAB7CC; --muted:#7D8BA3;
+  --blue:#7DB3F2; --blue-d:#3F7CC9; --sky:#1E2C47; --sky2:#28406A; --line:#26344D;
+  --c-blue:#1F3150; --c-mint:#1C3A33; --c-lav:#2A2850; --c-peach:#3E2D27; --c-pink:#3D2433; --c-sun:#3A3423;
+  --dot:rgba(125,179,242,.08);
+  --shadow-s:0 2px 10px rgba(0,0,0,.3); --shadow:0 18px 40px -12px rgba(0,0,0,.6);
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.6px);background-size:22px 22px;color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.12;letter-spacing:-.01em;margin:0}
 a{color:var(--blue)}
 img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
-nav .logo{font-weight:900;font-size:1.35rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
-nav .logo img{width:30px;height:30px;image-rendering:pixelated}
-nav .links{margin-left:auto;display:flex;gap:18px;font-weight:700}
-nav .links a{text-decoration:none;color:var(--soft)}
-nav .links a:hover{color:var(--blue)}
-@media (max-width:720px){nav .links a:not(.dl){display:none}}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:800;padding:12px 22px;border-radius:999px;text-decoration:none;box-shadow:0 6px 0 #2D5E9F;transition:transform .1s}
-.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--blue);box-shadow:none;border:2px solid var(--blue)}
-nav .btn{padding:8px 16px;box-shadow:none;color:#fff}
-.hero{padding:64px 0 40px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:0 0 14px;font-weight:900}
-.hero h1 span{color:var(--blue)}
-.hero p.lead{font-size:1.2rem;color:var(--soft);margin:0 0 26px}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero small{display:block;margin-top:14px;color:var(--soft)}
-.pair{display:flex;justify-content:center;gap:10px}
-.pair figure{margin:0;background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:10px;width:48%}
-.pair figcaption{text-align:center;font-weight:800;color:var(--soft);padding-bottom:6px}
-.pix{image-rendering:pixelated}
-section{padding:56px 0}
-section h2{font-size:clamp(1.8rem,4vw,2.4rem);margin:0 0 6px;font-weight:900}
-section .sub{color:var(--soft);margin:0 0 28px;font-size:1.08rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
-.card .shot{background:linear-gradient(160deg,#2A3B5C,#3A5684);padding:8px}
-.card .shot img{margin:0 auto;max-height:260px}
-.card .txt{padding:14px 16px 16px}
-.card h3{margin:0 0 4px;font-size:1.08rem;font-weight:800}
-.card p{margin:0;color:var(--soft);font-size:.95rem}
-.alt{background:var(--card)}
-.alt .card{background:var(--bg)}
-.wide{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.wide .shot{background:var(--sky);padding:16px}
-.wide .shot img{max-height:420px}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.pill{background:var(--sky);color:var(--ink);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.92rem}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.step{background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);position:relative}
-.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;background:var(--blue);color:#fff;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900}
-.step h3{margin:6px 0 6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+@media (max-width:520px){.wrap{padding:0 16px}}
+.hand{font-family:Caveat,cursive;font-weight:700}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:12px;z-index:60;margin:12px auto 0;max-width:1120px;padding:0 12px}
+nav .bar{display:flex;align-items:center;gap:10px;height:60px;padding:0 10px 0 16px;border-radius:20px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:saturate(1.5) blur(14px);-webkit-backdrop-filter:saturate(1.5) blur(14px);border:1.5px solid var(--line);box-shadow:var(--shadow-s)}
+.logo{font-family:Fredoka;font-weight:700;font-size:1.45rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo .face{width:36px;height:36px;border-radius:12px;background:var(--c-blue);overflow:hidden;position:relative}
+.logo .face img{position:absolute;max-width:none;width:84px;left:-24px;top:-34px}
+.links{margin-left:auto;display:flex;align-items:center;gap:2px}
+.links a{text-decoration:none;color:var(--soft);font-weight:800;padding:8px 12px;border-radius:12px;font-size:.93rem}
+.links a:hover{color:var(--ink);background:var(--sky)}
+@media (max-width:800px){.links a.hide-sm{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff !important;font-weight:900;padding:15px 26px;border-radius:18px;text-decoration:none;box-shadow:0 6px 0 var(--blue-d);transition:transform .12s, box-shadow .12s;font-size:1.04rem;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--blue-d)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--blue-d)}
+.btn svg{width:20px;height:20px}
+.btn.sm{padding:9px 16px;font-size:.92rem;border-radius:13px;box-shadow:0 4px 0 var(--blue-d)}
+.btn.ghost{background:var(--card);color:var(--ink) !important;box-shadow:0 6px 0 var(--line);border:2px solid var(--line)}
+:root[data-theme="dark"] .btn:not(.ghost){color:#0E1524 !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#0E1524 !important}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:54px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:52px;align-items:center}
+@media (max-width:940px){.hero .wrap{grid-template-columns:1fr;text-align:center}.ctas,.meta{justify-content:center}.hero p.lead{margin-left:auto;margin-right:auto}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);padding:5px 14px 5px 6px;border-radius:999px;font-weight:800;font-size:.88rem;color:var(--soft)}
+.pill b{background:var(--c-mint);color:#1F7A55;border-radius:999px;padding:1px 10px;font-size:.78rem}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);margin:20px 0 18px;font-weight:700}
+.hero h1 .wave{font-size:.8em;margin-left:.15em}
+.hero h1 .hl{color:var(--blue);display:inline-block;position:relative}
+.hero h1 .hl svg{position:absolute;left:-4%;bottom:-.18em;width:108%;height:.35em;color:var(--sky2)}
+.hero h1 .wave{display:inline-block;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 80%}
+@keyframes wave{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.75) rotate(45deg)}}
+.hero p.lead{font-size:1.2rem;color:var(--soft);margin:0 0 30px;max-width:520px}
+.ctas{display:flex;gap:16px;flex-wrap:wrap}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;color:var(--soft);font-weight:800;font-size:.9rem}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta svg{width:18px;height:18px;color:#2FA36B}
+.note{position:absolute;font-size:1.5rem;color:var(--blue);transform:rotate(-6deg);white-space:nowrap}
+
+/* desktop mockup */
+.desk{position:relative}
+.monitor{position:relative;background:#1E2A44;border-radius:22px;padding:12px 12px 0;box-shadow:var(--shadow);transform:rotate(1.2deg)}
+.screen{position:relative;aspect-ratio:16/10.4;border-radius:12px 12px 0 0;overflow:hidden;background:linear-gradient(170deg,#A9CCFA 0%,#C9DCFF 45%,#E7D9FF 100%)}
+.sun{position:absolute;right:12%;top:12%;width:64px;height:64px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 0 12px rgba(255,233,168,.35)}
+.cloud{position:absolute;height:22px;background:#fff;border-radius:22px;opacity:.9;animation:drift linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:30px;height:30px;left:12px;top:-14px}
+.cloud:after{width:22px;height:22px;left:34px;top:-9px}
+.c1{width:80px;top:18%;left:-90px;animation-duration:38s}
+.c2{width:64px;top:34%;left:-90px;animation-duration:52s;animation-delay:-20s;opacity:.7}
+.c3{width:90px;top:10%;left:-90px;animation-duration:64s;animation-delay:-40s;opacity:.8}
+@keyframes drift{to{transform:translateX(900px)}}
+.appwin{position:absolute;left:9%;top:34%;width:56%;height:50%;background:#fff;border-radius:10px;box-shadow:0 14px 30px -10px rgba(20,40,80,.35);overflow:hidden}
+.appwin .tb{height:22px;background:#EEF3FB;display:flex;align-items:center;gap:5px;padding:0 9px}
+.appwin .tb i{width:8px;height:8px;border-radius:50%;background:#FF8F8F}
+.appwin .tb i:nth-child(2){background:#FFD36E}.appwin .tb i:nth-child(3){background:#7ED6A6}
+.appwin .tb span{margin-left:8px;font-size:.62rem;font-weight:800;color:#6A7A93}
+.appwin .ln{height:7px;border-radius:4px;background:#E3EBF7;margin:9px 12px 0}
+.appwin .ln.s{width:55%}.appwin .ln.m{width:75%}
+.pet{position:absolute;left:29%;top:-11%;width:28%;cursor:pointer;transition:transform .2s;z-index:3}
+.pet img{width:100%}
+.pet:hover{transform:translateY(-3px) rotate(-2deg)}
+.bubble{position:absolute;left:47%;top:3%;z-index:4;background:#FFFBF3;border:2.5px solid #3A2A22;border-radius:16px;padding:7px 14px;font-weight:900;font-size:.95rem;color:#3A2A22;white-space:nowrap;transform-origin:0 100%;animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+.bubble:after{content:"";position:absolute;left:16px;bottom:-9px;width:12px;height:12px;background:#FFFBF3;border-right:2.5px solid #3A2A22;border-bottom:2.5px solid #3A2A22;transform:rotate(45deg)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:34px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:8px}
+.taskbar i{width:20px;height:20px;border-radius:6px;background:#9EBEEB}
+.taskbar i:nth-child(1){background:#3F7CC9}.taskbar i:nth-child(3){background:#FFB27A}.taskbar i:nth-child(4){background:#7ED6A6}
+.taskbar span{position:absolute;right:12px;font-size:.66rem;font-weight:900;color:#3B4A63}
+.stand{width:22%;height:26px;margin:0 auto;background:linear-gradient(#2A3754,#1E2A44);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.base{width:40%;height:10px;margin:0 auto;border-radius:10px;background:#1E2A44}
+.switch{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.switch button{font:inherit;font-weight:900;font-size:.9rem;border:2px solid var(--line);background:var(--card);color:var(--soft);padding:7px 18px;border-radius:999px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tip{position:absolute;right:-6px;bottom:96px;font-size:1.35rem;color:var(--soft);transform:rotate(5deg)}
+.tip svg{display:block;margin:-4px 0 0 18px;width:46px;color:var(--muted)}
+@media (max-width:940px){.tip{display:none}}
+.heart{position:absolute;pointer-events:none;color:#FF6F9C;animation:rise 1.1s ease-out forwards;z-index:9}
+@keyframes rise{to{transform:translate(var(--dx),-80px) scale(1.4);opacity:0}}
+.spark{position:absolute;color:var(--blue2);opacity:.55;animation:twinkle 3s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:.55}50%{transform:scale(.6) rotate(30deg);opacity:.2}}
+
+/* ---------- ribbon ---------- */
+.ribbon{position:relative;z-index:2;background:var(--blue);color:#fff;transform:rotate(-2deg);margin:-30px -20px 0;padding:14px 0;overflow:hidden;box-shadow:var(--shadow)}
+:root[data-theme="dark"] .ribbon{color:#0E1524}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ribbon{color:#0E1524}}
+.ribbon .track{display:flex;gap:34px;width:max-content;animation:marquee 40s linear infinite;font-family:Fredoka;font-weight:600;font-size:1.25rem;white-space:nowrap}
+.ribbon .track span:nth-child(even){opacity:.55}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:70px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;text-align:center}
+.stat b{display:block;font-family:Fredoka;font-size:2.4rem;color:var(--blue);line-height:1}
+.stat span{color:var(--soft);font-weight:800;font-size:.92rem}
+
+/* ---------- sections ---------- */
+section{position:relative;padding:96px 0}
+.head{text-align:center;max-width:660px;margin:0 auto 48px}
+.eyebrow{display:inline-block;font-size:1.6rem;color:var(--blue);transform:rotate(-3deg);margin-bottom:4px}
+.head h2{font-size:clamp(2.1rem,4.6vw,3rem);margin:0 0 12px;font-weight:700}
+.head p{color:var(--soft);margin:0;font-size:1.12rem}
+.tint{background:var(--bg2)}
+.wavetop{position:absolute;left:0;right:0;top:-1px;height:48px;width:100%;color:var(--bg);display:block}
+.wavebot{position:absolute;left:0;right:0;bottom:-1px;height:48px;width:100%;color:var(--bg);display:block;transform:scaleY(-1)}
+
+/* feature groups (bento) */
+.groups{display:grid;gap:26px}
+.group{background:var(--card);border:2px solid var(--line);border-radius:32px;padding:26px;display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:center}
+@media (max-width:900px){.group{grid-template-columns:1fr;padding:20px;border-radius:26px}}
+.gintro .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:1.6rem;background:var(--gc);margin-bottom:14px;transform:rotate(-6deg)}
+.gintro h3{font-size:1.6rem;font-weight:700;margin-bottom:6px}
+.gintro p{color:var(--soft);margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;border-radius:22px;overflow:hidden;background:var(--bg);border:2px solid var(--line);transition:transform .2s ease, box-shadow .2s}
+.card:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:var(--shadow)}
+.card:nth-child(even):hover{transform:translateY(-5px) rotate(1deg)}
+.card .shot{background:var(--gc);aspect-ratio:3/3.7;overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
+.card .shot img{width:92%;margin-bottom:-1%}
+.card .txt{padding:12px 14px 15px}
+.card h4{font-family:Fredoka;font-weight:600;font-size:1.08rem;margin:0 0 3px}
+.card p{margin:0;color:var(--soft);font-size:.9rem;line-height:1.45}
+@media (max-width:520px){.cards{gap:10px}.card .txt{padding:9px 10px 12px}.card h4{font-size:.98rem}.card p{font-size:.83rem}}
+.g-blue{--gc:var(--c-blue)} .g-mint{--gc:var(--c-mint)} .g-lav{--gc:var(--c-lav)} .g-peach{--gc:var(--c-peach)} .g-pink{--gc:var(--c-pink)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px}
+.chip{background:var(--card);border:2px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:999px;font-weight:800;font-size:.92rem;transition:transform .15s}
+.chip:hover{transform:translateY(-2px) rotate(-2deg);border-color:var(--blue2)}
+
+/* polaroids */
+.pola-row{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 22px}
+.pola{margin:0;position:relative;background:#fff;padding:12px 12px 6px;border-radius:6px;box-shadow:0 14px 30px -12px rgba(20,40,80,.35);width:200px;transition:transform .25s}
+.pola:nth-child(odd){transform:rotate(-3deg)} .pola:nth-child(even){transform:rotate(2.5deg) translateY(10px)}
+.pola:hover{transform:rotate(0) scale(1.06);z-index:2}
+.pola .ph{background:var(--pc,#D6E7FF);aspect-ratio:1/1.06;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;border-radius:2px}
+.pola .ph img{width:100%}
+.pola figcaption{font-family:Caveat;font-weight:700;font-size:1.5rem;color:#33405A;text-align:center;padding:4px 0 2px}
+.pola:before{content:"";position:absolute;top:-12px;left:50%;width:76px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(150,190,240,.6);border-radius:2px}
+.pola:nth-child(3n):before{background:rgba(255,180,200,.6)} .pola:nth-child(3n+2):before{background:rgba(160,220,190,.6)}
+@media (max-width:520px){.pola{width:44%;padding:8px 8px 4px}.pola figcaption{font-size:1.2rem}}
+.sub-h{text-align:center;font-size:2rem;color:var(--soft);margin:0 0 26px}
+.sub-h.mt{margin-top:64px}
+
+/* games */
+.games{display:grid;grid-template-columns:.9fr 1.1fr 1.3fr;gap:22px}
+@media (max-width:940px){.games{grid-template-columns:1fr}}
+.game{background:var(--card);border-radius:28px;border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.game:hover{transform:translateY(-5px)}
+.game .shot{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;min-height:280px;background:radial-gradient(circle at 50% 30%,#fff 0%,var(--gc) 70%)}
+:root[data-theme="dark"] .game .shot{background:var(--gc)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .game .shot{background:var(--gc)}}
+.game .shot img{max-height:300px;width:auto}
+.game .shot img.win{border-radius:16px;box-shadow:var(--shadow);transform:rotate(-2deg)}
+.game:nth-child(3) .shot img.win{transform:rotate(2deg)}
+.game .txt{padding:16px 20px 20px}
+.game h3{font-size:1.3rem;font-weight:600;margin-bottom:4px}
+.game p{margin:0;color:var(--soft);font-size:.95rem}
+kbd{display:inline-block;background:var(--bg2);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:0 7px;font-family:inherit;font-weight:900;font-size:.82em;color:var(--ink)}
+
+/* panel */
+.panel-demo{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center}
+@media (max-width:940px){.panel-demo{grid-template-columns:1fr}}
+.tabs{display:flex;flex-direction:column;gap:8px}
+.tab{display:flex;gap:14px;align-items:center;text-align:left;background:transparent;border:2px solid transparent;border-radius:20px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;transition:background .15s,border-color .15s,transform .15s}
+.tab:hover{background:var(--card);transform:translateX(4px)}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--blue);box-shadow:0 5px 0 var(--sky2)}
+.tab i{font-style:normal;flex:0 0 46px;height:46px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:1.3rem}
+.tab b{display:block;font-family:Fredoka;font-weight:600;font-size:1.12rem}
+.tab span{color:var(--soft);font-size:.92rem}
+@media (max-width:940px){.tabs{flex-direction:row;overflow-x:auto;padding:4px 2px 10px}.tab{flex:0 0 auto;padding:8px 14px}.tab span{display:none}.tab i{flex-basis:34px;height:34px;font-size:1.05rem}.tab:hover{transform:none}}
+.panel-view{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px}
+.panel-view:before{content:"";position:absolute;inset:8% 6%;border-radius:40% 60% 55% 45%/50% 45% 55% 50%;background:var(--sky2);opacity:.6;animation:blob 12s ease-in-out infinite}
+@keyframes blob{50%{border-radius:60% 40% 45% 55%/45% 55% 50% 50%;transform:rotate(8deg)}}
+.panel-view img{position:relative;width:100%;max-width:370px;transition:opacity .18s, transform .18s}
+.panel-view .mini{position:absolute;width:120px;right:2%;bottom:0;z-index:2}
+@media (max-width:520px){.panel-view{min-height:0}.panel-view .mini{width:80px}}
+
+/* install */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.step{position:relative;background:var(--card);border-radius:28px;padding:28px 24px 26px;border:2px solid var(--line)}
+.step .n{position:absolute;top:-20px;left:22px;width:44px;height:44px;border-radius:15px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Fredoka;font-weight:700;font-size:1.3rem;transform:rotate(-8deg);box-shadow:0 4px 0 var(--blue-d)}
+:root[data-theme="dark"] .step .n{color:#0E1524}
+.step .em{font-size:2rem;display:block;margin:8px 0 6px}
+.step h3{font-size:1.35rem;font-weight:600;margin-bottom:6px}
 .step p{margin:0;color:var(--soft)}
-.privacy{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.privacy div{background:var(--cream);border:2px solid var(--line);border-radius:18px;padding:16px}
-.privacy b{display:block;margin-bottom:4px}
-kbd{background:var(--sky);border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:800;font-size:.9em}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
-td,th{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
-th{background:var(--sky)}
-.tablewrap{overflow-x:auto}
-footer{padding:40px 0;text-align:center;color:var(--soft)}
-.cta-band{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-radius:28px;padding:40px 24px;text-align:center}
-.cta-band h2{color:#fff}
-.cta-band .btn{background:#fff;color:var(--blue);box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.howto{margin-top:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media (max-width:900px){.howto{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.howto{grid-template-columns:1fr}}
+.howto div{background:var(--card);border:2px dashed var(--sky2);border-radius:18px;padding:14px 16px}
+.howto b{display:block;font-family:Fredoka;font-weight:600}
+.howto span{color:var(--soft);font-size:.92rem}
+.req{text-align:center;color:var(--muted);margin-top:22px;font-weight:700;font-size:.92rem}
+
+/* privacy */
+.privacy{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media (max-width:1000px){.privacy{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.privacy{grid-template-columns:1fr}}
+.privacy div{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:24px;transition:transform .2s}
+.privacy div:hover{transform:translateY(-4px) rotate(-1deg)}
+.privacy i{font-style:normal;font-size:1.6rem;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:12px;background:var(--pc)}
+.privacy b{display:block;font-family:Fredoka;font-weight:600;font-size:1.2rem;margin-bottom:4px}
+.privacy span{color:var(--soft);font-size:.95rem}
+code{background:var(--bg2);padding:1px 6px;border-radius:6px;font-size:.88em}
+
+/* cta */
+.cta{position:relative;overflow:hidden;background:linear-gradient(135deg,#3F7CC9 0%,#5E9EEB 60%,#8BB8F5 100%);color:#fff;border-radius:40px;padding:56px 40px 0;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:end}
+.cta .txt{padding-bottom:56px}
+.cta h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:700;margin-bottom:10px}
+.cta p{margin:0 0 26px;opacity:.92;font-size:1.1rem}
+.cta .btn{background:#fff;color:#2B5B98 !important;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.cta .duo{display:flex;justify-content:center;align-items:flex-end}
+.cta .duo img{width:50%;max-width:220px;margin-bottom:-4px}
+.cta .ring{position:absolute;border-radius:50%;border:2px dashed rgba(255,255,255,.35)}
+@media (max-width:820px){.cta{grid-template-columns:1fr;text-align:center;padding:44px 22px 0}.cta .txt{padding-bottom:0}}
+
+footer{padding:56px 0 110px;text-align:center;color:var(--muted);font-weight:700;font-size:.92rem}
+footer a{color:var(--soft);text-decoration:none}
+footer .hand{display:block;font-size:1.6rem;color:var(--blue);margin-bottom:6px}
+
+/* walking lumi */
+#walker{position:fixed;bottom:0;left:0;width:78px;z-index:70;cursor:pointer;transition:opacity .3s;will-change:transform}
+#walker img{width:100%;transform:scaleX(var(--dir,1))}
+#walker .say{position:absolute;bottom:88%;left:50%;transform:translateX(-30%);background:#FFFBF3;border:2px solid #3A2A22;border-radius:12px;padding:3px 10px;font-weight:900;font-size:.8rem;color:#3A2A22;white-space:nowrap;opacity:0;transition:opacity .2s}
+#walker.talk .say{opacity:1}
+@media (max-width:600px){#walker{width:70px}}
+
+.reveal{}
+
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none !important}
+  html{scroll-behavior:auto}
+  #walker{display:none}
+}
+
+.i{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px}.chip .i{color:var(--blue);width:18px;height:18px}
+.gintro .ic .i{width:28px;height:28px;color:var(--blue-d)}
+:root[data-theme="dark"] .gintro .ic .i{color:var(--blue)}
+.tab i .i{width:22px;height:22px;color:var(--blue)}
+.game h3{display:flex;align-items:center;gap:10px}.game h3 .i{width:24px;height:24px;color:var(--blue)}
+.step .em{color:var(--blue)}.step .em .i{width:34px;height:34px}
+.privacy i .i{width:28px;height:28px;color:var(--blue-d)}
+:root[data-theme="dark"] .privacy i .i{color:var(--blue)}
+.switch button{display:inline-flex;align-items:center;gap:6px}.switch .i{width:18px;height:18px}
+.spark .i{width:100%;height:auto}
+.hero h1 .wave .i{width:.8em;height:.8em;color:var(--blue2);vertical-align:.05em}
+.ribbon .i{width:.8em;height:.8em;margin-right:10px;vertical-align:-.05em}
+footer .hand .i{color:#FF8FB1;width:.8em;height:.8em}
+.heart svg{width:22px;height:22px;display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gintro .ic .i,:root:not([data-theme="light"]) .privacy i .i{color:var(--blue)}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13v-4"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l8-8"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></symbol><symbol id="i-cookie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="15" r="1.2" fill="currentColor"/><circle cx="15.5" cy="16" r=".8" fill="currentColor"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol><symbol id="i-journal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-sticky" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v11l-6 7H5z"/><path d="M13 21v-7h6"/></symbol><symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-camoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/><path d="M2 2l20 20"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-6h8v6"/></symbol><symbol id="i-resize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-apple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-1.5-7-1.5-7 4.5S8 21 10 21c1 0 1.3-.6 2-.6s1 .6 2 .6c2 0 5-3.5 5-9.5S14 5.5 12 7z"/><path d="M12 7c0-2 1-4 3-4"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/><path d="M9 11v.01M9 15v.01"/></symbol><symbol id="i-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></symbol><symbol id="i-alarm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M5 3 2 6M19 3l3 3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol><symbol id="i-mouse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></symbol><symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.5" r="3"/><circle cx="12" cy="17.5" r="3"/><circle cx="6.5" cy="12" r="3"/><circle cx="17.5" cy="12" r="3"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 10c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z" fill="currentColor" stroke="none"/></symbol><symbol id="i-heartf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/></symbol></defs></svg>
 
-<nav><div class="wrap">
-  <a class="logo" href="#"><img src="img/girl.png" alt="">Lumi</a>
+<nav><div class="bar">
+  <a class="logo" href="#top"><span class="face"><img src="img/girl-plain.png" alt=""></span>Lumi</a>
   <div class="links">
-    <a href="#features">Features</a><a href="#looks">Looks</a><a href="#games">Games</a><a href="#panel">Panel</a><a href="#privacy">Privacy</a>
-    <a class="btn dl" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">Download</a>
+    <a class="hide-sm" href="#features">Features</a>
+    <a class="hide-sm" href="#looks">Looks</a>
+    <a class="hide-sm" href="#games">Games</a>
+    <a class="hide-sm" href="#privacy">Privacy</a>
+    <a class="btn sm" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">Download</a>
   </div>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero" id="top"><div class="wrap">
   <div>
-    <h1>Meet <span>Lumi</span>,<br>your little desk pet.</h1>
-    <p class="lead">A tiny pixel friend who lives on your Windows desktop. Lumi wanders around, checks in on how you feel, reminds you to drink water, dances to your music, plays games with you and grows a little garden every time you focus. Everything runs on your own PC.</p>
+    <span class="pill"><b>v1.0</b> free for Windows 10 &amp; 11</span>
+    <h1>Say hi to <span class="hl">Lumi<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 C 40 2, 80 2, 110 10 S 170 18, 198 6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span><span class="wave"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg></span><br>your little desk&nbsp;pet.</h1>
+    <p class="lead">A tiny pixel friend who lives on your desktop. Lumi wanders around, checks in on how you feel, reminds you to drink water, vibes to your music and grows a garden every time you focus.</p>
     <div class="ctas">
-      <a class="btn" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">⬇ Download Lumi.exe</a>
+      <a class="btn" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+        Download Lumi
+      </a>
       <a class="btn ghost" href="#features">See what Lumi does</a>
     </div>
-    <small>Windows 10 / 11 (64-bit) · free · no install wizard, no account, works offline</small>
+    <div class="meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Works offline</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>No account</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>One small file</span>
+    </div>
   </div>
-  <div class="pair">
-    <figure><img class="pix" src="img/girl.png" alt="Lumi as a girl with curly hair and glasses"><figcaption>girl</figcaption></figure>
-    <figure><img class="pix" src="img/boy.png" alt="Lumi as a boy with a leaf sprout"><figcaption>boy</figcaption></figure>
+
+  <div class="desk">
+    <span class="spark" style="left:-4%;top:6%;width:28px"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+    <span class="spark" style="right:-2%;top:-4%;width:20px;animation-delay:-1s"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+    <span class="spark" style="left:6%;bottom:22%;width:18px;animation-delay:-2s;color:#FF8FB1"><svg class="i" aria-hidden="true"><use href="#i-heartf"/></svg></span>
+    <div class="monitor">
+      <div class="screen" id="screen">
+        <div class="sun"></div>
+        <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+        <div class="appwin">
+          <div class="tb"><i></i><i></i><i></i><span>assignment.docx</span></div>
+          <div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div><div class="ln m"></div>
+        </div>
+        <div class="pet" id="pet" title="give Lumi a pat!"><img id="petImg" src="img/girl-plain.png" alt="Lumi sitting on a window"></div>
+        <div class="bubble" id="bubble">hi! i'm Lumi :)</div>
+        <div class="taskbar"><i></i><i></i><i></i><i></i><span id="clock">9:41</span></div>
+      </div>
+      <div class="stand"></div>
+    </div>
+    <div class="base"></div>
+    <div class="switch" role="group" aria-label="Choose a pet">
+      <button aria-pressed="true" data-k="girl"><svg class="i" aria-hidden="true"><use href="#i-flower"/></svg> girl</button>
+      <button aria-pressed="false" data-k="boy"><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg> boy</button>
+    </div>
+    <div class="tip hand">click her for pats!<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M50 4 C 40 20, 25 28, 8 30 M8 30 l9 -8 M8 30 l10 5"/></svg></div>
   </div>
 </div></header>
 
-<section id="features"><div class="wrap">
-  <h2>Lumi keeps you company</h2>
-  <p class="sub">Pick a girl or boy pet, give them any name you like, and they'll live in a corner of your screen.</p>
-  <div class="grid">
-    <div class="card"><div class="shot"><img class="pix" src="img/walking.png" alt=""></div><div class="txt"><h3>Wanders your screen</h3><p>Lumi walks around on their own, legs and all, and can even climb on top of your open windows. Drag them anywhere.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/checkin.png" alt=""></div><div class="txt"><h3>Mood check-ins</h3><p>A few times a day Lumi asks how you're doing (1–5). Your answers build a private mood chart over the week.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/happy.png" alt=""></div><div class="txt"><h3>Celebrates good days</h3><p>Great day? Lumi gets excited with you and remembers it.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/sad.png" alt=""></div><div class="txt"><h3>Gentle on hard days</h3><p>Rough day? Lumi is kind about it and offers a breathing break instead of a pep talk.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/breathe-in.png" alt=""></div><div class="txt"><h3>Breathe in…</h3><p>A guided breathing exercise. Lumi's chest rises with a soft glowing ring.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/breathe-out.png" alt=""></div><div class="txt"><h3>…and breathe out</h3><p>Slow exhale, calm face. Great between study sessions.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/focus.png" alt=""></div><div class="txt"><h3>Focus timer</h3><p>25-minute focus sessions with a 5-minute break. Lumi stays quiet and focused with you.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/garden.png" alt=""></div><div class="txt"><h3>Focus garden</h3><p>Every finished focus session grows a little plant beside Lumi. Skip too many days and it wilts!</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/exam.png" alt=""></div><div class="txt"><h3>Exam mode</h3><p>Quiet mode: no wandering, no interruptions. Just Lumi reading along with you.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/music.png" alt=""></div><div class="txt"><h3>Vibes to your music</h3><p>Play a song in Spotify, YouTube or any player: Lumi puts on headphones and reacts to the vibe.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/notification.png" alt=""></div><div class="txt"><h3>Notifications</h3><p>Lumi can show your Windows notifications in a cute bubble (you choose, it's off-able).</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/reminder.png" alt=""></div><div class="txt"><h3>Reminders</h3><p>"Submit assignment at 5pm", "in 20 min", "tomorrow 9am" — Lumi pops up and reminds you. Repeat daily if you like.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/water.png" alt=""></div><div class="txt"><h3>Water tracker</h3><p>Hourly water nudges and a daily glass counter with your own goal.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/battery.png" alt=""></div><div class="txt"><h3>Battery buddy</h3><p>Low battery? Lumi worries and asks you to plug in.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/charging.png" alt=""></div><div class="txt"><h3>Charging</h3><p>Plugged in, Lumi happily "eats" the electricity ⚡.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/eating.png" alt=""></div><div class="txt"><h3>Feed Lumi</h3><p>Cookies, apples, mango, chocolate, chai and maggi. Keep the tummy bar full.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/pats.png" alt=""></div><div class="txt"><h3>Head pats</h3><p>Rub your mouse over Lumi's hair and hearts float up. Friendship goes up too.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/mochi.png" alt=""></div><div class="txt"><h3>Mochi the kitten</h3><p>Lumi's little cat follows them around. Pat and feed Mochi too.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/morning.png" alt=""></div><div class="txt"><h3>Good morning</h3><p>A stretch, a greeting and a small daily quote when you start your day.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/yawn.png" alt=""></div><div class="txt"><h3>Late-night nudges</h3><p>Still up at 1 am? Lumi yawns and gently suggests sleep.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/sleep.png" alt=""></div><div class="txt"><h3>Naps</h3><p>When you step away from the PC, Lumi dozes off. Wiggle the mouse to wake them.</p></div></div>
-  </div>
-  <div class="pills" style="margin-top:26px">
-    <span class="pill">👀 eye-rest 20-20-20</span><span class="pill">📱 screen-time nudges</span><span class="pill">📓 journal</span><span class="pill">🗓 class timetable</span><span class="pill">📝 sticky notes</span><span class="pill">📊 weekly mood chart</span><span class="pill">🏅 16 badges</span><span class="pill">📸 photo mode</span><span class="pill">🌐 English · Hinglish · Gujarati</span><span class="pill">💾 backup &amp; restore</span><span class="pill">📏 resize Lumi</span>
-  </div>
-</div></section>
+<div class="ribbon" aria-hidden="true"><div class="track" id="track">
+  <span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>mood check-ins</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>focus garden</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>water reminders</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>head pats</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>mini games</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>music vibes</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>festival outfits</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>Mochi the kitten</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>guided breathing</span><span><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>sticky notes</span>
+</div></div>
 
-<section id="looks" class="alt"><div class="wrap">
-  <h2>Outfits &amp; festivals</h2>
-  <p class="sub">Unlock clothes and accessories as your friendship grows. Lumi also dresses up for festivals by themselves (you can turn this off).</p>
-  <div class="grid">
-    <div class="card"><div class="shot"><img class="pix" src="img/hoodie.png" alt=""></div><div class="txt"><h3>Pink hoodie + cat ears</h3></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/kurti.png" alt=""></div><div class="txt"><h3>Kurti + flower crown</h3></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/pajamas.png" alt=""></div><div class="txt"><h3>Pajamas + night cap</h3></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/beanie.png" alt=""></div><div class="txt"><h3>Hoodie + beanie</h3></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/sweater.png" alt=""></div><div class="txt"><h3>Christmas sweater</h3></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/navratri.png" alt=""></div><div class="txt"><h3>Navratri garba</h3><p>Chaniya choli and dandiya sticks.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/diwali.png" alt=""></div><div class="txt"><h3>Diwali</h3><p>A glowing diya beside Lumi.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/uttarayan.png" alt=""></div><div class="txt"><h3>Uttarayan</h3><p>Kai po che! Kite flying.</p></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/winter.png" alt=""></div><div class="txt"><h3>Winter snow</h3></div></div>
-    <div class="card"><div class="shot"><img class="pix" src="img/birthday.png" alt=""></div><div class="txt"><h3>Your birthday</h3><p>Party hat and cake on your special day.</p></div></div>
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><b>25+</b><span>things Lumi does</span></div>
+    <div class="stat"><b>6</b><span>mini games</span></div>
+    <div class="stat"><b>16</b><span>badges to earn</span></div>
+    <div class="stat"><b>0</b><span>bytes sent online</span></div>
   </div>
-</div></section>
+</div>
 
-<section id="games"><div class="wrap">
-  <h2>Mini games</h2>
-  <p class="sub">Six little games for short breaks. Every game works with the keyboard too.</p>
-  <div class="wide">
-    <div class="card"><div class="shot"><img class="pix" src="img/catch.png" alt=""></div><div class="txt"><h3>Snack Catch</h3><p>Snacks fall from the top of your screen. Move Lumi with the mouse or <kbd>←</kbd> <kbd>→</kbd>.</p></div></div>
-    <div class="card"><div class="shot"><img src="img/tictactoe.png" alt=""></div><div class="txt"><h3>Tic-tac-toe</h3><p>Play against Lumi. Keys <kbd>1</kbd>–<kbd>9</kbd> or arrows + <kbd>Enter</kbd>.</p></div></div>
-    <div class="card"><div class="shot"><img src="img/memory.png" alt=""></div><div class="txt"><h3>Snack memory</h3><p>Flip cards and find the matching snack pairs.</p></div></div>
+<section id="features">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow hand">what can Lumi do?</span>
+      <h2>A friend for every part of your day</h2>
+      <p>Pick a girl or boy pet, give them any name you like, and they'll settle into a corner of your screen.</p>
+    </div>
+
+    <div class="groups">
+      <div class="group g-blue reveal">
+        <div class="gintro"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></div><h3>Feelings &amp; calm</h3><p>Lumi notices how you're doing and is gentle about it.</p></div>
+        <div class="cards">
+          <div class="card"><div class="shot"><img src="img/checkin.png" alt="" loading="lazy"></div><div class="txt"><h4>Mood check-ins</h4><p>Rate your day 1–5 and see a private weekly mood chart.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/happy.png" alt="" loading="lazy"></div><div class="txt"><h4>Celebrates you</h4><p>Great day? Lumi gets excited with you.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/sad.png" alt="" loading="lazy"></div><div class="txt"><h4>Kind on hard days</h4><p>Soft words and a breathing break, no pep talk.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/breathe-in.png" alt="" loading="lazy"></div><div class="txt"><h4>Guided breathing</h4><p>Breathe in and out with a soft glowing ring.</p></div></div>
+        </div>
+      </div>
+
+      <div class="group g-mint reveal">
+        <div class="gintro"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div><h3>Study &amp; focus</h3><p>A tiny study buddy that keeps you on track.</p></div>
+        <div class="cards">
+          <div class="card"><div class="shot"><img src="img/focus.png" alt="" loading="lazy"></div><div class="txt"><h4>Focus timer</h4><p>25 minutes of focus, 5 minutes of rest.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/garden.png" alt="" loading="lazy"></div><div class="txt"><h4>Focus garden</h4><p>Each session grows a plant. Skip days and it wilts!</p></div></div>
+          <div class="card"><div class="shot"><img src="img/exam.png" alt="" loading="lazy"></div><div class="txt"><h4>Exam mode</h4><p>No wandering, no pop-ups. Just Lumi reading along.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/reminder.png" alt="" loading="lazy"></div><div class="txt"><h4>Reminders</h4><p>"5pm", "in 20 min", "tomorrow 9am". Daily repeats too.</p></div></div>
+        </div>
+      </div>
+
+      <div class="group g-lav reveal">
+        <div class="gintro"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg></div><h3>Looks after you</h3><p>Little nudges so you take care of yourself.</p></div>
+        <div class="cards">
+          <div class="card"><div class="shot"><img src="img/water.png" alt="" loading="lazy"></div><div class="txt"><h4>Water tracker</h4><p>Hourly sip nudges and a daily glass goal.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/battery.png" alt="" loading="lazy"></div><div class="txt"><h4>Battery buddy</h4><p>Asks you to plug in, then munches the charge</p></div></div>
+          <div class="card"><div class="shot"><img src="img/yawn.png" alt="" loading="lazy"></div><div class="txt"><h4>Sleep nudges</h4><p>Up at 1 am? Lumi yawns and suggests bed.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/morning.png" alt="" loading="lazy"></div><div class="txt"><h4>Good morning</h4><p>A stretch, a hello and a little daily quote.</p></div></div>
+        </div>
+      </div>
+
+      <div class="group g-peach reveal">
+        <div class="gintro"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-headphones"/></svg></div><h3>Lives on your desktop</h3><p>Lumi has a life of their own on your screen.</p></div>
+        <div class="cards">
+          <div class="card"><div class="shot"><img src="img/walking.png" alt="" loading="lazy"></div><div class="txt"><h4>Wanders around</h4><p>Walks about and even climbs onto your windows.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/music.png" alt="" loading="lazy"></div><div class="txt"><h4>Vibes to music</h4><p>Headphones on, reacting to whatever you play.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/notification.png" alt="" loading="lazy"></div><div class="txt"><h4>Notifications</h4><p>Your Windows alerts in a cute bubble (optional).</p></div></div>
+          <div class="card"><div class="shot"><img src="img/sleep.png" alt="" loading="lazy"></div><div class="txt"><h4>Naps</h4><p>Step away and Lumi dozes off. Zzz.</p></div></div>
+        </div>
+      </div>
+
+      <div class="group g-pink reveal">
+        <div class="gintro"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cookie"/></svg></div><h3>Care &amp; cuddles</h3><p>Feed, pat and level up your friendship.</p></div>
+        <div class="cards">
+          <div class="card"><div class="shot"><img src="img/eating.png" alt="" loading="lazy"></div><div class="txt"><h4>Snack time</h4><p>Cookies, mango, chocolate, chai and maggi.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/pats.png" alt="" loading="lazy"></div><div class="txt"><h4>Head pats</h4><p>Rub the mouse on Lumi's hair for hearts.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/mochi.png" alt="" loading="lazy"></div><div class="txt"><h4>Mochi the kitten</h4><p>Lumi's cat tags along. Pat and feed Mochi too.</p></div></div>
+          <div class="card"><div class="shot"><img src="img/charging.png" alt="" loading="lazy"></div><div class="txt"><h4>Friendship levels</h4><p>Level up to unlock outfits and 16 badges.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chips reveal">
+      <span class="chip"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>Eye rest 20-20-20</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Screen-time nudges</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-journal"/></svg>Journal</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>Class timetable</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-sticky"/></svg>Sticky notes</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Photo mode</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>English · Hinglish · Gujarati</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Backup &amp; restore</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-resize"/></svg>Resizable</span>
+    </div>
   </div>
-  <div class="pills" style="margin-top:20px"><span class="pill">✊ Rock Paper Scissors</span><span class="pill">🙈 Hide &amp; Seek</span><span class="pill">🍪 Guess my snack</span></div>
-</div></section>
+</section>
 
-<section id="panel" class="alt"><div class="wrap">
-  <h2>Everything in one panel</h2>
-  <p class="sub">Right-click Lumi to open the panel. It stays open until you close it.</p>
-  <div class="wide">
-    <div class="card"><div class="shot"><img src="img/panel-care.png" alt=""></div><div class="txt"><h3>Care</h3><p>Status bars, snacks, clothes and accessories.</p></div></div>
-    <div class="card"><div class="shot"><img src="img/panel-me.png" alt=""></div><div class="txt"><h3>Me</h3><p>Check-in, breathe, focus, journal, weekly mood and focus stats, exam mode.</p></div></div>
-    <div class="card"><div class="shot"><img src="img/panel-play.png" alt=""></div><div class="txt"><h3>Play</h3><p>All six mini games and your badges.</p></div></div>
-    <div class="card"><div class="shot"><img src="img/panel-tools.png" alt=""></div><div class="txt"><h3>Tools</h3><p>Reminders, water and eye rest, timetable, sticky notes, music.</p></div></div>
-    <div class="card"><div class="shot"><img src="img/panel-settings.png" alt=""></div><div class="txt"><h3>Settings</h3><p>Rename, girl or boy, language, panel colour, and every feature toggle.</p></div></div>
-    <div class="card"><div class="shot"><img src="img/reminder-dialog.png" alt=""></div><div class="txt"><h3>New reminder</h3><p>Type times the way you talk: "5pm", "in 20 min", "tomorrow 9am".</p></div></div>
+<section id="looks" class="tint">
+  <svg class="wavetop" viewBox="0 0 1440 48" preserveAspectRatio="none"><path fill="currentColor" d="M0 0h1440v20c-120 22-240 28-360 14S840 0 720 8 480 40 360 40 120 22 0 14z"/></svg>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow hand">dress-up time</span>
+      <h2>Outfits &amp; festivals</h2>
+      <p>Clothes unlock as your friendship grows, and Lumi dresses up for festivals all by themselves (you can switch this off).</p>
+    </div>
+    <h3 class="sub-h hand reveal">the wardrobe</h3>
+    <div class="pola-row reveal">
+      <figure class="pola" style="--pc:var(--c-pink)"><div class="ph"><img src="img/hoodie.png" alt="Pink hoodie with cat ears" loading="lazy"></div><figcaption>cat-ear hoodie</figcaption></figure>
+      <figure class="pola" style="--pc:var(--c-sun)"><div class="ph"><img src="img/kurti.png" alt="Kurti with flower crown" loading="lazy"></div><figcaption>kurti + flowers</figcaption></figure>
+      <figure class="pola" style="--pc:var(--c-blue)"><div class="ph"><img src="img/pajamas.png" alt="Pajamas with night cap" loading="lazy"></div><figcaption>sleepy pajamas</figcaption></figure>
+      <figure class="pola" style="--pc:var(--c-mint)"><div class="ph"><img src="img/beanie.png" alt="Boy in hoodie and beanie" loading="lazy"></div><figcaption>beanie boy</figcaption></figure>
+      <figure class="pola" style="--pc:var(--c-lav)"><div class="ph"><img src="img/sweater.png" alt="Christmas sweater" loading="lazy"></div><figcaption>xmas sweater</figcaption></figure>
+    </div>
+    <h3 class="sub-h hand mt reveal">festival surprises</h3>
+    <div class="pola-row reveal">
+      <figure class="pola" style="--pc:var(--c-peach)"><div class="ph"><img src="img/navratri.png" alt="Navratri garba outfit" loading="lazy"></div><figcaption>navratri garba</figcaption></figure>
+      <figure class="pola" style="--pc:var(--c-sun)"><div class="ph"><img src="img/diwali.png" alt="Diwali with a diya" loading="lazy"></div><figcaption>happy diwali</figcaption></figure>
+      <figure class="pola" style="--pc:var(--c-blue)"><div class="ph"><img src="img/uttarayan.png" alt="Uttarayan kite" loading="lazy"></div><figcaption>kai po che!</figcaption></figure>
+      <figure class="pola" style="--pc:var(--c-lav)"><div class="ph"><img src="img/winter.png" alt="Winter snow" loading="lazy"></div><figcaption>first snow</figcaption></figure>
+      <figure class="pola" style="--pc:var(--c-pink)"><div class="ph"><img src="img/birthday.png" alt="Birthday party hat" loading="lazy"></div><figcaption>your birthday!</figcaption></figure>
+    </div>
   </div>
-</div></section>
+  <svg class="wavebot" viewBox="0 0 1440 48" preserveAspectRatio="none"><path fill="currentColor" d="M0 0h1440v20c-120 22-240 28-360 14S840 0 720 8 480 40 360 40 120 22 0 14z"/></svg>
+</section>
 
-<section id="install"><div class="wrap">
-  <h2>Get Lumi in 3 steps</h2>
-  <p class="sub">One file. No .NET or anything else to install.</p>
-  <div class="steps">
-    <div class="step"><h3>Download</h3><p>Get <b>Lumi.exe</b> from the <a href="https://github.com/divijmodi/Lumi/releases/latest">latest release</a>.</p></div>
-    <div class="step"><h3>Run it</h3><p>Double-click. If Windows SmartScreen shows "Windows protected your PC", click <b>More info → Run anyway</b> (the app isn't code-signed yet).</p></div>
-    <div class="step"><h3>Say hi</h3><p>Choose girl or boy, type a name, done. Lumi installs itself for your user and starts with Windows (turn it off any time in ⚙).</p></div>
+<section id="games">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow hand">break time!</span>
+      <h2>Six tiny games</h2>
+      <p>Quick games for short breaks. Every one works with the keyboard too.</p>
+    </div>
+    <div class="games reveal">
+      <div class="game g-peach"><div class="shot"><img src="img/catch.png" alt="Snack catch game" loading="lazy"></div><div class="txt"><h3><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg>Snack Catch</h3><p>Snacks rain down your screen. Catch them with the mouse or <kbd>←</kbd> <kbd>→</kbd>.</p></div></div>
+      <div class="game g-blue"><div class="shot"><img class="win" src="img/tictactoe.png" alt="Tic-tac-toe window" loading="lazy"></div><div class="txt"><h3><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Tic-tac-toe</h3><p>Try to beat Lumi with <kbd>1</kbd>–<kbd>9</kbd> or arrows + <kbd>Enter</kbd>.</p></div></div>
+      <div class="game g-mint"><div class="shot"><img class="win" src="img/memory.png" alt="Snack memory window" loading="lazy"></div><div class="txt"><h3><svg class="i" aria-hidden="true"><use href="#i-cards"/></svg>Snack Memory</h3><p>Flip the cards and find every matching snack pair.</p></div></div>
+    </div>
+    <div class="chips reveal" style="margin-top:26px"><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg>Rock Paper Scissors</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-eyeoff"/></svg>Hide &amp; Seek</span><span class="chip"><svg class="i" aria-hidden="true"><use href="#i-cookie"/></svg>Guess my Snack</span></div>
   </div>
-  <div class="tablewrap" style="margin-top:28px"><table>
-    <tr><th>How to…</th><th>Do this</th></tr>
-    <tr><td>Open the panel</td><td>Right-click Lumi</td></tr>
-    <tr><td>Move Lumi</td><td>Drag with the left mouse button</td></tr>
-    <tr><td>Head pats</td><td>Rub the mouse over Lumi's hair</td></tr>
-    <tr><td>Close the panel</td><td>✕, <kbd>Esc</kbd> or click outside it</td></tr>
-    <tr><td>Uninstall</td><td>Panel → ⚙ → Uninstall Lumi</td></tr>
-  </table></div>
-</div></section>
+</section>
 
-<section id="privacy" class="alt"><div class="wrap">
-  <h2>Private by design</h2>
-  <p class="sub">Lumi is a friend, not a tracker.</p>
-  <div class="privacy">
-    <div><b>🏠 100% offline</b>Lumi doesn't connect to the internet or any server. No accounts, no ads, no analytics.</div>
-    <div><b>📁 Your data stays on your PC</b>Moods, journal and notes are saved only in <code>%APPDATA%\Lumi</code>.</div>
-    <div><b>📷 No camera, no mic</b>Lumi never uses your camera or microphone.</div>
-    <div><b>🙈 Hidden from screen share</b>By default Lumi is invisible in screenshots, recordings and screen sharing, so Lumi stays just for you.</div>
+<section id="panel" class="tint">
+  <svg class="wavetop" viewBox="0 0 1440 48" preserveAspectRatio="none"><path fill="currentColor" d="M0 0h1440v14c-120 18-260 30-400 20S780 4 640 10 360 42 220 38 80 24 0 20z"/></svg>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow hand">right-click Lumi</span>
+      <h2>Everything in one cosy panel</h2>
+      <p>The panel opens beside Lumi and stays until you close it. Tap the tabs to peek inside.</p>
+    </div>
+    <div class="panel-demo reveal">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-img="img/panel-care.png"><i><svg class="i" aria-hidden="true"><use href="#i-cookie"/></svg></i><div><b>Care</b><span>Status bars, snacks, clothes and accessories.</span></div></button>
+        <button class="tab" role="tab" aria-selected="false" data-img="img/panel-me.png"><i><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></i><div><b>Me</b><span>Check-in, breathe, focus, journal and stats.</span></div></button>
+        <button class="tab" role="tab" aria-selected="false" data-img="img/panel-play.png"><i><svg class="i" aria-hidden="true"><use href="#i-gamepad"/></svg></i><div><b>Play</b><span>All six mini games and your badges.</span></div></button>
+        <button class="tab" role="tab" aria-selected="false" data-img="img/panel-tools.png"><i><svg class="i" aria-hidden="true"><use href="#i-alarm"/></svg></i><div><b>Tools</b><span>Reminders, water, eye rest, timetable, notes.</span></div></button>
+        <button class="tab" role="tab" aria-selected="false" data-img="img/panel-settings.png"><i><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></i><div><b>Settings</b><span>Name, girl or boy, language, colour, toggles.</span></div></button>
+        <button class="tab" role="tab" aria-selected="false" data-img="img/reminder-dialog.png"><i><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></i><div><b>New reminder</b><span>Type times the way you talk.</span></div></button>
+      </div>
+      <div class="panel-view">
+        <img id="panelImg" src="img/panel-care.png" alt="Lumi's panel">
+        <img class="mini" src="img/girl-excited.png" alt="">
+      </div>
+    </div>
   </div>
-</div></section>
+  <svg class="wavebot" viewBox="0 0 1440 48" preserveAspectRatio="none"><path fill="currentColor" d="M0 0h1440v14c-120 18-260 30-400 20S780 4 640 10 360 42 220 38 80 24 0 20z"/></svg>
+</section>
 
-<section><div class="wrap">
-  <div class="cta-band">
-    <h2>Ready to meet Lumi?</h2>
-    <p>Free for Windows 10 and 11 (64-bit).</p>
-    <a class="btn" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">⬇ Download Lumi.exe</a>
+<section id="install">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow hand">ten seconds, promise</span>
+      <h2>Get Lumi in three steps</h2>
+      <p>One file. No .NET or anything else to install.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="n">1</div><span class="em"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></span><h3>Download</h3><p>Grab <b>Lumi.exe</b> from the <a href="https://github.com/divijmodi/Lumi/releases/latest">latest release</a>.</p></div>
+      <div class="step"><div class="n">2</div><span class="em"><svg class="i" aria-hidden="true"><use href="#i-mouse"/></svg></span><h3>Run it</h3><p>Double-click. If SmartScreen says "Windows protected your PC", click <b>More info → Run anyway</b>.</p></div>
+      <div class="step"><div class="n">3</div><span class="em"><svg class="i" aria-hidden="true"><use href="#i-flower"/></svg></span><h3>Say hi</h3><p>Pick girl or boy, type a name, done. Lumi starts with Windows (switch off any time).</p></div>
+    </div>
+    <div class="howto reveal">
+      <div><b>Open the panel</b><span>Right-click Lumi</span></div>
+      <div><b>Move Lumi</b><span>Drag with the mouse</span></div>
+      <div><b>Head pats</b><span>Rub the mouse on the hair</span></div>
+      <div><b>Close the panel</b><span>Close button, <kbd>Esc</kbd> or click outside</span></div>
+      <div><b>Uninstall</b><span>Panel → Settings → Uninstall</span></div>
+    </div>
+    <p class="req">Needs Windows 10 (2004 or newer) or Windows 11, 64-bit.</p>
   </div>
-</div></section>
+</section>
 
-<footer>Made with ♥ · Lumi v1.0.0 · <a href="https://github.com/divijmodi/Lumi">GitHub</a></footer>
+<section id="privacy" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow hand">pinky promise</span>
+      <h2>A friend, not a tracker</h2>
+    </div>
+    <div class="privacy reveal">
+      <div style="--pc:var(--c-blue)"><i><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></i><b>Fully offline</b><span>No internet, no servers, no accounts, no ads, no analytics.</span></div>
+      <div style="--pc:var(--c-mint)"><i><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg></i><b>Stays on your PC</b><span>Moods, journal and notes live only in <code>%APPDATA%\Lumi</code>.</span></div>
+      <div style="--pc:var(--c-peach)"><i><svg class="i" aria-hidden="true"><use href="#i-camoff"/></svg></i><b>No camera or mic</b><span>Lumi never touches your camera or microphone.</span></div>
+      <div style="--pc:var(--c-lav)"><i><svg class="i" aria-hidden="true"><use href="#i-eyeoff"/></svg></i><b>Hidden on screen share</b><span>Invisible in screenshots, recordings and calls by default.</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="ring" style="width:420px;height:420px;right:-120px;top:-160px"></span>
+      <span class="ring" style="width:260px;height:260px;left:-80px;bottom:-120px"></span>
+      <div class="txt">
+        <h2>Ready to meet Lumi?</h2>
+        <p>Free for Windows 10 and 11. Your new desk buddy is one click away.</p>
+        <a class="btn" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+          Download Lumi
+        </a>
+      </div>
+      <div class="duo"><img src="img/girl-excited.png" alt=""><img src="img/boy-excited.png" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="hand">made with <svg class="i" aria-hidden="true"><use href="#i-heartf"/></svg> for anyone who needs a little friend</span>
+  Lumi v1.0.0 · <a href="https://github.com/divijmodi/Lumi">GitHub</a> · <a href="https://github.com/divijmodi/Lumi/releases">Releases</a>
+</footer>
+
+<div id="walker" title="pat me!" aria-hidden="true"><div class="say" id="walkSay">hi!</div><img src="img/walking.png" alt=""></div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- ribbon: duplicate for a seamless loop
+const track = document.getElementById('track'); track.innerHTML += track.innerHTML;
+
+// ---- hearts
+function hearts(x, y, parent = document.body, n = 6) {
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart'; h.innerHTML = i % 3 === 1 ? '<svg><use href="#i-sparkle"/></svg>' : '<svg><use href="#i-heartf"/></svg>';
+    h.style.left = (x + (Math.random() * 30 - 15)) + 'px'; h.style.top = (y + (Math.random() * 10)) + 'px';
+    h.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+    h.style.animationDelay = (i * 60) + 'ms';
+    if (parent === document.body) h.style.position = 'fixed';
+    parent.appendChild(h); setTimeout(() => h.remove(), 1400);
+  }
+}
+
+// ---- hero desktop: talking Lumi
+let kind = 'girl';
+const lines = ["hi! i'm Lumi :)", "drink some water!", "how's today going?", "focus time!", "this song's a bop!", "you've got this!", "head pats please?", "battery's at 15%!"];
+let li = 0;
+const bubble = document.getElementById('bubble'), petImg = document.getElementById('petImg'), screen = document.getElementById('screen');
+function say(t) { bubble.textContent = t; bubble.style.animation = 'none'; bubble.offsetWidth; bubble.style.animation = ''; }
+if (!reduce) setInterval(() => say(lines[++li % lines.length]), 2800);
+document.getElementById('pet').addEventListener('click', e => {
+  const r = screen.getBoundingClientRect(), p = e.currentTarget.getBoundingClientRect();
+  hearts(p.left - r.left + p.width / 2, p.top - r.top + 10, screen, 7);
+  petImg.src = `img/${kind}-excited.png`; say('yay, pats!');
+  clearTimeout(window._pt); window._pt = setTimeout(() => petImg.src = `img/${kind}-plain.png`, 1600);
+});
+document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
+  kind = b.dataset.k;
+  document.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  petImg.src = `img/${kind}-plain.png`; say(kind === 'boy' ? "hey! i'm Lumi too :)" : "hi! i'm Lumi :)");
+  document.querySelector('.tip').firstChild.textContent = kind === 'boy' ? 'click him for pats!' : 'click her for pats!';
+}));
+const clock = document.getElementById('clock');
+const tick = () => clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+tick(); setInterval(tick, 20000);
+
+// ---- panel tabs
+const pimg = document.getElementById('panelImg');
+const tabs = document.querySelectorAll('.tab');
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+  pimg.style.opacity = 0; pimg.style.transform = 'scale(.97)';
+  setTimeout(() => { pimg.src = t.dataset.img; pimg.style.opacity = 1; pimg.style.transform = ''; }, 160);
+}));
+tabs.forEach(t => { const i = new Image(); i.src = t.dataset.img; });
+['girl-excited','boy-plain','boy-excited'].forEach(n => { const i = new Image(); i.src = `img/${n}.png`; });
+
+// ---- little Lumi walking along the bottom of the page
+const walker = document.getElementById('walker'), walkSay = document.getElementById('walkSay');
+if (!reduce) {
+  let x = -100, dir = 1, pause = 0, last = performance.now();
+  const quips = ['hi!', 'scrolling with you~', 'meow (that was Mochi)', 'drink water!', 'pat me!', 'download me?'];
+  function step(now) {
+    const dt = Math.min(50, now - last); last = now;
+    const w = walker.offsetWidth, max = innerWidth - w * .6;
+    if (pause > 0) pause -= dt;
+    else {
+      x += dir * dt * .05;
+      if (x > max) { dir = -1; x = max; } else if (x < -w * .4) { dir = 1; x = -w * .4; }
+      if (Math.random() < .0015) { pause = 2200; walkSay.textContent = quips[Math.floor(Math.random() * quips.length)]; walker.classList.add('talk'); setTimeout(() => walker.classList.remove('talk'), 2000); }
+    }
+    walker.style.setProperty('--dir', dir);
+    walker.style.transform = `translateX(${x}px) translateY(${pause > 0 ? 0 : Math.abs(Math.sin(now / 120)) * -3}px)`;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  walker.addEventListener('click', () => {
+    const r = walker.getBoundingClientRect();
+    hearts(r.left + r.width / 2, r.top + 10, document.body, 6);
+    walkSay.textContent = 'hehe :)'; walker.classList.add('talk'); pause = 1600;
+    setTimeout(() => walker.classList.remove('talk'), 1500);
+  });
+}
+</script>
 </body>
 </html>
