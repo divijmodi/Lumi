@@ -1,94 +1,165 @@
-<p align="center">
-  <img src="docs/img/girl.png" width="170" alt="Lumi (girl)">
-  <img src="docs/img/boy.png" width="170" alt="Lumi (boy)">
-</p>
+<div align="center">
 
-<h1 align="center">Lumi · your little desk pet</h1>
+<img src="docs/img/girl-excited.png" width="150" alt="Lumi (girl)">&nbsp;&nbsp;&nbsp;&nbsp;<img src="docs/img/boy-excited.png" width="150" alt="Lumi (boy)">
 
-<p align="center">
-  A cute pixel companion that lives on your Windows desktop: wanders around, checks on your mood,<br>
-  reminds you to drink water, vibes to your music, plays games and grows a garden when you focus.
-</p>
+# Lumi
 
-<p align="center">
-  <a href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe"><b>⬇ Download Lumi.exe</b></a> ·
-  <a href="https://divijmodi.github.io/Lumi/"><b>🌐 Website</b></a>
-</p>
+### your little desk pet for Windows
 
----
+A tiny pixel friend who lives on your desktop. Lumi wanders around, checks in on how you feel,<br>
+reminds you to drink water, vibes to your music and grows a garden every time you focus.
 
-## ✨ What Lumi does
+<br>
 
-| | | |
-|:-:|:-:|:-:|
-| <img src="docs/img/walking.png" width="200"><br>**Wanders your screen** and climbs on windows | <img src="docs/img/checkin.png" width="200"><br>**Mood check-ins** + weekly mood chart | <img src="docs/img/sad.png" width="200"><br>**Gentle on hard days** |
-| <img src="docs/img/breathe-in.png" width="200"><br>**Guided breathing** | <img src="docs/img/focus.png" width="200"><br>**Focus timer** (25 + 5) | <img src="docs/img/garden.png" width="200"><br>**Focus garden** grows as you study |
-| <img src="docs/img/music.png" width="200"><br>**Reacts to your music** | <img src="docs/img/notification.png" width="200"><br>**Shows notifications** | <img src="docs/img/reminder.png" width="200"><br>**Reminders** ("5pm", "in 20 min") |
-| <img src="docs/img/water.png" width="200"><br>**Water tracker** | <img src="docs/img/battery.png" width="200"><br>**Battery alerts** | <img src="docs/img/eating.png" width="200"><br>**Feed Lumi** snacks |
-| <img src="docs/img/pats.png" width="200"><br>**Head pats** | <img src="docs/img/mochi.png" width="200"><br>**Mochi** the kitten | <img src="docs/img/exam.png" width="200"><br>**Exam mode** (quiet) |
-| <img src="docs/img/morning.png" width="200"><br>**Good-morning quotes** | <img src="docs/img/yawn.png" width="200"><br>**Late-night sleep nudges** | <img src="docs/img/sleep.png" width="200"><br>**Naps** when you're away |
+[![Download Lumi.exe](https://img.shields.io/badge/Download-Lumi.exe-3F7CC9?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)
+&nbsp;
+[![Website](https://img.shields.io/badge/Website-divijmodi.github.io%2FLumi-5E9EEB?style=for-the-badge)](https://divijmodi.github.io/Lumi/)
 
-**Also:** eye-rest 20-20-20 · screen-time nudges · journal · class timetable · sticky notes · 16 badges · photo mode · English / Hinglish / Gujarati · backup & restore · resizable · girl or boy pet with your own name.
+![Version](https://img.shields.io/github/v/release/divijmodi/Lumi?style=flat-square&color=3F7CC9&label=version)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-5E9EEB?style=flat-square)
+![Offline](https://img.shields.io/badge/works-offline-2FA36B?style=flat-square)
+![Price](https://img.shields.io/badge/price-free-FF8FB1?style=flat-square)
 
-## 👗 Outfits & festivals
+</div>
 
-<p>
-<img src="docs/img/hoodie.png" width="150"> <img src="docs/img/kurti.png" width="150"> <img src="docs/img/pajamas.png" width="150"> <img src="docs/img/beanie.png" width="150"> <img src="docs/img/sweater.png" width="150">
-</p>
-<p>
-<img src="docs/img/navratri.png" width="150"> <img src="docs/img/diwali.png" width="150"> <img src="docs/img/uttarayan.png" width="150"> <img src="docs/img/winter.png" width="150"> <img src="docs/img/birthday.png" width="150">
-</p>
+<br>
 
-Clothes unlock as your friendship grows. Lumi dresses up by themselves for Navratri, Diwali, Uttarayan, Christmas, winter and your birthday (can be turned off).
+## What Lumi does
 
-## 🎮 Mini games
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/img/checkin.png" width="170"><br><b>Mood check-ins</b><br><sub>Rate your day 1–5 and see a weekly mood chart</sub></td>
+<td align="center" width="25%"><img src="docs/img/sad.png" width="170"><br><b>Kind on hard days</b><br><sub>Soft words and a breathing break</sub></td>
+<td align="center" width="25%"><img src="docs/img/breathe-in.png" width="170"><br><b>Guided breathing</b><br><sub>Breathe in and out with a glowing ring</sub></td>
+<td align="center" width="25%"><img src="docs/img/happy.png" width="170"><br><b>Celebrates you</b><br><sub>Good day? Lumi gets excited too</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/focus.png" width="170"><br><b>Focus timer</b><br><sub>25 minutes focus, 5 minutes rest</sub></td>
+<td align="center"><img src="docs/img/garden.png" width="170"><br><b>Focus garden</b><br><sub>Grows with every session, wilts if you skip</sub></td>
+<td align="center"><img src="docs/img/exam.png" width="170"><br><b>Exam mode</b><br><sub>Quiet, no wandering, no pop-ups</sub></td>
+<td align="center"><img src="docs/img/reminder.png" width="170"><br><b>Reminders</b><br><sub>"5pm", "in 20 min", "tomorrow 9am"</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/water.png" width="170"><br><b>Water tracker</b><br><sub>Hourly nudges and a daily glass goal</sub></td>
+<td align="center"><img src="docs/img/battery.png" width="170"><br><b>Battery buddy</b><br><sub>Low-battery warnings and charging joy</sub></td>
+<td align="center"><img src="docs/img/yawn.png" width="170"><br><b>Sleep nudges</b><br><sub>Gentle reminders when it's very late</sub></td>
+<td align="center"><img src="docs/img/morning.png" width="170"><br><b>Good morning</b><br><sub>A stretch and a little daily quote</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/walking.png" width="170"><br><b>Wanders around</b><br><sub>Walks your screen and climbs on windows</sub></td>
+<td align="center"><img src="docs/img/music.png" width="170"><br><b>Vibes to music</b><br><sub>Reacts to whatever song you play</sub></td>
+<td align="center"><img src="docs/img/notification.png" width="170"><br><b>Notifications</b><br><sub>Your alerts in a cute bubble (optional)</sub></td>
+<td align="center"><img src="docs/img/sleep.png" width="170"><br><b>Naps</b><br><sub>Dozes off when you step away</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/eating.png" width="170"><br><b>Snack time</b><br><sub>Cookies, mango, chocolate, chai, maggi</sub></td>
+<td align="center"><img src="docs/img/pats.png" width="170"><br><b>Head pats</b><br><sub>Rub the mouse on Lumi's hair</sub></td>
+<td align="center"><img src="docs/img/mochi.png" width="170"><br><b>Mochi the kitten</b><br><sub>Lumi's cat tags along</sub></td>
+<td align="center"><img src="docs/img/charging.png" width="170"><br><b>Friendship levels</b><br><sub>Unlock outfits and 16 badges</sub></td>
+</tr>
+</table>
 
-Snack Catch · Tic-tac-toe · Snack Memory · Rock Paper Scissors · Hide & Seek · Guess my Snack. All playable with the keyboard.
+**Plus:** eye rest 20-20-20 · screen-time nudges · journal · class timetable · sticky notes · photo mode · English / Hinglish / Gujarati · backup & restore · resizable · girl or boy pet with any name you like.
 
-<p>
-<img src="docs/img/catch.png" width="200"> <img src="docs/img/tictactoe.png" width="260"> <img src="docs/img/memory.png" width="300">
-</p>
+<br>
 
-## 🗂 The panel
+## Outfits & festivals
 
-Right-click Lumi to open it.
+Clothes unlock as your friendship grows. Lumi also dresses up for festivals by themselves (can be turned off).
 
-<p>
-<img src="docs/img/panel-care.png" width="190"> <img src="docs/img/panel-me.png" width="190"> <img src="docs/img/panel-play.png" width="190"> <img src="docs/img/panel-tools.png" width="190"> <img src="docs/img/panel-settings.png" width="190">
-</p>
+<table>
+<tr>
+<td align="center"><img src="docs/img/hoodie.png" width="140"><br><sub>Cat-ear hoodie</sub></td>
+<td align="center"><img src="docs/img/kurti.png" width="140"><br><sub>Kurti + flowers</sub></td>
+<td align="center"><img src="docs/img/pajamas.png" width="140"><br><sub>Pajamas</sub></td>
+<td align="center"><img src="docs/img/beanie.png" width="140"><br><sub>Beanie</sub></td>
+<td align="center"><img src="docs/img/sweater.png" width="140"><br><sub>Xmas sweater</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/img/navratri.png" width="140"><br><sub>Navratri</sub></td>
+<td align="center"><img src="docs/img/diwali.png" width="140"><br><sub>Diwali</sub></td>
+<td align="center"><img src="docs/img/uttarayan.png" width="140"><br><sub>Uttarayan</sub></td>
+<td align="center"><img src="docs/img/winter.png" width="140"><br><sub>Winter</sub></td>
+<td align="center"><img src="docs/img/birthday.png" width="140"><br><sub>Your birthday</sub></td>
+</tr>
+</table>
 
-## ⬇ Install
+<br>
 
-1. Download **[Lumi.exe](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)** from the latest release.
-2. Double-click it. If SmartScreen says *"Windows protected your PC"*, click **More info → Run anyway** (the exe isn't code-signed yet).
+## Mini games
+
+Six quick games for short breaks, all playable with the keyboard.
+
+<table>
+<tr>
+<td align="center" width="28%"><img src="docs/img/catch.png" width="180"><br><b>Snack Catch</b><br><sub>Mouse or ← →</sub></td>
+<td align="center" width="32%"><img src="docs/img/tictactoe.png" width="230"><br><b>Tic-tac-toe</b><br><sub>Keys 1–9 or arrows + Enter</sub></td>
+<td align="center" width="40%"><img src="docs/img/memory.png" width="290"><br><b>Snack Memory</b><br><sub>Find the matching pairs</sub></td>
+</tr>
+</table>
+
+Also: **Rock Paper Scissors** · **Hide & Seek** · **Guess my Snack**
+
+<br>
+
+## The panel
+
+Right-click Lumi to open it. It stays open until you close it.
+
+<table>
+<tr>
+<td align="center"><img src="docs/img/panel-care.png" width="180"><br><sub>Care</sub></td>
+<td align="center"><img src="docs/img/panel-me.png" width="180"><br><sub>Me</sub></td>
+<td align="center"><img src="docs/img/panel-play.png" width="180"><br><sub>Play</sub></td>
+<td align="center"><img src="docs/img/panel-tools.png" width="180"><br><sub>Tools</sub></td>
+<td align="center"><img src="docs/img/panel-settings.png" width="180"><br><sub>Settings</sub></td>
+</tr>
+</table>
+
+<br>
+
+## Install
+
+1. Download **[Lumi.exe](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)** from the [latest release](https://github.com/divijmodi/Lumi/releases/latest).
+2. Double-click it. If SmartScreen says *"Windows protected your PC"*, click **More info → Run anyway** (the app isn't code-signed yet).
 3. Pick a girl or boy pet and give them a name. That's it.
 
-Lumi copies itself to `%LOCALAPPDATA%\Programs\Lumi`, adds a Start-menu shortcut and starts with Windows. No admin rights needed. You can turn off auto-start in ⚙.
+Lumi installs itself for your user in `%LOCALAPPDATA%\Programs\Lumi`, adds a Start menu shortcut and starts with Windows. No admin rights needed; auto-start can be switched off in Settings.
 
-**Requirements:** Windows 10 (version 2004+) or Windows 11, 64-bit. Nothing else to install; the exe is self-contained.
+**Requirements:** Windows 10 (version 2004 or newer) or Windows 11, 64-bit. Nothing else to install.
 
 | How to… | Do this |
 |---|---|
 | Open the panel | Right-click Lumi |
 | Move Lumi | Drag with the left mouse button |
-| Head pats | Rub the mouse over Lumi's hair |
-| Close the panel | ✕, `Esc`, or click outside |
-| Uninstall | Panel → ⚙ → **Uninstall Lumi** |
+| Give head pats | Rub the mouse over Lumi's hair |
+| Close the panel | Close button, `Esc`, or click outside |
+| Uninstall | Panel → Settings → **Uninstall Lumi** |
 
-## 🔒 Privacy
+<br>
 
-- **Offline.** Lumi doesn't connect to the internet. No accounts, ads or analytics.
-- **Your data stays local** in `%APPDATA%\Lumi` (moods, journal, notes, settings).
-- **No camera or microphone.**
-- **Hidden from screen capture** by default: Lumi doesn't show up in screenshots, recordings or screen sharing.
+## Privacy
 
-## ❓ FAQ
+| | |
+|---|---|
+| **Fully offline** | No internet, no servers, no accounts, no ads, no analytics. |
+| **Stays on your PC** | Moods, journal and notes are saved only in `%APPDATA%\Lumi`. |
+| **No camera or mic** | Lumi never uses your camera or microphone. |
+| **Hidden on screen share** | Invisible in screenshots, recordings and calls by default. |
 
-**Is it free?** Yes.
-**Is the source code available?** No, this repository only hosts the app download and its website.
-**Where are my notes saved?** `%APPDATA%\Lumi`. Use ⚙ → Backup to save a copy.
-**Can I use it on another PC?** Yes, just download Lumi.exe there. Use Backup / Restore to bring your data along.
+<br>
 
----
+## FAQ
 
-<p align="center">Made with ♥ · © 2026 Lumi. All rights reserved.</p>
+<details><summary><b>Is Lumi free?</b></summary>Yes, completely.</details>
+<details><summary><b>Is the source code available?</b></summary>No. This repository hosts the app download and its website only.</details>
+<details><summary><b>Where is my data saved?</b></summary>In <code>%APPDATA%\Lumi</code>. Use Settings → Backup to save a copy.</details>
+<details><summary><b>Can I use Lumi on another PC?</b></summary>Yes. Download Lumi.exe there, then use Backup / Restore to bring your data along.</details>
+<details><summary><b>Why does Windows show a warning?</b></summary>The exe isn't code-signed yet, so SmartScreen doesn't recognise it. Click More info → Run anyway.</details>
+
+<br>
+
+<div align="center">
+<img src="docs/img/walking.png" width="90"><br>
+<sub>Made with love · © 2026 Lumi · All rights reserved</sub>
+</div>

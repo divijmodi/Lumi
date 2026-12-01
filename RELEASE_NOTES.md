@@ -1,4 +1,4 @@
-## Lumi v1.0.0 🎉
+## Lumi v1.0.0
 
 The first public release of Lumi, your little desk pet for Windows.
 
