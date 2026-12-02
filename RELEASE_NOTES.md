@@ -15,7 +15,7 @@ The first public release of Lumi, your little desk pet for Windows, made by [Div
 - Snacks, head pats, Mochi the kitten, outfits and festival looks
 - 6 mini games (keyboard friendly) and 16 badges
 - English / Hinglish / Gujarati
-- **Stay active** (Settings, off by default): keeps the computer awake and nudges the mouse 1 pixel after a minute idle
+- **Stay active** (Settings, off by default): keeps the computer awake and, after 15 seconds idle, nudges the mouse 1 pixel and taps a harmless key (F15 on Windows, Shift on Mac)
 - Offline and private; hidden from screen capture by default
 
 ### Requirements
