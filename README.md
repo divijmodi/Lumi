@@ -42,7 +42,7 @@ reminds you to drink water, vibes to your music and grows a garden every time yo
 <td align="center"><img src="docs/img/focus.png" width="170"><br><b>Focus timer</b><br><sub>25 minutes focus, 5 minutes rest</sub></td>
 <td align="center"><img src="docs/img/garden.png" width="170"><br><b>Focus garden</b><br><sub>Grows with every session, wilts if you skip</sub></td>
 <td align="center"><img src="docs/img/exam.png" width="170"><br><b>Exam mode</b><br><sub>Quiet, no wandering, no pop-ups</sub></td>
-<td align="center"><img src="docs/img/reminder.png" width="170"><br><b>Reminders</b><br><sub>"5pm", "in 20 min", "tomorrow 9am"</sub></td>
+<td align="center"><img src="docs/img/reminder.png" width="170"><br><b>Reminders</b><br><sub>Quick tags or pick a day &amp; time</sub></td>
 </tr>
 <tr>
 <td align="center"><img src="docs/img/water.png" width="170"><br><b>Water tracker</b><br><sub>Hourly nudges and a daily glass goal</sub></td>
