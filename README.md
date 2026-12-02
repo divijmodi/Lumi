@@ -70,14 +70,14 @@ reminds you to drink water, vibes to your music and grows a garden every time yo
 
 ## Outfits & festivals
 
-Clothes unlock as your friendship grows. Lumi also dresses up for festivals by themselves (can be turned off).
+Girl and boy each have their own wardrobe (saved separately, so switching keeps both looks). Clothes unlock as your friendship grows, and Lumi dresses up for festivals by themselves (can be turned off).
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/hoodie.png" width="140"><br><sub>Cat-ear hoodie</sub></td>
-<td align="center"><img src="docs/img/kurti.png" width="140"><br><sub>Kurti + flowers</sub></td>
-<td align="center"><img src="docs/img/pajamas.png" width="140"><br><sub>Pajamas</sub></td>
-<td align="center"><img src="docs/img/beanie.png" width="140"><br><sub>Beanie</sub></td>
+<td align="center"><img src="docs/img/girl-bow.png" width="140"><br><sub>Her: pink hoodie + bow</sub></td>
+<td align="center"><img src="docs/img/kurti.png" width="140"><br><sub>Her: kurti + flowers</sub></td>
+<td align="center"><img src="docs/img/boy-cap.png" width="140"><br><sub>His: blue hoodie + cap</sub></td>
+<td align="center"><img src="docs/img/boy-kurta.png" width="140"><br><sub>His: kurta</sub></td>
 <td align="center"><img src="docs/img/sweater.png" width="140"><br><sub>Xmas sweater</sub></td>
 </tr>
 <tr>
