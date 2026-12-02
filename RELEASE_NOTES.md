@@ -1,27 +1,35 @@
-## Lumi v1.0.0
+## Lumi v1.1.0
 
-The first public release of Lumi, your little desk pet for Windows, made by [Divij Modi](https://github.com/divijmodi).
+A big update for Lumi, your little desk pet for Windows & Mac, made by [Divij Modi](https://github.com/divijmodi).
 
-**Windows:** download `Lumi.exe` below, double-click it, pick a girl or boy pet and give them a name.
+**Windows:** download `Lumi.exe` below and double-click it. Your pet, outfits and data carry over.
 
-**Mac (new!):** download `Lumi-mac-AppleSilicon.zip` (M1–M4 Macs) or `Lumi-mac-Intel.zip`, open it and drag **Lumi.app** to Applications. The first time, right-click Lumi → **Open**. If macOS says it "is damaged", run `xattr -cr /Applications/Lumi.app` in Terminal. Needs macOS 12+.
+**Mac:** download `Lumi-mac-AppleSilicon.zip` (M1–M4 Macs) or `Lumi-mac-Intel.zip`, open it and drag **Lumi.app** to Applications. The first time, right-click Lumi → **Open**. If macOS says it "is damaged", run `xattr -cr /Applications/Lumi.app` in Terminal. Needs macOS 12+.
 
-### Highlights
-- Pixel desk pet that wanders your screen and climbs on windows
-- Mood check-ins, weekly mood chart, journal, guided breathing
-- Focus timer with a growing focus garden, exam mode
-- Reminders, water tracker, eye-rest, screen-time nudges, timetable, sticky notes
-- Reacts to your music and shows notifications
-- Snacks, head pats, Mochi the kitten, outfits and festival looks
-- 6 mini games (keyboard friendly) and 16 badges
-- English / Hinglish / Gujarati
-- **Stay active** (Settings, off by default): keeps the computer awake and, after 15 seconds idle, nudges the mouse 1 pixel and taps a harmless key (F15 on Windows, Shift on Mac)
-- Offline and private; hidden from screen capture by default
+### New: games (Windows & Mac)
+- **Catch me!** She runs and dodges all over your screen (easy / normal / hard, best times saved)
+- **Hide & seek, for real:** the screen dims, then bushes, boxes, curtains, flower pots and leaf piles pop up. Click to search; she rustles, giggles and says warmer / colder
+- **Peekaboo**, **Fetch** (drag & throw a ball), **Mochi chase** and a **Dance party**
+- The Mac app now has every game: Snack Catch, Rock Paper Scissors, Guess my Snack, Tic-tac-toe and Snack Memory too
+
+### New: breaks & balance
+- Breaks that gently escalate: posture check → stretch → break → "i'm on strike 😤"
+- **Stretch with me**, a 30-second guided stretch
+- Lunch check, late-night care (drowsy after 10 pm, "please sleep" after 1 am), daily screen-time summary, weekend-work reminder
+- Welcome-back hellos that know how long you were away, day-aware good mornings, low-mood follow-ups, deadline pep talks, check-in streak parties, and a little sulk if you leave her for days
+
+### New: looks
+- Girl and boy each have their **own wardrobe**, saved separately
+- New defaults: pink hoodie + bow for her, blue hoodie + **cap** for him (no girly items for the boy)
+
+### New: handy
+- Times and dates are now **picked, not typed**: quick tags, a calendar and hour / minute / AM-PM dropdowns
+- **Stay active** (Settings, off by default): keeps the computer awake and nudges the mouse + a harmless key after 15 s idle
 
 ### Requirements
 - Windows 10 (2004+) or 11, 64-bit
 - macOS 12 Monterey or newer (Apple Silicon or Intel)
 
-The Mac version has the core features; notification bubbles, window climbing, mini games and screen-share hiding are Windows-only for now.
+The Mac version has everything except notification bubbles, window climbing and screen-share hiding (Windows-only for now).
 
 > SmartScreen may warn because the app isn't code-signed yet: click **More info → Run anyway**.

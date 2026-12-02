@@ -106,7 +106,7 @@ Girl and boy each have their own wardrobe (saved separately, so switching keeps 
 
 ## Games
 
-Eleven games. The new ones use your whole screen:
+Eleven games, on Windows and Mac. The new ones use your whole screen:
 
 <table>
 <tr>
@@ -175,7 +175,7 @@ Lumi installs itself for your user in `%LOCALAPPDATA%\Programs\Lumi`, adds a Sta
 Lumi has no Dock icon; she lives on your desktop. Right-click her for the panel (and **Settings → Quit**). "Open at login" can be switched on in Settings.
 **Needs:** macOS 12 Monterey or newer.
 
-The Mac version has the core features: wandering, mood check-ins, breathing, focus timer & garden, reminders, water, snacks, head pats, outfits, festivals, Mochi, battery alerts and all the break & balance care. Stay active works on Mac too: allow Lumi under **System Settings → Privacy & Security → Accessibility** for the mouse/key nudge. Notification bubbles, window climbing, games and screen-share hiding are Windows-only for now.
+The Mac version has everything, including all 11 games and the break & balance care, except notification bubbles, window climbing and screen-share hiding (Windows-only for now). For Stay active, allow Lumi under **System Settings → Privacy & Security → Accessibility**.
 
 | How to… | Do this |
 |---|---|
