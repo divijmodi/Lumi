@@ -64,7 +64,7 @@ reminds you to drink water, vibes to your music and grows a garden every time yo
 </tr>
 </table>
 
-**Plus:** eye rest 20-20-20 · screen-time nudges · journal · class timetable · sticky notes · photo mode · English / Hinglish / Gujarati · backup & restore · resizable · girl or boy pet with any name you like.
+**Plus:** eye rest 20-20-20 · screen-time nudges · journal · class timetable · sticky notes · photo mode · English / Hinglish / Gujarati · backup & restore · resizable · **stay active** (keeps your computer awake and gives the mouse a tiny nudge when you're idle; off by default) · girl or boy pet with any name you like.
 
 <br>
 
@@ -149,7 +149,7 @@ Lumi installs itself for your user in `%LOCALAPPDATA%\Programs\Lumi`, adds a Sta
 Lumi has no Dock icon; she lives on your desktop. Right-click her for the panel (and **Settings → Quit**). "Open at login" can be switched on in Settings.
 **Needs:** macOS 12 Monterey or newer.
 
-The Mac version has the core features: wandering, mood check-ins, breathing, focus timer & garden, reminders, water, snacks, head pats, outfits, festivals, Mochi and battery alerts. Notification bubbles, window climbing, mini games and screen-share hiding are Windows-only for now.
+The Mac version has the core features: wandering, mood check-ins, breathing, focus timer & garden, reminders, water, snacks, head pats, outfits, festivals, Mochi and battery alerts. Stay active works on Mac too: allow Lumi under **System Settings → Privacy & Security → Accessibility** for the mouse nudge. Notification bubbles, window climbing, mini games and screen-share hiding are Windows-only for now.
 
 | How to… | Do this |
 |---|---|
