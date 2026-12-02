@@ -66,6 +66,19 @@ reminds you to drink water, vibes to your music and grows a garden every time yo
 
 **Plus:** eye rest 20-20-20 · screen-time nudges · journal · class timetable · sticky notes · photo mode · English / Hinglish / Gujarati · backup & restore · resizable · **stay active** (keeps your computer awake and, after 15 seconds idle, gives the mouse a tiny nudge and taps a harmless key; off by default) · girl or boy pet with any name you like.
 
+### Breaks & balance
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/img/stretch.png" width="170"><br><b>Stretch with me</b><br><sub>30-second guided stretch</sub></td>
+<td align="center" width="25%"><img src="docs/img/strike.png" width="170"><br><b>Goes on strike</b><br><sub>posture → stretch → break → strike</sub></td>
+<td align="center" width="25%"><img src="docs/img/lunch.png" width="170"><br><b>Did you eat?</b><br><sub>lunch check after a busy morning</sub></td>
+<td align="center" width="25%"><img src="docs/img/late.png" width="170"><br><b>Late-night care</b><br><sub>drowsy after 10 pm, "please sleep" after 1 am</sub></td>
+</tr>
+</table>
+
+Also: welcome-back hellos that know how long you were away, day-aware good mornings, low-mood follow-ups, deadline pep talks, weekend-work and long-day reminders, check-in streak parties, and a little sulk if you leave her for days.
+
 <br>
 
 ## Outfits & festivals
@@ -91,9 +104,22 @@ Girl and boy each have their own wardrobe (saved separately, so switching keeps 
 
 <br>
 
-## Mini games
+## Games
 
-Six quick games for short breaks, all playable with the keyboard.
+Eleven games. The new ones use your whole screen:
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="docs/img/catch-me.png" width="170"><br><b>Catch me!</b><br><sub>she runs and dodges your mouse</sub></td>
+<td align="center" width="25%"><img src="docs/img/fetch.png" width="170"><br><b>Fetch</b><br><sub>drag and throw the ball</sub></td>
+<td align="center" width="25%"><img src="docs/img/dance.png" width="170"><br><b>Dance party</b><br><sub>20 seconds of moves</sub></td>
+<td align="center" width="25%"><img src="docs/img/mochi-chase.png" width="170"><br><b>Mochi chase</b><br><sub>help the toy mouse escape</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/img/hide-spots.png" width="640"><br><sub><b>Hide & seek:</b> hiding spots pop up all over your screen. Click to search; she rustles, giggles and says warmer / colder.</sub></p>
+
+Plus Peekaboo and the classics, all playable with the keyboard:
 
 <table>
 <tr>
@@ -103,7 +129,7 @@ Six quick games for short breaks, all playable with the keyboard.
 </tr>
 </table>
 
-Also: **Rock Paper Scissors** · **Hide & Seek** · **Guess my Snack**
+Also: **Rock Paper Scissors** · **Guess my Snack** · **Peekaboo** · surprise "play with me?" moments
 
 <br>
 
@@ -149,7 +175,7 @@ Lumi installs itself for your user in `%LOCALAPPDATA%\Programs\Lumi`, adds a Sta
 Lumi has no Dock icon; she lives on your desktop. Right-click her for the panel (and **Settings → Quit**). "Open at login" can be switched on in Settings.
 **Needs:** macOS 12 Monterey or newer.
 
-The Mac version has the core features: wandering, mood check-ins, breathing, focus timer & garden, reminders, water, snacks, head pats, outfits, festivals, Mochi and battery alerts. Stay active works on Mac too: allow Lumi under **System Settings → Privacy & Security → Accessibility** for the mouse/key nudge. Notification bubbles, window climbing, mini games and screen-share hiding are Windows-only for now.
+The Mac version has the core features: wandering, mood check-ins, breathing, focus timer & garden, reminders, water, snacks, head pats, outfits, festivals, Mochi, battery alerts and all the break & balance care. Stay active works on Mac too: allow Lumi under **System Settings → Privacy & Security → Accessibility** for the mouse/key nudge. Notification bubbles, window climbing, games and screen-share hiding are Windows-only for now.
 
 | How to… | Do this |
 |---|---|
