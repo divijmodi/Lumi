@@ -4,7 +4,7 @@ A big update for Lumi, your little desk pet for Windows & Mac, made by [Divij Mo
 
 **Windows:** download `Lumi.exe` below and double-click it. Your pet, outfits and data carry over.
 
-**Mac:** download `Lumi-mac-AppleSilicon.zip` (M1–M4 Macs) or `Lumi-mac-Intel.zip`, open it and drag **Lumi.app** to Applications. The first time, right-click Lumi → **Open**. If macOS says it "is damaged", run `xattr -cr /Applications/Lumi.app` in Terminal. Needs macOS 12+.
+**Mac:** download `Lumi-mac-AppleSilicon.dmg` (M1–M4 Macs) or `Lumi-mac-Intel.dmg`, open it and drag **Lumi** onto the Applications folder. (The .zip files are the same app, if you prefer them.) The first time, right-click Lumi → **Open**. If macOS still blocks it, go to System Settings → Privacy & Security → Open Anyway. Needs macOS 12+.
 
 ### New: games (Windows & Mac)
 - **Catch me!** She runs and dodges all over your screen (easy / normal / hard, best times saved)

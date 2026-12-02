@@ -163,12 +163,14 @@ Lumi installs itself for your user in `%LOCALAPPDATA%\Programs\Lumi`, adds a Sta
 <a id="mac"></a>
 ### Mac
 
-1. Download the zip for your Mac:
-   - **[Apple Silicon (M1–M4)](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-AppleSilicon.zip)** — most Macs from 2020 on
-   - **[Intel Mac](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-Intel.zip)**
+1. Download the .dmg for your Mac:
+   - **[Apple Silicon (M1–M4)](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-AppleSilicon.dmg)** — most Macs from 2020 on
+   - **[Intel Mac](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-Intel.dmg)**
+
+   (Prefer a .zip? [Apple Silicon](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-AppleSilicon.zip) · [Intel](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-Intel.zip))
 
    Not sure? Apple menu → *About This Mac*. "Chip: Apple M…" means Apple Silicon.
-2. Open the zip and drag **Lumi.app** into **Applications**.
+2. Open the .dmg and drag **Lumi** onto the **Applications** folder.
 3. The first time, **right-click Lumi → Open → Open**. On macOS 15, if it's blocked, go to **System Settings → Privacy & Security** and click **Open Anyway**.
 4. If macOS says the app *"is damaged"*, open Terminal and run `xattr -cr /Applications/Lumi.app`, then open it again. (This happens because the app isn't notarized by Apple yet.)
 
