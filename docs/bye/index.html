@@ -77,8 +77,9 @@
 
 <script>
 // ---- Google Form (paste from the form's pre-filled link) ----
-const FORM = "";   // https://docs.google.com/forms/d/e/<FORM ID>/formResponse
-const ENTRY = { rating: "", reason: "", comment: "", version: "", windows: "", screen: "", language: "", days: "", source: "" };
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSe9haRUjLnSqpi0ShGODwD1iV7PSIwoGU2HO6H1YN8tf2Umkw/formResponse";
+const ENTRY = { rating: "entry.289349540", reason: "entry.953484525", comment: "entry.55294398", version: "entry.2120050907", windows: "entry.651980097",
+  screen: "entry.1266759409", language: "entry.839241221", days: "entry.1715101087", source: "entry.1636369915" };
 
 const q = new URLSearchParams(location.search);
 const keys = ["v", "os", "src", "scr", "lang", "days"];
@@ -116,12 +117,15 @@ if (ok) {
   });
 
   const info = { version: q.get("v"), windows: q.get("os"), screen: q.get("scr"), language: q.get("lang"), days: q.get("days"), source: q.get("src") };
-  const names = { version: "Lumi version", windows: "Windows version", screen: "Screen size", language: "Lumi's language setting", days: "Days you used Lumi", source: "Installed from (Store / exe)" };
+  const names = { version: "Lumi version", windows: "Windows version", screen: "Screen size", language: "Lumi's language setting", days: "Days you used Lumi", source: "Installed from + anonymous device code" };
   const ul = document.getElementById("info");
   for (const k in info) { const li = document.createElement("li"); li.textContent = names[k] + ": " + info[k]; ul.appendChild(li); }
   [["Your star rating, reason and comment (if you add them)"]].forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
 
-  const done = () => { document.getElementById("form").style.display = "none"; document.getElementById("thanks").style.display = "block"; history.replaceState(null, "", location.pathname); };
+  const sentKey = "lumi-bye-" + q.get("src");
+  let sentBefore = false; try { sentBefore = localStorage.getItem(sentKey) === "1"; } catch (e) {}
+  const done = () => { try { localStorage.setItem(sentKey, "1"); } catch (e) {} document.getElementById("form").style.display = "none"; document.getElementById("thanks").style.display = "block"; history.replaceState(null, "", location.pathname); };
+  if (sentBefore) { document.getElementById("form").style.display = "none"; document.getElementById("thanks").style.display = "block"; }
   document.getElementById("skip").onclick = () => { location.href = "../"; };
   document.getElementById("send").onclick = async () => {
     const send = document.getElementById("send"); send.disabled = true; send.textContent = "Sending...";
