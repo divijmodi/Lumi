@@ -13,8 +13,6 @@
   <!-- tile -->
   <rect x="2" y="2" width="124" height="124" rx="34" fill="url(#bg)"/>
   <rect x="2" y="2" width="124" height="124" rx="34" fill="url(#glow)"/>
-  <!-- sparkle (Lumi = light) -->
-  <path d="M105 18 L108 27 L117 30 L108 33 L105 42 L102 33 L93 30 L102 27 Z" fill="#FFF3B8"/>
 
   <g stroke="#3A2418" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
     <!-- curly hair behind -->
