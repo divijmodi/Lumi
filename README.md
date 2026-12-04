@@ -13,7 +13,7 @@ reminds you to drink water, vibes to your music and grows a garden every time yo
 
 <br>
 
-[![Download for Windows](https://img.shields.io/badge/Windows-Lumi.exe-3F7CC9?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)
+[![Get it on Microsoft Store](https://img.shields.io/badge/Windows-Microsoft%20Store-3F7CC9?style=for-the-badge&logo=windows&logoColor=white)](https://apps.microsoft.com/detail/9PJQM8C74700)
 &nbsp;
 [![Download for Mac](https://img.shields.io/badge/Mac-Apple%20Silicon%20%7C%20Intel-5E9EEB?style=for-the-badge&logo=apple&logoColor=white)](#mac)
 &nbsp;
@@ -153,11 +153,10 @@ Right-click Lumi to open it. It stays open until you close it.
 
 ### Windows
 
-1. Download **[Lumi.exe](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)**.
-2. Double-click it. If SmartScreen says *"Windows protected your PC"*, click **More info → Run anyway** (the app isn't code-signed yet).
-3. Pick a girl or boy pet and give them a name. That's it.
+1. Get Lumi from the **[Microsoft Store](https://apps.microsoft.com/detail/9PJQM8C74700)** and click **Get**. It installs safely with no warnings and updates by itself.
+2. Open Lumi, pick a girl or boy pet, give them a name (and your birthday if you like). That's it.
 
-Lumi installs itself for your user in `%LOCALAPPDATA%\Programs\Lumi`, adds a Start menu shortcut and starts with Windows. No admin rights needed; auto-start can be switched off in Settings.
+Can't use the Store? Download **[Lumi.exe](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe)** instead. If SmartScreen says *"Windows protected your PC"*, click **More info → Run anyway**. (On new Windows 11 laptops with Smart App Control, only the Store version runs.)
 **Needs:** Windows 10 (2004+) or Windows 11, 64-bit.
 
 <a id="mac"></a>
@@ -205,7 +204,7 @@ The Mac version has everything, including all 11 games and the break & balance c
 <details><summary><b>Is Lumi free?</b></summary>Yes, completely.</details>
 <details><summary><b>Is the source code available?</b></summary>No. This repository hosts the app download and its website only.</details>
 <details><summary><b>Where is my data saved?</b></summary>In <code>%APPDATA%\Lumi</code>. Use Settings → Backup to save a copy.</details>
-<details><summary><b>Can I use Lumi on another PC?</b></summary>Yes. Download Lumi.exe there, then use Backup / Restore to bring your data along.</details>
+<details><summary><b>Can I use Lumi on another PC?</b></summary>Yes. Install it from the [Microsoft Store](https://apps.microsoft.com/detail/9PJQM8C74700) there, then use Backup / Restore to bring your data along.</details>
 <details><summary><b>Is there an iPhone or Android app?</b></summary>Not yet. Lumi is a desktop pet for Windows and Mac.</details>
 <details><summary><b>Why does Windows show a warning?</b></summary>The exe isn't code-signed yet, so SmartScreen doesn't recognise it. Click More info → Run anyway.</details>
 
