@@ -163,10 +163,10 @@ Can't use the Store? Download **[Lumi.exe](https://github.com/divijmodi/Lumi/rel
 ### Mac
 
 1. Download the .dmg for your Mac:
-   - **[Apple Silicon (M1–M4)](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-AppleSilicon.dmg)** — most Macs from 2020 on
-   - **[Intel Mac](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-Intel.dmg)**
+   - **[Apple Silicon (M1–M4)](https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-AppleSilicon.dmg)** — most Macs from 2020 on
+   - **[Intel Mac](https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-Intel.dmg)**
 
-   (Prefer a .zip? [Apple Silicon](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-AppleSilicon.zip) · [Intel](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi-mac-Intel.zip))
+   (Prefer a .zip? [Apple Silicon](https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-AppleSilicon.zip) · [Intel](https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-Intel.zip))
 
    Not sure? Apple menu → *About This Mac*. "Chip: Apple M…" means Apple Silicon.
 2. Open the .dmg and drag **Lumi** onto the **Applications** folder.
