@@ -1,6 +1,6 @@
 ## Lumi v1.1.0
 
-A big update for Lumi, your little desk pet for Windows & Mac, made by [Divij Modi](https://github.com/divijmodi).
+A big update for Lumi, your little desk pet for Windows & Mac, made by [Divij P. Modi](https://github.com/divijmodi).
 
 **Windows:** download `Lumi.exe` below and double-click it. Your pet, outfits and data carry over.
 

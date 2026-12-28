@@ -6,7 +6,7 @@
 
 ### your little desk pet for Windows & Mac
 
-<sub>designed &amp; developed by <a href="https://github.com/divijmodi"><b>Divij Modi</b></a></sub>
+<sub>designed &amp; developed by <a href="https://github.com/divijmodi"><b>Divij P. Modi</b></a></sub>
 
 A tiny pixel friend who lives on your desktop. Lumi wanders around, checks in on how you feel,<br>
 reminds you to drink water, vibes to your music and grows a garden every time you focus.
@@ -214,8 +214,8 @@ The Mac version has everything, including all 11 games and the break & balance c
 
 <table>
 <tr>
-<td><a href="https://github.com/divijmodi"><img src="https://github.com/divijmodi.png?size=160" width="80" alt="Divij Modi"></a></td>
-<td><b>Divij Modi</b><br>Designer &amp; developer of Lumi<br><a href="https://github.com/divijmodi">@divijmodi</a> on GitHub</td>
+<td><a href="https://github.com/divijmodi"><img src="https://github.com/divijmodi.png?size=160" width="80" alt="Divij P. Modi"></a></td>
+<td><b>Divij P. Modi</b><br>Designer &amp; developer of Lumi<br><a href="https://github.com/divijmodi">@divijmodi</a> on GitHub</td>
 </tr>
 </table>
 
@@ -225,5 +225,5 @@ Found a bug or have an idea for Lumi? [Open an issue](https://github.com/divijmo
 
 <div align="center">
 <img src="docs/img/walking.png" width="90"><br>
-<sub>Made with love by Divij Modi · © 2026 Divij Modi · All rights reserved</sub>
+<sub>Made with love by Divij P. Modi · © 2026 Divij P. Modi · All rights reserved</sub>
 </div>
