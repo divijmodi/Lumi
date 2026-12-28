@@ -2,8 +2,6 @@
 
 <img src="docs/img/girl-excited.png" width="150" alt="Lumi (girl)">&nbsp;&nbsp;&nbsp;&nbsp;<img src="docs/img/boy-excited.png" width="150" alt="Lumi (boy)">
 
-<img src="docs/img/logo-192.png" width="96" alt="Lumi logo">
-
 # Lumi
 
 ### your little desk pet for Windows & Mac
