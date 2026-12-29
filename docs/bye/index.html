@@ -78,6 +78,7 @@
 <script>
 // ---- Google Form (paste from the form's pre-filled link) ----
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSe9haRUjLnSqpi0ShGODwD1iV7PSIwoGU2HO6H1YN8tf2Umkw/formResponse";
+const SERVER = "https://lumichat-eqa4fke0hfdmbvbp.malaysiawest-01.azurewebsites.net/api/lumi/feedback";   // Lumi's own server (also gets the same feedback)
 const ENTRY = { rating: "entry.289349540", reason: "entry.953484525", comment: "entry.55294398", version: "entry.2120050907", windows: "entry.651980097",
   screen: "entry.1266759409", language: "entry.839241221", days: "entry.1715101087", source: "entry.1636369915" };
 
@@ -135,6 +136,17 @@ if (ok) {
       for (const k in ENTRY) if (ENTRY[k] && all[k]) body.append(ENTRY[k], all[k]);
       try { await fetch(FORM, { method: "POST", mode: "no-cors", body }); } catch (e) {}
     }
+    // also send it to Lumi's own server, in the background: if it's slow or down, the thank-you still shows straight away
+    try {
+      const src = (info.source || "").split(" · #");
+      const ctl = typeof AbortController === "function" ? new AbortController() : null;
+      if (ctl) setTimeout(() => ctl.abort(), 8000);
+      fetch(SERVER, {
+        method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, signal: ctl ? ctl.signal : undefined,
+        body: JSON.stringify({ rating: rating || null, reason: all.reason || null, comment: all.comment || null, version: info.version, windows: info.windows,
+          screen: info.screen, language: info.language, days: parseInt(info.days, 10) || null, source: src[0] || null, device: src[1] || null, origin: "bye" })
+      }).catch(() => {});
+    } catch (e) {}
     done();
   };
 }
