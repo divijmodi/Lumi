@@ -71,9 +71,14 @@
   <li>your public keys, so friends' Lumis can lock messages for you</li>
   <li>who your friends are, friend requests, and who you've blocked</li>
   <li>locked messages waiting for a friend who is offline. They are deleted as soon as they're delivered, or after 30 days if never collected</li>
+  <li>locked photos, files and voice notes waiting to be delivered (up to 20 MB each). They are end-to-end encrypted like messages, so the server can't open them, and they are deleted after delivery or after 30 days at most</li>
+  <li>for group chats: the group's name, who is in it and who the admins are. Group messages themselves stay end-to-end encrypted</li>
+  <li>the names of the PCs linked to your account (by default the Windows name or "second PC"; up to 5 PCs), so you can see and remove them</li>
   <li>when you were last online (friends only, and you can hide it), your time zone offset (so your daily limit resets at your midnight), how many messages you sent today and in total, and whether you have unlimited messaging</li>
   <li>the IP address of a wrong friend-code attempt, to stop people guessing codes. It's deleted after 2 hours</li>
 </ul>
+<p>Reactions are end-to-end encrypted like messages. Link previews are made by the sender's own PC, never by the server, and Lumi won't fetch previews for addresses on your local network.</p>
+
 <p>The server never sees the text of your messages, your chats' contents, or anything else from Lumi. Your chat history is saved only on your computer, encrypted.</p>
 <p><strong>Reports.</strong> If you report someone, your reason is sent to me, plus any messages you choose to attach. Only you decide what's attached; I use reports only to keep Lumi Chat safe, for example by suspending an account.</p>
 <p><strong>Where it's stored.</strong> The server runs on Microsoft Azure (Malaysia) and its database on Neon (AWS, Singapore). They host the data for me and don't use it for anything else.</p>
