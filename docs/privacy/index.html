@@ -15,7 +15,7 @@
 </head>
 <body>
 <h1>Lumi – Desk Pet: Privacy Policy</h1>
-<p><em>Last updated: 29 December 2026 (Lumi 2.0.0) · applies to Lumi for Windows and Mac</em></p>
+<p><em>Last updated: 1 January 2027 (Lumi 2.1.0) · applies to Lumi for Windows and Mac</em></p>
 
 <p>Lumi is a desk pet made by Divij P. Modi. <strong>Everything Lumi saves stays on your own computer.</strong> Lumi has no ads, and it never sends your notes, check-ins, names or anything you type. The only things it ever sends are an anonymous install count, feedback and crash reports if you choose to send them, and an unlock code if you enter one (all described below). The one exception is <strong>Lumi Chat</strong>, an optional chat with friends that is off until you turn it on; what it sends is explained in its own section below.</p>
 
@@ -29,8 +29,21 @@
   <li>your photo album, family tree and the looks you unlocked</li>
   <li>your pet's food, level and outfits</li>
   <li>song "vibes" you teach her</li>
+  <li>your diary pages and diary photos (new in 2.1, see below)</li>
+  <li>the life photo album Lumi keeps of her moments with you</li>
+  <li>reminders and exam countdowns you set</li>
 </ul>
+<p>Seasons and festival looks come from your computer's own date. Lumi doesn't look up where you are to pick them.</p>
 <p>You can export or restore a backup from Lumi's panel. A sticky note is only saved as a separate text file if you click save and choose where. Uninstalling Lumi removes the app. For the Microsoft Store version, Windows also removes its data.</p>
+
+<h2>Diary (new in 2.1)</h2>
+<p>Lumi's diary keeps your pages and the photos you add to them only on your computer, in Lumi's own folder. They are encrypted for your Windows user account. If you set a PIN, pages are also locked with a key made from that PIN, so nobody (not even me) can open them without it, and a forgotten PIN can't be recovered. If you choose Windows Hello instead, Windows checks it's you and only then opens the diary window. "Save as PDF" and the diary backup file are made on your computer and saved where you choose. Nothing in the diary is ever sent anywhere.</p>
+
+<h2>Life photo album</h2>
+<p>The album of Lumi's moments with you is saved only on your computer. "Save to PC" and "set as wallpaper" stay on your PC. If you press "share with a friend", the photo is sent through Lumi Chat, end-to-end encrypted, exactly like any other Lumi Chat photo (see below).</p>
+
+<h2>Tray icon</h2>
+<p>Lumi shows a small icon in the Windows notification area so you can open her panel, hide her or quit. It only shows a menu; it doesn't read or send anything.</p>
 
 <h2>Notifications (Windows, only if you allow it)</h2>
 <p>If you turn on "Show notifications" and Windows asks you for permission, Lumi reads new Windows notifications so she can show them in her speech bubble. They are shown on screen only. Lumi does not save or send them anywhere. You can turn this off in Lumi's panel or in Windows Settings.</p>
@@ -39,7 +52,7 @@
 <p>Lumi reads the "now playing" song title and artist so she can react to your music and show play, pause and skip buttons. On Windows this comes from Windows' media controls. On Mac, Lumi asks Spotify or Apple Music, and macOS asks your permission first. She can also check which app is in front, such as YouTube, for gentle screen-time reminders. This is used only on your computer, at that moment, and is not sent anywhere.</p>
 
 <h2>Stay active (off unless you turn it on)</h2>
-<p>When you switch on "Stay active", Lumi keeps your computer awake. After 15 seconds without input she glides the mouse pointer around the screen and taps one key that does nothing: F15 on Windows (no app or shortcut uses it), Shift on its own on the Mac app. Your text cursor, videos and pages are never moved. To stop the moment you come back, Lumi notices <em>that</em> you moved the mouse or pressed a key. She does not record which keys you press, what you type or where you click, and nothing is saved or sent. On Mac this needs Accessibility permission, which you can remove at any time in System Settings.</p>
+<p>When you switch on "Stay active", Lumi keeps your computer awake while you're away. You choose what she does (glide the mouse and tap a key, glide only, or key taps only), how long to wait first (15 seconds to 5 minutes), whether the mouse glides over the whole screen or in a small circle near the pointer, and how fast. The key she taps does nothing: F15 on Windows (no app or shortcut uses it), Shift on its own on the Mac app. She never moves the mouse while a button is held down. Your text cursor, videos and pages are never moved. To stop the moment you come back, Lumi notices <em>that</em> you moved the mouse or pressed a key. She does not record which keys you press, what you type or where you click, and nothing is saved or sent. On Mac this needs Accessibility permission, which you can remove at any time in System Settings.</p>
 
 <h2>Anonymous install count</h2>
 <p>The first time Lumi runs, it sends one anonymous message so I can count how many people installed it: Lumi's version, your Windows version (for example "Windows 11, build 26100"), whether it came from the Microsoft Store or the website, the country/region set in Windows, and an anonymous device code. The device code is a scrambled, one-way code made from Windows' random machine number, so reinstalling Lumi on the same PC isn't counted twice. It can't be turned back into anything about you or your PC. It does not include your name, username, computer name or email, and it is sent only once per install. It goes to a Google Form that only I can see, and to Lumi's own server (Microsoft Azure, Malaysia; its database is on Neon, AWS, Singapore).</p>
@@ -51,7 +64,10 @@
 <p>Lumi for Windows no longer has clipboard history. In the older Mac app, if you switch on "Clipboard history", Lumi keeps the last 10 pieces of text you copied so you can paste them again with Ctrl+Alt+V. They are kept in memory only: never saved to disk, never sent anywhere, and gone when Lumi closes or you switch the setting off.</p>
 
 <h2>Crash reports (only with your OK)</h2>
-<p>If Lumi hits a bug, she can ask whether to send a short error report so it gets fixed (or send them automatically, if you choose that in settings). A report contains the first part of the technical error, Lumi's version, your Windows version, screen size and the anonymous device code. Your user folder name is removed from it. It goes to the same Google Form as feedback and to Lumi's own server (Microsoft Azure, Malaysia; its database is on Neon, AWS, Singapore).</p>
+<p>If Lumi hits a bug, she can ask whether to send a short error report so it gets fixed (or send them automatically, if you choose that in settings). A report contains the first part of the technical error, Lumi's version, your Windows version, screen size and the anonymous device code. Before anything is sent, Lumi removes your Windows user name, your PC's name, your user folder and other folder paths, and any email addresses from it. If a report can't be sent (for example you're offline), it waits in a small file in Lumi's own folder on your computer and is sent the next time Lumi checks and can reach the internet; then the file is deleted. If you turn crash reports off, queued ones aren't sent. Reports go to the same Google Form as feedback and to Lumi's own server (Microsoft Azure, Malaysia; its database is on Neon, AWS, Singapore).</p>
+
+<h2>Alert emails to me</h2>
+<p>So I can fix problems quickly, Lumi's server emails me (only me) about new feedback, new or returning crash reports, reports about a Lumi Chat user, and when the monthly photo-sharing limit is nearly used up. These emails contain only what the server already has as described on this page (for example the feedback text, the cleaned crash report, or the usernames and reason in a report). They never contain your chat messages.</p>
 
 <h2>Unlock codes (only if you enter one)</h2>
 <p>Some extra looks and features (for example the Starter accessories) are unlocked with a one-time code, in Settings → Enter a code. This works without Lumi Chat. When you enter a code, Lumi sends it to Lumi's own server (Microsoft Azure, Malaysia; its database is on Neon, AWS, Singapore) to check it. The server keeps a scrambled form of the code, the anonymous device code, your Lumi Chat account if chat is on, and when it was redeemed, so each code works once and stays tied to you.</p>
@@ -83,7 +99,7 @@
 <p>The server never sees the text of your messages, your chats' contents, or anything else from Lumi. Your chat history is saved only on your computer, encrypted.</p>
 <p><strong>Reports.</strong> If you report someone, your reason is sent to me, plus any messages you choose to attach. Only you decide what's attached; I use reports only to keep Lumi Chat safe, for example by suspending an account.</p>
 <p><strong>Where it's stored.</strong> The server runs on Microsoft Azure (Malaysia) and its database on Neon (AWS, Singapore). They host the data for me and don't use it for anything else.</p>
-<p><strong>Deleting.</strong> "Delete account" in Lumi Chat's settings removes your account, friends, codes and waiting messages from the server straight away, and deletes your chats and keys from your computer. "Export chats" makes a readable copy in your Documents folder first if you want one.</p>
+<p><strong>Deleting.</strong> "Delete account" in Lumi Chat's settings removes your account, friends, codes and waiting messages from the server straight away, and deletes your chats and keys from your computer. So that nobody can later take your old username and pretend to be you, the server keeps only a one-way scrambled form (a hash) of it and the date, which can't be turned back into the name. "Export chats" makes a readable copy in your Documents folder first if you want one.</p>
 
 <h2>Exam mode (only if you turn it on)</h2>
 <p>If you turn on "Close distracting sites" in exam mode, Lumi looks only at the <em>title</em> of the window in front (and which program it is) to spot the sites and apps you chose as distractions. She doesn't read the page, your browsing history, web addresses or anything you type, and nothing is saved or sent. To close a distracting tab she presses Ctrl+W in that browser, only after checking the title again; other apps are only minimised. Your list of distractions stays on your computer.</p>

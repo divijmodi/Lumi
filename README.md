@@ -31,6 +31,19 @@ reminds you to drink water, vibes to your music and grows a garden every time yo
 
 <br>
 
+## New in Lumi 2.1.0
+
+- **Personal diary** with photos, a PIN or Windows Hello lock and PDF export. It stays on your PC.
+- **Life photo album**: a photo at every stage of her life. Set one as wallpaper or share it with a friend.
+- **Exam countdown** and gentle water and eye-rest breaks.
+- **Seasons and festivals**: snow, monsoon rain, Diwali, Holi, Uttarayan, Navratri, Raksha Bandhan, Christmas, New Year and more.
+- **Many more feelings**, a new Moody trait, a guided tour and a **tray icon**.
+- **Stay active, your way**: mouse glide and/or key taps, start after 15 s to 5 min, whole screen or a small circle, slow to fast.
+
+Windows: Microsoft Store or [Lumi.exe](https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe). The Mac app is still 1.2.4.
+
+<br>
+
 ## What Lumi does
 
 <table>
@@ -194,10 +207,12 @@ The Mac version has everything, including all 11 games and the break & balance c
 
 | | |
 |---|---|
-| **Fully offline** | No internet, no servers, no accounts, no ads, no analytics. |
-| **Stays on your PC** | Moods, journal and notes are saved only in `%APPDATA%\Lumi`. |
+| **Offline by default** | No ads, no analytics, no account needed. Lumi Chat and weather are optional, and chat is end-to-end encrypted. |
+| **Stays on your PC** | Moods, diary, photos and notes are saved only on your PC. The diary can be locked with a PIN or Windows Hello. |
 | **No camera or mic** | Lumi never uses your camera or microphone. |
 | **Hidden on screen share** | Invisible in screenshots, recordings and calls by default. |
+
+Full details: [privacy policy](https://divijmodi.github.io/Lumi/privacy/).
 
 <br>
 
