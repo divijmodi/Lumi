@@ -31,6 +31,10 @@ reminds you to drink water, vibes to your music and grows a garden every time yo
 
 <br>
 
+## New in Lumi 2.1.1
+
+Fixes: the guided tour stays open, windows come to the front, more Hindi and Gujarati, and a portfolio button in Settings.
+
 ## New in Lumi 2.1.0
 
 - **Personal diary** with photos, a PIN or Windows Hello lock and PDF export. It stays on your PC.
