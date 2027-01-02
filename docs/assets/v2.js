@@ -7,53 +7,43 @@
   const still = L.reduce;
   const phone = matchMedia('(max-width:900px)');
 
-  /* ---------- the chapters: colour, word behind her, her picture, her things around her ---------- */
+  /* ---------- the chapters: colour, word behind her, her picture, and little glass cards of what she does ---------- */
+  const I = id => '<svg class="i" aria-hidden="true"><use href="assets/icons.svg#' + id + '"/></svg>';
+  const bar = (label, pct, col) => `<div class="gc-bar"><span>${label}</span><i><b style="width:${pct}%;background:${col}"></b></i><em>${pct}%</em></div>`;
+  const row = (ic, t, s) => `<div class="gc-row">${I(ic)}<div><b>${t}</b>${s ? '<small>' + s + '</small>' : ''}</div></div>`;
   const CH = [
-    { c: '#E4572E', ink: '#fff', w: 'LUMI', g: 'girl-excited', b: 'boy-excited', p: ['heart', 'cookie', 'note', 'drop', 'gift', 'mango', 'chat'] },
-    { c: '#F4A63A', ink: '#3B1D00', w: 'YUM', g: 'eating', b: 'boy-excited', p: ['cookie', 'mango', 'chai', 'heart', 'pill', 'cookie', 'mango'] },
-    { c: '#E8466F', ink: '#fff', w: 'EXAMS', g: 'exam', b: 'boy-plain', p: ['book', 'pencil', 'book2', 'clock', 'pencil', 'book', 'heart'] },
-    { c: '#0C8C69', ink: '#fff', w: 'FOCUS', g: 'breathe-in', b: 'boy-plain', p: ['leaf', 'drop', 'clock', 'leaf', 'drop', 'chai', 'leaf'] },
-    { c: '#6A4CF0', ink: '#fff', w: 'VIBES', g: 'music', b: 'boy-cap', p: ['note', 'headphones', 'note', 'heart', 'note', 'headphones', 'note'] },
-    { c: '#1F74E8', ink: '#fff', w: 'FRIENDS', g: 'dance', b: 'boy-excited', p: ['chat', 'pad', 'heart', 'gift', 'chat', 'heart', 'pad'] },
-    { c: '#26245E', ink: '#fff', w: 'ZZZ', g: 'late', b: 'boy-plain', p: ['moon', 'zzz', 'chai', 'moon', 'drop', 'zzz', 'heart'] },
+    { c: '#E4572E', ink: '#fff', w: 'LUMI', img: 'excited', cards: [bar('Tummy', 80, '#FFB35C') + bar('Mood', 92, '#F0779E'), row('heartf', 'Friendship', 'level 6 · 152 hearts'), '<div class="gc-say">hi! i&#39;m Lumi :)</div>', row('shield', 'Free', 'no account · no ads'), row('laptop', 'Windows &amp; Mac', '')] },
+    { c: '#F4A63A', ink: '#3B1D00', w: 'YUM', img: 'eating', cards: [row('cookie', 'Maggi', 'tummy +40'), bar('Tummy', 90, '#FFB35C'), row('heartf', 'Head pats', 'friendship +1'), row('pill', 'Caught a cold?', 'medicine + blanket'), row('cup', 'Chai', 'her favourite')] },
+    { c: '#E8466F', ink: '#fff', w: 'EXAMS', img: 'exam', cards: ['<div class="gc-big"><b>12</b><span>days to<br>Physics</span></div>', '<div class="gc-tab"><span>Instagram</span><i>' + I('x') + '</i></div>', row('list', 'Today', 'Waves · Optics'), row('check', 'YouTube', 'allowed for study'), row('timer', 'Exam mode', '2h · on')] },
+    { c: '#0C8C69', ink: '#fff', w: 'FOCUS', img: 'breathe', cards: ['<div class="gc-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18"/></svg><b>25:00</b></div>', row('leaf', 'Breathe', '48 calm seconds'), '<div class="gc-glasses">' + '<i class="on"></i>'.repeat(6) + '<i></i><i></i><span>6 / 8 glasses</span></div>', row('flame', '5-day streak', 'keep going'), row('eye', 'Eye rest', '20 · 20 · 20')] },
+    { c: '#6A4CF0', ink: '#fff', w: 'VIBES', img: 'music', cards: ['<div class="gc-eq"><i></i><i></i><i></i><i></i><i></i><span>a song is playing</span></div>', row('mouse', 'Middle-click her', 'play / pause'), row('chev', 'Scroll on her', 'next song'), row('headphones', 'Headphones on', ''), row('heartf', 'this one&#39;s a bop!', '')] },
+    { c: '#1F74E8', ink: '#fff', w: 'FRIENDS', img: 'dance', cards: ['<div class="gc-chat"><small>Sam</small>tic-tac-toe after dinner?</div>', '<div class="gc-visit"><b>Pari&#39;s Lumi wants to visit</b><span><em>let her in</em><em>not now</em></span></div>', row('trophy', 'You 2 – 0 Sam', 'tic-tac-toe'), row('heartf', 'Missing you', 'a visit from a friend'), row('lock', 'End-to-end encrypted', '')] },
+    { c: '#26245E', ink: '#fff', w: 'ZZZ', img: 'late', cards: [row('moon', 'Bedtime', '11:00 pm · wind down'), '<div class="gc-say">dreaming about the cookie you gave me</div>', row('cup', 'Stay active', 'keeps your PC awake'), row('alarm', 'Quiet hours', 'no pings at night'), row('heartf', 'good night', '')] },
   ];
-  // where her things float: x%, y%, size px, depth (near things are big and in front, far things small and soft)
-  const SLOTS = [
-    { x: 38, y: 20, s: 76, d: 'far' }, { x: 64, y: 13, s: 104, d: 'mid' }, { x: 80, y: 32, s: 150, d: 'near' },
-    { x: 36, y: 66, s: 112, d: 'mid' }, { x: 78, y: 74, s: 136, d: 'near' }, { x: 63, y: 90, s: 70, d: 'far' }, { x: 45, y: 86, s: 60, d: 'far' },
-  ];
-  const PHONE_SLOTS = [
-    { x: 12, y: 14, s: 76, d: 'far' }, { x: 84, y: 12, s: 96, d: 'mid' }, { x: 86, y: 40, s: 130, d: 'near' },
-    { x: 12, y: 42, s: 110, d: 'mid' }, { x: 70, y: 52, s: 80, d: 'far' }, { x: 30, y: 8, s: 60, d: 'far' }, { x: 50, y: 56, s: 0, d: 'far' },
-  ];
-  const DEPTH = { far: .25, mid: .6, near: 1 };
-
+  // where the cards float: x%, y%, depth (near = big and sharp, far = small and soft)
+  const SLOTS = [{ x: 76, y: 22, d: 'near' }, { x: 80, y: 66, d: 'near' }, { x: 36, y: 84, d: 'mid' }, { x: 35, y: 14, d: 'far' }, { x: 64, y: 91, d: 'far' }];
+  const PHONE_SLOTS = [{ x: 74, y: 12, d: 'near' }, { x: 26, y: 52, d: 'mid' }, { x: 26, y: 12, d: 'far' }, { x: 78, y: 52, d: 'far' }, { x: 0, y: 0, d: 'hide' }];
+  const DEPTH = { far: .3, mid: .6, near: 1, hide: 0 };
   const journey = $('.journey'), pin = $('.jpin'), word = $('[data-word]'), lumi = $('.jlumi'), img = $('[data-lumi]'), propsBox = $('.jprops');
   const copies = $$('.jc'), menu = $$('.jmenu button'), top = $('[data-top]');
   const props = SLOTS.map((s, i) => {
     const d = document.createElement('div');
     d.className = 'prop ' + s.d;
-    d.innerHTML = '<svg viewBox="0 0 100 100"><use href="#p-heart"/></svg>';
+    d.innerHTML = '<div class="gc"></div>';
     d.style.setProperty('--dur', (5 + i * .7).toFixed(1) + 's'); d.style.setProperty('--dl', (-i * .9).toFixed(1) + 's');
     propsBox.appendChild(d); return d;
   });
   function placeProps() {
     const S = phone.matches ? PHONE_SLOTS : SLOTS;
-    props.forEach((p, i) => {
-      const s = S[i];
-      p.style.setProperty('--x', s.x + '%'); p.style.setProperty('--y', s.y + '%');
-      p.style.setProperty('--s', s.s + 'px'); p.style.setProperty('--s0', s.s + 'px');
-      p.style.setProperty('--zi', s.d === 'near' ? 4 : 1);
-      p.className = 'prop ' + s.d; p.hidden = !s.s;
-    });
+    props.forEach((p, i) => { const s = S[i]; p.style.setProperty('--x', s.x + '%'); p.style.setProperty('--y', s.y + '%'); p.className = 'prop ' + s.d; p.hidden = s.d === 'hide'; });
   }
   placeProps(); phone.addEventListener?.('change', () => { placeProps(); kick(); });
 
   // preload her pictures so the spins never wait
-  CH.forEach(c => [c.g, c.b].forEach(n => { const i = new Image(); i.src = `img/lumi/${n}.webp`; }));
+  L.onGender(g => CH.forEach(c => { const i = new Image(); i.src = `img/lumi/${g === 'boy' ? 'b' : 'g'}-${c.img}.webp`; }));
 
   let cur = -1, swapT;
-  function picFor(i) { return `img/lumi/${CH[i][L.gender === 'boy' ? 'b' : 'g']}.webp`; }
+  function picFor(i) { return `img/lumi/${L.gender === 'boy' ? 'b' : 'g'}-${CH[i].img}.webp`; }
   function setChapter(i, first) {
     if (i === cur) return;
     const prev = cur; cur = i; const c = CH[i];
@@ -63,10 +53,10 @@
     menu.forEach(b => { const on = +b.dataset.go === i; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'step' : 'false'); });
     // her things fly out, the new ones pop in one after another
     props.forEach((p, k) => {
-      const use = p.querySelector('use');
-      if (first || still) { use.setAttribute('href', '#p-' + c.p[k]); return; }
-      setTimeout(() => p.classList.add('bye'), k * 25);
-      setTimeout(() => { use.setAttribute('href', '#p-' + c.p[k]); p.classList.remove('bye'); }, 320 + k * 55);
+      const box = p.querySelector('.gc'), html = L.gender === 'boy' ? c.cards[k].replace('let her in', 'let him in') : c.cards[k];
+      if (first || still) { box.innerHTML = html; return; }
+      setTimeout(() => p.classList.add('bye'), k * 30);
+      setTimeout(() => { box.innerHTML = html; p.classList.remove('bye'); }, 320 + k * 70);
     });
     // she spins round into the next look
     if (first || still) { img.src = picFor(i); return; }
@@ -104,8 +94,8 @@
 
   /* ---------- looks: like picking a flavour ---------- */
   const LOOKS = {
-    girl: [['girl-bow', 'Pink hoodie + bow', 'HOODIE', '#FF9EBB'], ['hoodie', 'Cat-ear hoodie', 'MEOW', '#C2AEFF'], ['kurti', 'Kurti + flower crown', 'KURTI', '#FFCB52'], ['pajamas', 'Sleepy pajamas', 'SLEEPY', '#8EC0F5'], ['girl-plain', 'Everyday look', 'HELLO', '#FF9E80'], ['navratri', 'Navratri garba', 'GARBA', '#FF8A5C'], ['diwali', 'Diwali diya', 'DIWALI', '#FFC94A'], ['winter', 'First snow', 'SNOW', '#A6DDF7'], ['birthday', 'Your birthday', 'PARTY', '#FF86A8']],
-    boy: [['boy-cap', 'Blue hoodie + cap', 'CAP', '#8CB9FF'], ['boy-kurta', 'Kurta', 'KURTA', '#FFCB52'], ['beanie', 'Tee + beanie', 'BEANIE', '#7ED6B5'], ['sweater', 'Christmas sweater', 'XMAS', '#FF8A8A'], ['boy-plain', 'Everyday look', 'HELLO', '#FF9E80'], ['uttarayan', 'Uttarayan kite', 'KITE', '#8FD6F2']],
+    girl: [['g-bow', 'Pink hoodie + bow', 'HOODIE', '#FF9EBB'], ['g-cat', 'Cat-ear hoodie', 'MEOW', '#C2AEFF'], ['g-kurti', 'Kurti + flower crown', 'KURTI', '#FFCB52'], ['g-pajamas', 'Sleepy pajamas', 'SLEEPY', '#8EC0F5'], ['g-plain', 'Everyday look', 'HELLO', '#FF9E80'], ['g-navratri', 'Navratri chaniya', 'GARBA', '#FF8A5C'], ['g-diwali', 'Diwali kurti', 'DIWALI', '#FFC94A'], ['g-winter', 'Winter', 'SNOW', '#A6DDF7'], ['g-birthday', 'Party hat', 'PARTY', '#FF86A8']],
+    boy: [['b-cap', 'Blue hoodie + cap', 'CAP', '#8CB9FF'], ['b-kurta', 'Kurta', 'KURTA', '#FFCB52'], ['b-beanie', 'Tee + beanie', 'BEANIE', '#7ED6B5'], ['b-sweater', 'Christmas sweater', 'XMAS', '#FF8A8A'], ['b-pajamas', 'Sleepy pajamas', 'SLEEPY', '#8EC0F5'], ['b-plain', 'Everyday look', 'HELLO', '#FF9E80'], ['b-birthday', 'Party hat', 'PARTY', '#FF86A8'], ['b-uttarayan', 'Uttarayan', 'KITE', '#8FD6F2']],
   };
   const looks = $('.looks'), limg = $('[data-limg]'), lbox = $('.llumi'), lword = $('[data-lword]'), lname = $('[data-lname]'), thumbs = $('[data-lthumbs]');
   let li = 0, lt;
@@ -142,7 +132,8 @@
 
   /* ---------- loop ---------- */
   let queued = false;
-  function frame() { queued = false; const r = journey.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drawJourney(); drawTop(); }
+  const sp = document.querySelector(".scrollprog");
+  function frame() { queued = false; const de = document.documentElement; sp.style.setProperty("--sp", (de.scrollTop / Math.max(1, de.scrollHeight - innerHeight)).toFixed(4)); const r = journey.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drawJourney(); drawTop(); }
   function kick() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);

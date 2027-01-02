@@ -9,8 +9,8 @@
 
   /* pictures of her (the app only ships some moods as boy pictures; the rest fall back to his plain/excited look) */
   const PIC = {
-    girl: { plain: 'girl-plain.png', happy: 'girl-excited.png', eat: 'eating.png', sad: 'sad.png', shy: 'shy.png', sleep: 'sleep.png', music: 'music.png', study: 'exam.png', water: 'water.png', focus: 'focus.png', pout: 'pout.png' },
-    boy: { plain: 'boy-plain.png', happy: 'boy-excited.png', eat: 'boy-excited.png', sad: 'boy-plain.png', shy: 'boy-excited.png', sleep: 'boy-plain.png', music: 'boy-excited.png', study: 'boy-plain.png', water: 'boy-excited.png', focus: 'boy-plain.png', pout: 'boy-plain.png' },
+    girl: { plain: 'lumi/g-plain.webp', happy: 'lumi/g-excited.webp', eat: 'lumi/g-eating.webp', sad: 'sad.png', shy: 'shy.png', sleep: 'sleep.png', music: 'lumi/g-music.webp', study: 'lumi/g-exam.webp', water: 'lumi/g-excited.webp', focus: 'lumi/g-breathe.webp', pout: 'pout.png' },
+    boy: { plain: 'lumi/b-plain.webp', happy: 'lumi/b-excited.webp', eat: 'lumi/b-eating.webp', sad: 'lumi/b-plain.webp', shy: 'lumi/b-excited.webp', sleep: 'lumi/b-pajamas.webp', music: 'lumi/b-music.webp', study: 'lumi/b-exam.webp', water: 'lumi/b-excited.webp', focus: 'lumi/b-breathe.webp', pout: 'lumi/b-plain.webp' },
   };
   const pic = k => img(PIC[L.gender][k] || PIC[L.gender].plain);
 
@@ -134,8 +134,8 @@
   /* ============ 3. Dress up ============ */
   demos.dress = el => {
     const LOOKS = {
-      girl: [['girl-bow.png', 'Pink hoodie + bow'], ['hoodie.png', 'Cat ears'], ['kurti.png', 'Kurti + flower crown'], ['pajamas.png', 'Sleepy pajamas'], ['girl-plain.png', 'Everyday look']],
-      boy: [['boy-cap.png', 'Blue hoodie + cap'], ['boy-kurta.png', 'Kurta'], ['beanie.png', 'Tee + beanie'], ['sweater.png', 'Christmas sweater'], ['boy-plain.png', 'Everyday look']],
+      girl: [['lumi/g-bow.webp', 'Pink hoodie + bow'], ['lumi/g-cat.webp', 'Cat ears'], ['lumi/g-kurti.webp', 'Kurti + flower crown'], ['lumi/g-pajamas.webp', 'Sleepy pajamas'], ['lumi/g-plain.webp', 'Everyday look']],
+      boy: [['lumi/b-cap.webp', 'Blue hoodie + cap'], ['lumi/b-kurta.webp', 'Kurta'], ['lumi/b-beanie.webp', 'Tee + beanie'], ['lumi/b-sweater.webp', 'Christmas sweater'], ['lumi/b-plain.webp', 'Everyday look']],
     };
     const FEST = {
       girl: [['navratri.png', 'Navratri garba'], ['diwali.png', 'Diwali diya'], ['winter.png', 'First snow'], ['birthday.png', 'Your birthday']],
