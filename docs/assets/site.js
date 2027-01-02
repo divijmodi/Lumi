@@ -16,7 +16,7 @@
   const sysDark = matchMedia('(prefers-color-scheme: dark)');
   function applyTheme() {
     const t = store.get('theme', '');
-    const dark = t ? t === 'dark' : sysDark.matches;
+    const dark = root.hasAttribute('data-light-only') ? false : t ? t === 'dark' : sysDark.matches;
     root.dataset.theme = dark ? 'dark' : 'light';
     document.querySelectorAll('[data-theme-btn]').forEach(b => {
       b.innerHTML = ic(dark ? 'sun' : 'moon');

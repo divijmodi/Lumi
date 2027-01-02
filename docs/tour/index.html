@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-light-only>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,32 +23,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/v2.css">
 <link rel="stylesheet" href="../assets/tour.css">
 <script src="../assets/site.js"></script>
 <script src="../assets/demos.js" defer></script>
 <script src="../assets/tour.js" defer></script>
 </head>
-<body>
+<body class="v2 tourpage">
 <a class="skip" href="#main">Skip to content</a>
 <div class="tprog" aria-hidden="true"><i></i></div>
 
-<nav class="nav" aria-label="Main"><div class="bar">
-  <a class="logo" href="../"><img src="../img/logo-192.png" alt="" width="40" height="40"><span>Lumi</span></a>
-  <div class="links">
-    <a class="opt" href="../">Home</a>
-    <a class="opt" href="./" aria-current="page">Guided tour</a>
-    <a class="opt opt2" href="../#finder">Find a feature</a>
-    <div class="gswitch" role="group" aria-label="Show Lumi as a girl or a boy">
-      <button data-g="girl" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#flower"/></svg><b>girl</b></button>
-      <button data-g="boy" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#sprout"/></svg><b>boy</b></button>
-    </div>
-    <a class="iconbtn tourbtn" href="../" aria-label="Home" title="Home"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#home"/></svg></a>
-    <button class="iconbtn" data-theme-btn aria-label="Switch theme"></button>
-    <a class="btn sm" href="../#download">Download</a>
-  </div>
-</div></nav>
+<header class="topbar solid">
+  <a class="brand" href="../"><img src="../img/logo-192.png" alt="" width="36" height="36"><span>Lumi</span></a>
+  <nav class="tlinks" aria-label="Main"><a href="../">Home</a><a href="./" aria-current="page">Guided tour</a><a href="../#find">Find a feature</a></nav>
+  <div class="gswitch" role="group" aria-label="Show Lumi as a girl or a boy"><button data-g="girl" aria-pressed="true">girl</button><button data-g="boy" aria-pressed="false">boy</button></div>
+  <a class="getbtn" href="../#get">Download</a>
+</header>
 
-<header class="thero wrap" data-gx>
+<header class="thero" data-gx><div class="wrap">
   <span class="eyebrow hand">the guided tour</span>
   <h1>Everything Lumi does, and exactly how to use it</h1>
   <p class="lead">Nineteen short stops. Each one says what the feature is, where to find it in Lumi, and how to use it, with real screenshots from the app and little demos you can try right here. Pick girl or boy at the top and the whole tour follows.</p>
@@ -58,7 +50,7 @@
     <a class="chip" href="#start"><svg class="i" aria-hidden="true"><use href="../assets/icons.svg#play"/></svg>Begin</a>
   </div>
   <p class="golden"><b>The one thing to remember:</b> right-click Lumi to open her home. Everything is in there.</p>
-</header>
+</div><img class="therolumi" src="../img/lumi/girl-excited.webp" data-boy-src="../img/lumi/boy-excited.webp" alt="" width="480" height="388"></header>
 
 <div class="tlayout wrap">
   <aside class="toc" aria-label="Tour chapters">
@@ -508,6 +500,5 @@
   Lumi v2.1.1 · © 2026 Divij P. Modi
 </footer>
 
-<div id="walker" title="pat me!" aria-hidden="true"><div class="say">hi!</div><div class="spr"></div></div>
 </body>
 </html>

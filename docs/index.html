@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-light-only>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumi – Free Desk Pet for Windows &amp; Mac · Cute Pixel Desktop Companion</title>
-<meta name="description" content="Lumi is a free, cute desk pet for Windows and Mac. She (or he) lives on your desktop, grows up with you, reminds you to drink water and take breaks, guards your focus in exam mode, plays games and chats with your friends. No account, no ads.">
-<meta name="keywords" content="desktop pet, desk pet, virtual pet, desktop companion, pixel pet, pomodoro timer, break reminder, study buddy, exam mode, windows desktop pet, mac desktop pet, cute desktop app, focus timer">
+<title>Lumi – Free Desk Pet for Windows &amp; Mac · Cute Desktop Companion</title>
+<meta name="description" content="Lumi is a free, cute desk pet for Windows and Mac. She (or he) lives on your desktop, grows up with you, reminds you to drink water and take breaks, guards your focus in exam mode, vibes to your music and plays with your friends. No account, no ads.">
+<meta name="keywords" content="desktop pet, desk pet, virtual pet, desktop companion, study buddy, exam mode, focus timer, break reminder, windows desktop pet, mac desktop pet">
 <meta name="author" content="Divij P. Modi">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://divijmodi.github.io/Lumi/">
@@ -16,393 +16,328 @@
 <meta property="og:description" content="A tiny friend on your desktop: grows up with you, break and water reminders, exam mode, focus timer, games and Lumi Chat with friends. Free, no ads.">
 <meta property="og:image" content="https://divijmodi.github.io/Lumi/img/og-card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lumi, a cute desk pet with curly hair and round glasses">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lumi – a cute desk pet for Windows &amp; Mac">
-<meta name="twitter:description" content="A tiny friend for your desktop: reminders, focus timer, exam mode, games and chat with friends. Free, no ads.">
 <meta name="twitter:image" content="https://divijmodi.github.io/Lumi/img/og-card.png">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Lumi – Desk Pet",
-  "alternateName": "Lumi",
-  "applicationCategory": "EntertainmentApplication",
-  "applicationSubCategory": "Desktop pet",
-  "operatingSystem": "Windows 10, Windows 11, macOS 12+",
-  "description": "A free, cute desk pet for Windows and Mac with break and water reminders, a focus timer, exam mode, games and Lumi Chat with friends.",
-  "url": "https://divijmodi.github.io/Lumi/",
-  "downloadUrl": "https://apps.microsoft.com/detail/9PJQM8C74700",
-  "installUrl": "https://apps.microsoft.com/detail/9PJQM8C74700",
-  "image": "https://divijmodi.github.io/Lumi/img/og-card.png",
-  "screenshot": "https://divijmodi.github.io/Lumi/img/tour/s-1-meet-lumi.webp",
-  "softwareVersion": "2.1.1",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Person", "name": "Divij P. Modi", "url": "https://divijmodi.github.io/divijmodiportfolio/" },
-  "sameAs": ["https://apps.microsoft.com/detail/9PJQM8C74700", "https://github.com/divijmodi/Lumi"]
-}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lumi – Desk Pet","alternateName":"Lumi","applicationCategory":"EntertainmentApplication","applicationSubCategory":"Desktop pet","operatingSystem":"Windows 10, Windows 11, macOS 12+","description":"A free, cute desk pet for Windows and Mac with break and water reminders, a focus timer, exam mode, games and Lumi Chat with friends.","url":"https://divijmodi.github.io/Lumi/","downloadUrl":"https://apps.microsoft.com/detail/9PJQM8C74700","image":"https://divijmodi.github.io/Lumi/img/og-card.png","softwareVersion":"2.1.1","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Divij P. Modi","url":"https://divijmodi.github.io/divijmodiportfolio/"},"sameAs":["https://apps.microsoft.com/detail/9PJQM8C74700","https://github.com/divijmodi/Lumi"]}
 </script>
-<meta name="theme-color" content="#D9582F">
+<meta name="theme-color" content="#F26B3A">
 <link rel="icon" href="img/logo-192.png" type="image/png">
 <link rel="icon" href="img/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/girl-excited.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/lumi/girl-excited.webp">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/demos.css">
-<link rel="stylesheet" href="assets/home.css">
-<link rel="stylesheet" href="assets/scenes.css">
+<link rel="stylesheet" href="assets/v2.css">
 <script src="assets/site.js"></script>
 <script src="assets/demos.js" defer></script>
 <script src="assets/home.js" defer></script>
-<script src="assets/scenes.js" defer></script>
+<script src="assets/v2.js" defer></script>
 </head>
-<body>
+<body class="v2">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="gCookie" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F7C98A"/><stop offset=".6" stop-color="#D99A52"/><stop offset="1" stop-color="#A8672C"/></radialGradient>
+<radialGradient id="gChip" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#7A4A2C"/><stop offset="1" stop-color="#3A1E10"/></radialGradient>
+<radialGradient id="gMango" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#FFE58A"/><stop offset=".55" stop-color="#FFB22E"/><stop offset="1" stop-color="#F26B1D"/></radialGradient>
+<radialGradient id="gLeaf" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="#9BE7A0"/><stop offset="1" stop-color="#2E9B55"/></radialGradient>
+<radialGradient id="gKulhad" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#F0A577"/><stop offset=".6" stop-color="#C8683A"/><stop offset="1" stop-color="#8E4322"/></radialGradient>
+<radialGradient id="gChai" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#E8C49A"/><stop offset="1" stop-color="#B98456"/></radialGradient>
+<radialGradient id="gDrop" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#C9EEFF"/><stop offset=".5" stop-color="#5BC0F5"/><stop offset="1" stop-color="#1F7FD0"/></radialGradient>
+<radialGradient id="gHeart" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#FFB3C7"/><stop offset=".55" stop-color="#FF5C86"/><stop offset="1" stop-color="#D62F5E"/></radialGradient>
+<radialGradient id="gNote" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#D8CBFF"/><stop offset=".6" stop-color="#8A6CFF"/><stop offset="1" stop-color="#5A3BD6"/></radialGradient>
+<linearGradient id="gBook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A8A"/><stop offset="1" stop-color="#D93E55"/></linearGradient>
+<linearGradient id="gBook2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FC8FF"/><stop offset="1" stop-color="#3D7FE0"/></linearGradient>
+<linearGradient id="gPencil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD84D"/><stop offset=".5" stop-color="#FFC21A"/><stop offset="1" stop-color="#E8A300"/></linearGradient>
+<radialGradient id="gClock" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFE1B8"/><stop offset=".6" stop-color="#FF9F43"/><stop offset="1" stop-color="#E0711A"/></radialGradient>
+<radialGradient id="gMoon" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".6" stop-color="#FFD84D"/><stop offset="1" stop-color="#E8A300"/></radialGradient>
+<radialGradient id="gPad" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#B7D6FF"/><stop offset=".6" stop-color="#4D8DF5"/><stop offset="1" stop-color="#2A5FC9"/></radialGradient>
+<radialGradient id="gGift" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#A8F0D0"/><stop offset=".6" stop-color="#2EC58E"/><stop offset="1" stop-color="#169164"/></radialGradient>
+<radialGradient id="gWhite" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E1DA"/></radialGradient>
+<radialGradient id="gPhone" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#FFC7A8"/><stop offset="1" stop-color="#F26B3A"/></radialGradient>
+
+<symbol id="p-cookie" viewBox="0 0 100 100"><circle cx="50" cy="52" r="40" fill="#8E5525" opacity=".35"/><circle cx="50" cy="48" r="40" fill="url(#gCookie)"/><ellipse cx="36" cy="38" rx="6" ry="5" fill="url(#gChip)"/><ellipse cx="60" cy="33" rx="5" ry="4.5" fill="url(#gChip)"/><ellipse cx="64" cy="57" rx="6.5" ry="5.5" fill="url(#gChip)"/><ellipse cx="42" cy="62" rx="5" ry="4.5" fill="url(#gChip)"/><ellipse cx="50" cy="47" rx="3.5" ry="3" fill="url(#gChip)"/><ellipse cx="35" cy="26" rx="10" ry="5" fill="#fff" opacity=".28" transform="rotate(-25 35 26)"/></symbol>
+<symbol id="p-mango" viewBox="0 0 100 100"><path d="M52 18c22 0 36 18 34 38-2 22-22 34-42 30-18-4-28-20-24-38 4-18 16-30 32-30z" fill="url(#gMango)"/><path d="M52 18c6-10 18-14 28-10-4 10-14 14-28 10z" fill="url(#gLeaf)"/><ellipse cx="40" cy="34" rx="10" ry="6" fill="#fff" opacity=".35" transform="rotate(-30 40 34)"/></symbol>
+<symbol id="p-chai" viewBox="0 0 100 100"><path d="M22 36h56l-8 46c-1 5-5 8-10 8H40c-5 0-9-3-10-8z" fill="url(#gKulhad)"/><ellipse cx="50" cy="36" rx="28" ry="8" fill="#9A4A22"/><ellipse cx="50" cy="36" rx="24" ry="6" fill="url(#gChai)"/><path d="M40 24c-4-6 4-8 0-14M52 22c-4-6 4-8 0-14M64 24c-4-6 4-8 0-14" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".75"/><path d="M28 48c2 14 4 24 6 32" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".3"/></symbol>
+<symbol id="p-drop" viewBox="0 0 100 100"><path d="M50 10C62 28 78 44 78 62a28 28 0 0 1-56 0c0-18 16-34 28-52z" fill="url(#gDrop)"/><ellipse cx="38" cy="58" rx="6" ry="11" fill="#fff" opacity=".55" transform="rotate(20 38 58)"/></symbol>
+<symbol id="p-heart" viewBox="0 0 100 100"><path d="M50 86S14 64 14 38a18 18 0 0 1 36-6 18 18 0 0 1 36 6c0 26-36 48-36 48z" fill="url(#gHeart)"/><ellipse cx="32" cy="34" rx="8" ry="5" fill="#fff" opacity=".5" transform="rotate(-35 32 34)"/></symbol>
+<symbol id="p-note" viewBox="0 0 100 100"><path d="M40 20l40-8v52" stroke="url(#gNote)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M40 20v50" stroke="url(#gNote)" stroke-width="9" stroke-linecap="round"/><ellipse cx="30" cy="72" rx="14" ry="11" fill="url(#gNote)"/><ellipse cx="70" cy="66" rx="14" ry="11" fill="url(#gNote)"/><ellipse cx="25" cy="68" rx="5" ry="3" fill="#fff" opacity=".45"/></symbol>
+<symbol id="p-headphones" viewBox="0 0 100 100"><path d="M18 60V50a32 32 0 0 1 64 0v10" stroke="#FF7FA6" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="10" y="54" width="22" height="32" rx="10" fill="url(#gHeart)"/><rect x="68" y="54" width="22" height="32" rx="10" fill="url(#gHeart)"/><ellipse cx="17" cy="62" rx="3" ry="6" fill="#fff" opacity=".5"/></symbol>
+<symbol id="p-book" viewBox="0 0 100 100"><rect x="20" y="16" width="58" height="72" rx="8" fill="url(#gBook)"/><rect x="26" y="78" width="52" height="8" rx="3" fill="#FFF3E6"/><rect x="20" y="16" width="10" height="72" rx="5" fill="#B82E45"/><rect x="38" y="30" width="30" height="8" rx="4" fill="#fff" opacity=".8"/><rect x="38" y="44" width="20" height="5" rx="2.5" fill="#fff" opacity=".6"/></symbol>
+<symbol id="p-book2" viewBox="0 0 100 100"><rect x="22" y="16" width="58" height="72" rx="8" fill="url(#gBook2)"/><rect x="28" y="78" width="52" height="8" rx="3" fill="#FFF3E6"/><rect x="22" y="16" width="10" height="72" rx="5" fill="#2A5FC9"/><circle cx="56" cy="44" r="11" fill="#fff" opacity=".75"/></symbol>
+<symbol id="p-pencil" viewBox="0 0 100 100"><g transform="rotate(-38 50 50)"><rect x="18" y="40" width="54" height="20" rx="4" fill="url(#gPencil)"/><rect x="14" y="40" width="10" height="20" rx="4" fill="#FF8FA8"/><rect x="22" y="40" width="5" height="20" fill="#C9C9C9"/><path d="M72 40l18 10-18 10z" fill="#F4D2A6"/><path d="M84 46.5l6 3.5-6 3.5z" fill="#3A2418"/><rect x="30" y="44" width="38" height="4" rx="2" fill="#fff" opacity=".45"/></g></symbol>
+<symbol id="p-leaf" viewBox="0 0 100 100"><path d="M18 82C18 44 44 18 86 14c0 44-26 70-68 68z" fill="url(#gLeaf)"/><path d="M22 78C40 58 56 42 78 24" stroke="#1E7A42" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".6"/><ellipse cx="58" cy="32" rx="9" ry="4" fill="#fff" opacity=".35" transform="rotate(-40 58 32)"/></symbol>
+<symbol id="p-clock" viewBox="0 0 100 100"><circle cx="50" cy="54" r="34" fill="url(#gClock)"/><circle cx="50" cy="54" r="25" fill="#FFF6EC"/><path d="M50 40v14l9 7" stroke="#3A2418" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="42" y="12" width="16" height="9" rx="4" fill="#E0711A"/><ellipse cx="36" cy="32" rx="8" ry="4" fill="#fff" opacity=".45" transform="rotate(-35 36 32)"/></symbol>
+<symbol id="p-moon" viewBox="0 0 100 100"><path d="M64 12a38 38 0 1 0 24 62A32 32 0 0 1 64 12z" fill="url(#gMoon)"/><circle cx="40" cy="60" r="5" fill="#E8A300" opacity=".4"/><circle cx="52" cy="76" r="3.5" fill="#E8A300" opacity=".4"/></symbol>
+<symbol id="p-zzz" viewBox="0 0 100 100"><path d="M24 30h22L24 56h22M56 20h16L56 40h16M60 58h20L60 82h20" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="p-pad" viewBox="0 0 100 100"><path d="M26 30h48c12 0 20 12 20 28s-6 24-14 24c-6 0-10-6-14-10H34c-4 4-8 10-14 10-8 0-14-8-14-24s8-28 20-28z" fill="url(#gPad)"/><path d="M28 46v14M21 53h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="48" r="5" fill="#FFD84D"/><circle cx="78" cy="58" r="5" fill="#FF6F91"/><ellipse cx="36" cy="36" rx="10" ry="3.5" fill="#fff" opacity=".4"/></symbol>
+<symbol id="p-chat" viewBox="0 0 100 100"><path d="M18 26c0-6 5-10 10-10h44c6 0 10 4 10 10v30c0 6-4 10-10 10H44L28 82V66c-6 0-10-4-10-10z" fill="url(#gWhite)"/><circle cx="36" cy="41" r="5" fill="#FF8A65"/><circle cx="50" cy="41" r="5" fill="#FF8A65"/><circle cx="64" cy="41" r="5" fill="#FF8A65"/></symbol>
+<symbol id="p-gift" viewBox="0 0 100 100"><rect x="18" y="40" width="64" height="46" rx="8" fill="url(#gGift)"/><rect x="14" y="30" width="72" height="16" rx="6" fill="#2EC58E"/><rect x="44" y="30" width="12" height="56" fill="#FFD84D"/><path d="M50 30c-6-14-24-16-22-4 2 6 14 6 22 4zM50 30c6-14 24-16 22-4-2 6-14 6-22 4z" fill="#FFD84D"/><ellipse cx="30" cy="52" rx="6" ry="10" fill="#fff" opacity=".3"/></symbol>
+<symbol id="p-pill" viewBox="0 0 100 100"><g transform="rotate(-40 50 50)"><rect x="16" y="34" width="68" height="32" rx="16" fill="#fff"/><path d="M50 34h18a16 16 0 0 1 0 32H50z" fill="url(#gHeart)"/><rect x="24" y="40" width="20" height="6" rx="3" fill="#fff" opacity=".9"/></g></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 
-<nav class="nav" aria-label="Main"><div class="bar">
-  <a class="logo" href="./"><img src="img/logo-192.png" alt="" width="40" height="40"><span>Lumi</span></a>
-  <div class="links">
-    <a class="opt" href="tour/">Guided tour</a>
-    <a class="opt" href="#finder">Find a feature</a>
-    <a class="opt" href="#play">Try her</a>
-    <a class="opt opt2" href="#faq">FAQ</a>
-    <div class="gswitch" role="group" aria-label="Show Lumi as a girl or a boy">
-      <button data-g="girl" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#flower"/></svg><b>girl</b></button>
-      <button data-g="boy" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sprout"/></svg><b>boy</b></button>
-    </div>
-    <a class="iconbtn tourbtn" href="tour/" aria-label="Guided tour" title="Guided tour"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg></a>
-    <button class="iconbtn" data-theme-btn aria-label="Switch theme"></button>
-    <a class="btn sm" href="#download">Download</a>
+<header class="topbar" data-top>
+  <a class="brand" href="./"><img src="img/logo-192.png" alt="" width="36" height="36"><span>Lumi</span></a>
+  <nav class="tlinks" aria-label="Main">
+    <a href="tour/">Guided tour</a>
+    <a href="#looks">Looks</a>
+    <a href="#try">Try her</a>
+    <a href="#find">Find a feature</a>
+  </nav>
+  <div class="gswitch" role="group" aria-label="Show Lumi as a girl or a boy">
+    <button data-g="girl" aria-pressed="true">girl</button><button data-g="boy" aria-pressed="false">boy</button>
   </div>
-</div></nav>
+  <a class="getbtn" href="#get">Download</a>
+</header>
 
 <main id="main" data-gx>
-<!-- ============ 1. HERO: a 3D Lumi standee (girl on the front, boy on the back) ============ -->
-<section class="sc-hero" id="top" aria-label="Meet Lumi">
-  <div class="pin">
-    <div class="bigword" aria-hidden="true"><span>LUMI</span><span>LUMI</span></div>
-    <div class="herowrap wrap">
-      <div class="herocopy">
-        <span class="pill"><b>v2.1.1</b> free for Windows &amp; Mac · by Divij P. Modi</span>
-        <h1>Say hi to Lumi,<br>your little desk&nbsp;pet.</h1>
-        <p class="lead">A tiny friend who lives on your desktop. <span class="g" data-boy="He">She</span> grows up with you, reminds you to drink water and take breaks, guards your focus during exams, vibes to your music and plays with you and your friends.</p>
-        <div class="ctas">
-          <a class="btn white" href="https://apps.microsoft.com/detail/9PJQM8C74700" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg><span>Get it on Microsoft Store<small>Windows 10 &amp; 11 · free</small></span></a>
-          <a class="btn ghostw" href="#download"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg><span>More downloads<small>Lumi.exe · Mac</small></span></a>
+
+<!-- ================= THE JOURNEY: Lumi in focus, the world changes around her ================= -->
+<section class="journey" id="top" aria-label="Meet Lumi">
+  <div class="jpin">
+    <div class="jbg" aria-hidden="true"></div>
+    <div class="jword" aria-hidden="true"><span data-word>LUMI</span></div>
+    <div class="jspot" aria-hidden="true"></div>
+    <div class="jprops" aria-hidden="true"></div>
+    <div class="jhero">
+      <div class="jlumi" tabindex="0" role="img" aria-label="Lumi. Click for head pats.">
+        <img data-lumi src="img/lumi/girl-excited.webp" alt="" width="480" height="388" draggable="false">
+      </div>
+      <div class="jshadow" aria-hidden="true"></div>
+    </div>
+
+    <div class="jcopy">
+      <div class="jc on" data-c="0">
+        <p class="kicker">Free desk pet · Windows &amp; Mac · by Divij P. Modi</p>
+        <h1>Your little<br>desk pet.</h1>
+        <p class="line">A tiny friend who lives on your desktop, grows up with you and keeps you company all day.</p>
+        <div class="jctas">
+          <a class="pbtn" href="https://apps.microsoft.com/detail/9PJQM8C74700" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg>Get it free</a>
+          <a class="pbtn ghost" href="#get">Lumi.exe &amp; Mac</a>
         </div>
       </div>
-      <div class="standstage" aria-label="Lumi, drag to spin">
-        <div class="orbit" aria-hidden="true">
-          <i style="--a:0"><svg class="i"><use href="assets/icons.svg#cookie"/></svg></i>
-          <i style="--a:60"><svg class="i"><use href="assets/icons.svg#cup"/></svg></i>
-          <i style="--a:120"><svg class="i"><use href="assets/icons.svg#heartf"/></svg></i>
-          <i style="--a:180"><svg class="i"><use href="assets/icons.svg#note"/></svg></i>
-          <i style="--a:240"><svg class="i"><use href="assets/icons.svg#drop"/></svg></i>
-          <i style="--a:300"><svg class="i"><use href="assets/icons.svg#book"/></svg></i>
-        </div>
-        <div class="standee" tabindex="0" role="img" aria-label="Lumi as a girl on the front and a boy on the back. Drag or use the arrow keys to spin.">
-          <div class="face front"><img src="img/girl-excited.png" alt="" draggable="false"><span>girl</span></div>
-          <div class="edge" aria-hidden="true"></div>
-          <div class="face back"><img src="img/boy-excited.png" alt="" draggable="false"><span>boy</span></div>
-        </div>
-        <div class="shadow" aria-hidden="true"></div>
-        <p class="spinhint hand" aria-hidden="true">drag to spin me</p>
+      <div class="jc" data-c="1">
+        <p class="kicker">01 · Care</p>
+        <h2>Feed her.<br>Pat her.</h2>
+        <p class="line">Snacks fill her tummy, head pats grow your friendship, and medicine plus a blanket fix a cold.</p>
+        <p class="where"><span>Right-click her</span><span>Feed</span></p>
+      </div>
+      <div class="jc" data-c="2">
+        <p class="kicker">02 · Exam mode</p>
+        <h2>Guards your<br>focus.</h2>
+        <p class="line">Open Instagram mid-exam and she runs over and stamps it out. You choose what counts; YouTube stays allowed for study videos.</p>
+        <p class="where"><span>Right-click her</span><span>Exams</span></p>
+      </div>
+      <div class="jc" data-c="3">
+        <p class="kicker">03 · Focus &amp; breaks</p>
+        <h2>Breathe.<br>Stretch. Sip.</h2>
+        <p class="line">25-minute focus with rain or lo-fi, 48 calm seconds of breathing, a stretch together, water and eye-rest nudges.</p>
+        <p class="where"><span>Right-click her</span><span>Breaks &amp; focus</span></p>
+      </div>
+      <div class="jc" data-c="4">
+        <p class="kicker">04 · Music</p>
+        <h2>Vibes to<br>your music.</h2>
+        <p class="line">Headphones on when a song plays. Middle-click her to pause, scroll on her to skip.</p>
+        <p class="where"><span>Right-click her</span><span>Music</span></p>
+      </div>
+      <div class="jc" data-c="5">
+        <p class="kicker">05 · Lumi Chat</p>
+        <h2>Friends,<br>anywhere.</h2>
+        <p class="line">Optional and encrypted: chat, play live games, and send your Lumi to visit a friend's screen.</p>
+        <p class="where"><span>Right-click her</span><span>Chat</span></p>
+      </div>
+      <div class="jc" data-c="6">
+        <p class="kicker">06 · Cozy nights</p>
+        <h2>Naps, dreams<br>&amp; bedtime.</h2>
+        <p class="line">Pick a bedtime and she helps you wind down. Step away and she naps and dreams about your day.</p>
+        <p class="where"><span>Settings</span><span>Care &amp; health</span></p>
       </div>
     </div>
-    <p class="scrollcue" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#chev"/></svg>scroll</p>
-  </div>
-</section>
 
-<!-- ============ 2. HER HOME, EXPLODED: the real panel lifts apart tile by tile ============ -->
-<section class="sc-explode" id="home-explode" aria-labelledby="ex-h">
-  <div class="pin">
-    <div class="exwrap wrap">
-      <div class="excopy">
-        <span class="eyebrow hand">right-click <span class="g" data-boy="him">her</span></span>
-        <h2 id="ex-h">Everything lives in <span class="g" data-boy="his">her</span> home</h2>
-        <p class="lead">One right-click opens it. Keep scrolling and watch it come apart: every tile is a feature, and the guided tour explains each one.</p>
-        <a class="btn" href="tour/#home"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg>Take the guided tour</a>
-      </div>
-      <div class="exstage" aria-hidden="true">
-        <div class="expanel">
-          <div class="exbase"><img src="img/tour/home.webp" alt="" width="372" height="552"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 3. GROWING UP, scrubbed by the scroll ============ -->
-<section class="sc-grow" id="grow-scrub" aria-labelledby="gr-h">
-  <div class="pin">
-    <div class="grwrap wrap">
-      <div class="grcopy">
-        <span class="eyebrow hand">a whole life</span>
-        <h2 id="gr-h">Grows up with you</h2>
-        <p class="lead" data-gs>A stork brings baby Lumi in a basket.</p>
-        <div class="grsteps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="note">Or keep a grown-up Lumi who never ages. You choose on day one and can switch any time in Settings.</p>
-      </div>
-      <div class="grstage">
-        <div class="grword" aria-hidden="true" data-gw>baby</div>
-        <div class="grcard"><img data-gi src="img/tour/g-baby.webp" alt="Baby Lumi" width="260" height="245"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 4. THE MENU: full-screen feature cards that slide sideways ============ -->
-<section class="sc-menu" id="menu" aria-label="What Lumi does">
-  <div class="pin">
-    <div class="mhead wrap"><span class="eyebrow hand">on the menu today</span><span class="mcount" aria-hidden="true"><b data-mi>01</b> / 09</span></div>
-    <div class="track" data-track>
-      <article class="mcard" style="--bg:#FFB35C;--ink2:#5A2A08" data-word="CARE">
-        <div class="mtxt"><h3>Care</h3><p>Feed <span class="g" data-boy="him">her</span> cookies, Maggi or mango, rub <span class="g" data-boy="his">her</span> hair for head pats, and give medicine and a blanket when <span class="g" data-boy="he">she</span> catches a cold.</p><p class="path"><span>Right-click</span><span class="arr">›</span><span>Feed</span></p><a class="mlink" href="tour/#care">How to use it <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></div>
-        <div class="mvis"><img class="mshot" src="img/panel-food.png" alt="The Food and care page" loading="lazy"><img class="mpet" src="img/eating.png" data-boy-src="img/boy-excited.png" alt="" loading="lazy"></div>
-      </article>
-      <article class="mcard" style="--bg:#F58FA8;--ink2:#5B1428" data-word="EXAMS">
-        <div class="mtxt"><h3>Exam mode</h3><p>A countdown, a study planner and a guard that closes the distractions you pick. YouTube stays allowed for study videos.</p><p class="path"><span>Right-click</span><span class="arr">›</span><span>Exams</span></p><a class="mlink" href="tour/#exam">How to use it <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></div>
-        <div class="mvis"><img class="mshot" src="img/tour/exams.webp" alt="The Exams page" loading="lazy"><img class="mpet" src="img/exam.png" data-boy-src="img/boy-plain.png" alt="" loading="lazy"></div>
-      </article>
-      <article class="mcard" style="--bg:#7ED6A6;--ink2:#0E4A2E" data-word="FOCUS">
-        <div class="mtxt"><h3>Focus &amp; breaks</h3><p>25-minute focus with rain, waves or lo-fi, a 48-second breathing break, a stretch with <span class="g" data-boy="him">her</span>, and a streak to keep going.</p><p class="path"><span>Right-click</span><span class="arr">›</span><span>Breaks &amp; focus</span></p><a class="mlink" href="tour/#focus">How to use it <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></div>
-        <div class="mvis"><img class="mshot" src="img/tour/focus.webp" alt="The Breaks and focus page" loading="lazy"><img class="mpet" src="img/focus.png" data-boy-src="img/boy-plain.png" alt="" loading="lazy"></div>
-      </article>
-      <article class="mcard" style="--bg:#8EC5FF;--ink2:#0D2F5C" data-word="FRIENDS">
-        <div class="mtxt"><h3>Lumi Chat</h3><p>Optional and encrypted. Add friends by code, play live games, send your Lumi to visit, and get "missing you" visits back.</p><p class="path"><span>Right-click</span><span class="arr">›</span><span>Chat</span></p><a class="mlink" href="tour/#chat">How to use it <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></div>
-        <div class="mvis mwide"><img class="mshot" src="img/tour/s-4-chat.webp" alt="A Lumi Chat conversation with Sam" loading="lazy"><img class="mpet" src="img/girl-excited.png" data-boy-src="img/boy-excited.png" alt="" loading="lazy"></div>
-      </article>
-      <article class="mcard" style="--bg:#FFA8C8;--ink2:#5C1234" data-word="STYLE">
-        <div class="mtxt"><h3>Wardrobe</h3><p>20 outfits and 17 accessories, girl and boy versions, weather outfits and festival surprises.</p><p class="path"><span>Right-click</span><span class="arr">›</span><span>Wardrobe</span></p><a class="mlink" href="tour/#wardrobe">How to use it <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></div>
-        <div class="mvis"><img class="mshot" src="img/tour/wardrobe.webp" alt="The Wardrobe page" loading="lazy"><img class="mpet" src="img/girl-bow.png" data-boy-src="img/boy-cap.png" alt="" loading="lazy"></div>
-      </article>
-      <article class="mcard" style="--bg:#B9A6FF;--ink2:#25155E" data-word="MUSIC">
-        <div class="mtxt"><h3>Music</h3><p>Headphones on when you play music. Middle-click <span class="g" data-boy="him">her</span> to pause, scroll on <span class="g" data-boy="him">her</span> to skip.</p><p class="path"><span>Right-click</span><span class="arr">›</span><span>Music</span></p><a class="mlink" href="tour/#music">How to use it <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></div>
-        <div class="mvis"><img class="mshot" src="img/tour/music.webp" alt="The Music page" loading="lazy"><img class="mpet" src="img/music.png" data-boy-src="img/boy-excited.png" alt="" loading="lazy"></div>
-      </article>
-      <article class="mcard" style="--bg:#7FD0F0;--ink2:#083A52" data-word="WATER">
-        <div class="mtxt"><h3>Daily helpers</h3><p>Water with a daily goal, reminders, a to-do list <span class="g" data-boy="he">she</span> cheers for, sticky notes, a class timetable and a diary with a lock.</p><p class="path"><span>Right-click</span><span class="arr">›</span><span>Water · Reminders · To-do</span></p><a class="mlink" href="tour/#helpers">How to use it <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></div>
-        <div class="mvis"><img class="mshot" src="img/tour/todo.webp" alt="The To-do and notes page" loading="lazy"><img class="mpet" src="img/water.png" data-boy-src="img/boy-excited.png" alt="" loading="lazy"></div>
-      </article>
-      <article class="mcard" style="--bg:#FFD966;--ink2:#4D3800" data-word="AWAKE">
-        <div class="mtxt"><h3>Stay active</h3><p>Keeps your PC awake while you're away. It taps F15, a key nothing uses, and never presses arrow keys.</p><p class="path"><span>Settings</span><span class="arr">›</span><span>Care &amp; health</span></p><a class="mlink" href="tour/#stay">How to use it <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></div>
-        <div class="mvis"><img class="mshot" src="img/tour/care-health.webp" alt="Care and health settings" loading="lazy"><img class="mpet" src="img/dozing.png" data-boy-src="img/boy-plain.png" alt="" loading="lazy"></div>
-      </article>
-      <article class="mcard" style="--bg:#9BE3B4;--ink2:#123F22" data-word="भाषा">
-        <div class="mtxt"><h3>Your language</h3><p>English, Hinglish and Gujarati, plus a panel in हिन्दी, मराठी and தமிழ். Boy wording too when your Lumi is a boy.</p><p class="path"><span>Settings</span><span class="arr">›</span><span>Name, look &amp; language</span></p><a class="mlink" href="tour/#languages">How to use it <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></div>
-        <div class="mvis"><img class="mshot" src="img/tour/lang-hindi.webp" alt="Lumi's home panel in Hindi" loading="lazy"><img class="mpet" src="img/girl-plain.png" data-boy-src="img/boy-plain.png" alt="" loading="lazy"></div>
-      </article>
-    </div>
-    <div class="mbar" aria-hidden="true"><i data-mbar></i></div>
-  </div>
-</section>
-
-<div class="ribbon" aria-hidden="true"><div class="track" id="track">
-  <span>mood check-ins</span><span>grows up with you</span><span>water reminders</span><span>head pats</span><span>exam mode</span><span>focus streaks</span><span>music vibes</span><span>festival outfits</span><span>Mochi the bunny</span><span>guided breathing</span><span>live games with friends</span><span>a diary with a lock</span>
-</div></div>
-
-<!-- ============ start in a minute ============ -->
-<section id="start" style="padding-bottom:40px">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow hand">new here?</span>
-      <h2>Up and running in one minute</h2>
-      <p>No account, nothing to set up. Here's everything you need to know to start.</p>
-    </div>
-    <ol class="steps3">
-      <li class="card rv"><span class="n">1</span><svg class="i big" aria-hidden="true"><use href="assets/icons.svg#download"/></svg><h3>Install</h3><p>Get Lumi from the Microsoft Store (or the Mac download). It's one small app, free, with no ads.</p></li>
-      <li class="card rv"><span class="n">2</span><svg class="i big" aria-hidden="true"><use href="assets/icons.svg#heart"/></svg><h3>Make Lumi yours</h3><p>Pick a girl or a boy, type any name (and your birthday, if you like), then choose: grow up together from a baby, or keep a grown-up Lumi.</p></li>
-      <li class="card rv"><span class="n">3</span><svg class="i big" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg><h3>Right-click <span class="g" data-boy="him">her</span></h3><p>That opens <span class="g" data-boy="his">her</span> home with everything inside. A short first-day tour shows you around, and you can replay it in Settings → Backup &amp; help.</p></li>
+    <ol class="jmenu" aria-label="Chapters">
+      <li><button data-go="0">Hello</button></li><li><button data-go="1">Care</button></li><li><button data-go="2">Exams</button></li><li><button data-go="3">Focus</button></li><li><button data-go="4">Music</button></li><li><button data-go="5">Friends</button></li><li><button data-go="6">Cozy</button></li>
     </ol>
-    <div class="howto rv">
-      <div><kbd>Right-click</kbd><span>open <span class="g" data-boy="his">her</span> home</span></div>
-      <div><kbd>Drag</kbd><span>move <span class="g" data-boy="him">her</span> anywhere</span></div>
-      <div><kbd>Rub hair</kbd><span>head pats</span></div>
-      <div><kbd>Middle-click</kbd><span>play / pause music</span></div>
-      <div><kbd>Ctrl+Alt+L</kbd><span>hide or bring back</span></div>
-      <div><kbd>Tray icon</kbd><span>by the clock, always there</span></div>
+    <p class="jhint" aria-hidden="true">scroll</p>
+  </div>
+</section>
+
+<!-- ================= LOOKS: pick a look like picking a flavour ================= -->
+<section class="looks" id="looks" aria-labelledby="looks-h">
+  <div class="lbg" aria-hidden="true"></div>
+  <div class="lwrap">
+    <div class="lhead">
+      <p class="kicker">The wardrobe</p>
+      <h2 id="looks-h">Pick a look.</h2>
+      <p class="line">20 outfits and 17 accessories, each in a girl and a boy version. She dresses for the weather and for festivals by herself.</p>
+    </div>
+    <div class="lstage">
+      <button class="larrow prev" aria-label="Previous look"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#back"/></svg></button>
+      <div class="lword" aria-hidden="true" data-lword>HOODIE</div>
+      <div class="llumi"><img data-limg src="img/lumi/girl-bow.webp" alt="" width="480" height="388"></div>
+      <button class="larrow next" aria-label="Next look"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></button>
+    </div>
+    <p class="lname" aria-live="polite" data-lname>Pink hoodie + bow</p>
+    <div class="lthumbs" role="tablist" aria-label="Looks" data-lthumbs></div>
+    <p class="lwhere"><span>Right-click her</span><span>Wardrobe</span></p>
+  </div>
+</section>
+
+<!-- ================= GROWS UP ================= -->
+<section class="grows" id="grow" aria-labelledby="grow-h">
+  <div class="wrap">
+    <div class="shead">
+      <p class="kicker dark">A whole life</p>
+      <h2 id="grow-h">She grows up with you.</h2>
+      <p class="line">A stork brings baby Lumi. Days together grow her into a kid, a grown-up and a wise old Lumi. Prefer a friend who stays the same? Keep her grown-up. You choose on day one and can switch in Settings.</p>
+    </div>
+    <div class="lineup" data-lineup>
+      <button class="stage" data-s="baby"><span class="ph"><img src="img/tour/g-baby.webp" data-boy-src="img/tour/b-baby.webp" alt="" loading="lazy" width="260" height="245"></span><b>Baby</b><small>crawls, needs milk</small></button>
+      <button class="stage" data-s="kid"><span class="ph"><img src="img/tour/g-kid.webp" data-boy-src="img/tour/b-kid.webp" alt="" loading="lazy" width="260" height="245"></span><b>Kid</b><small>big feelings</small></button>
+      <button class="stage" data-s="kidg"><span class="ph"><img src="img/tour/g-kidg.webp" data-boy-src="img/tour/b-kidg.webp" alt="" loading="lazy" width="260" height="245"></span><b>Glasses!</b><small>more games open</small></button>
+      <button class="stage on" data-s="grown"><span class="ph"><img src="img/tour/g-grown.webp" data-boy-src="img/tour/b-grown.webp" alt="" loading="lazy" width="260" height="245"></span><b>Grown-up</b><small>picks a hobby</small></button>
+      <button class="stage" data-s="old"><span class="ph"><img src="img/tour/g-old.webp" data-boy-src="img/tour/b-old.webp" alt="" loading="lazy" width="260" height="245"></span><b>Wise &amp; old</b><small>after about a year</small></button>
+    </div>
+    <p class="center"><a class="tlink" href="tour/#life">How the life cycle works <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ================= HER HOME ================= -->
+<section class="homes" id="home" aria-labelledby="home-h">
+  <div class="wrap">
+    <div class="shead">
+      <p class="kicker dark">One right-click</p>
+      <h2 id="home-h">Everything is inside her home.</h2>
+      <p class="line">This is the real panel from the app. Click any tile to peek inside, just like on your PC.</p>
+    </div>
+    <div class="homecard"><div data-demo="panel" data-tour-base="tour/"></div></div>
+  </div>
+</section>
+
+<!-- ================= TRY HER ================= -->
+<section class="tries" id="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <div class="shead">
+      <p class="kicker dark">Go on</p>
+      <h2 id="try-h">Try her right here.</h2>
+      <p class="line">Little versions of the real thing, made from Lumi's own pictures.</p>
+    </div>
+    <div class="ptabs" role="tablist" aria-label="Demos">
+      <button role="tab" aria-selected="true" aria-controls="p-care" id="t-care">Feed &amp; care</button>
+      <button role="tab" aria-selected="false" aria-controls="p-exam" id="t-exam">Exam guard</button>
+      <button role="tab" aria-selected="false" aria-controls="p-focus" id="t-focus">Focus &amp; streak</button>
+      <button role="tab" aria-selected="false" aria-controls="p-ttt" id="t-ttt">Tic-tac-toe</button>
+      <button role="tab" aria-selected="false" aria-controls="p-stay" id="t-stay">Stay active</button>
+      <button role="tab" aria-selected="false" aria-controls="p-lang" id="t-lang">Languages</button>
+    </div>
+    <div class="ppanes">
+      <div class="demo" role="tabpanel" id="p-care" aria-labelledby="t-care"><div data-demo="care"></div></div>
+      <div class="demo" role="tabpanel" id="p-exam" aria-labelledby="t-exam" hidden><p class="hint">Start exam mode, then click the Instagram tab.</p><div data-demo="exam"></div></div>
+      <div class="demo" role="tabpanel" id="p-focus" aria-labelledby="t-focus" hidden><div data-demo="focus"></div></div>
+      <div class="demo" role="tabpanel" id="p-ttt" aria-labelledby="t-ttt" hidden><div data-demo="ttt"></div></div>
+      <div class="demo" role="tabpanel" id="p-stay" aria-labelledby="t-stay" hidden><p class="hint">Stay active keeps your PC awake while you're away. Turn it on, then step away.</p><div data-demo="stay"></div></div>
+      <div class="demo" role="tabpanel" id="p-lang" aria-labelledby="t-lang" hidden><p class="hint">English, Hinglish and Gujarati, plus a panel in हिन्दी, मराठी and தமிழ். Settings › Name, look &amp; language.</p><div data-demo="lang"></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ feature finder ============ -->
-<section id="finder" class="tint">
+<!-- ================= FIND ANYTHING ================= -->
+<section class="finds" id="find" aria-labelledby="find-h">
   <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow hand">what can Lumi do?</span>
-      <h2>Find any feature in seconds</h2>
-      <p>Type what you're looking for, or pick a topic. Every card says where to find it in Lumi.</p>
+    <div class="shead">
+      <p class="kicker dark">Everything she does</p>
+      <h2 id="find-h">Find any feature.</h2>
+      <p class="line">Type what you need. Every card says where it is in Lumi and links to the guided tour.</p>
     </div>
-    <div class="finder rv">
-      <label class="search"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span class="sr">Search features</span><input type="search" id="q" placeholder="try: water, exam, backup, Hindi, friends..." autocomplete="off"></label>
-      <div class="row cats" id="cats" role="group" aria-label="Topics"></div>
-      <p class="count" id="count" aria-live="polite"></p>
-      <div class="fgrid" id="fgrid"></div>
-    </div>
+    <label class="search"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span class="sr">Search features</span><input type="search" id="q" placeholder="water, exam, backup, Hindi, friends…" autocomplete="off"></label>
+    <div class="row cats" id="cats" role="group" aria-label="Topics"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="fgrid" id="fgrid"></div>
+    <p class="center"><a class="pbtn dark" href="tour/">Take the full guided tour</a></p>
   </div>
 </section>
 
-<!-- ============ playground ============ -->
-<section id="play">
+<!-- ================= GET LUMI ================= -->
+<section class="gets" id="get" aria-labelledby="get-h">
+  <div class="gword" aria-hidden="true">GET LUMI</div>
   <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow hand">go on, try it</span>
-      <h2>Play with <span class="g" data-boy="him">her</span> right here</h2>
-      <p>Little versions of the real thing, made from Lumi's own pictures. Use the girl / boy switch at the top to meet either.</p>
+    <div class="shead light">
+      <p class="kicker">Free · no account · no ads</p>
+      <h2 id="get-h">Bring her home.</h2>
     </div>
-    <div class="ptabs rv" role="tablist" aria-label="Demos">
-      <button role="tab" aria-selected="true" aria-controls="p-care" id="t-care"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#cookie"/></svg>Feed &amp; care</button>
-      <button role="tab" aria-selected="false" aria-controls="p-grow" id="t-grow"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#sprout"/></svg>Grow up</button>
-      <button role="tab" aria-selected="false" aria-controls="p-dress" id="t-dress"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shirt"/></svg>Dress up</button>
-      <button role="tab" aria-selected="false" aria-controls="p-ttt" id="t-ttt"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#gamepad"/></svg>Tic-tac-toe</button>
-      <button role="tab" aria-selected="false" aria-controls="p-panel" id="t-panel"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#home"/></svg><span class="g" data-boy="His">Her</span> home</button>
-    </div>
-    <div class="ppanes rv">
-      <div class="demo" role="tabpanel" id="p-care" aria-labelledby="t-care"><h4>Keep <span class="g" data-boy="him">her</span> fed and happy</h4><p class="hint">Snacks fill the tummy, head pats grow your friendship. Time runs fast here: watch the tummy go down.</p><div data-demo="care"></div></div>
-      <div class="demo" role="tabpanel" id="p-grow" aria-labelledby="t-grow" hidden><h4>Drag the slider to watch <span class="g" data-boy="him">her</span> grow</h4><p class="hint">In the app <span class="g" data-boy="he">she</span> grows with the days you spend together.</p><div data-demo="grow"></div></div>
-      <div class="demo" role="tabpanel" id="p-dress" aria-labelledby="t-dress" hidden><div data-demo="dress"></div></div>
-      <div class="demo" role="tabpanel" id="p-ttt" aria-labelledby="t-ttt" hidden><h4>Can you beat Lumi?</h4><p class="hint">In the app there are 11 games like this, with stars, and live games with friends.</p><div data-demo="ttt"></div></div>
-      <div class="demo" role="tabpanel" id="p-panel" aria-labelledby="t-panel" hidden><div data-demo="panel" data-tour-base="tour/"></div></div>
-    </div>
-    <p class="center rv" style="margin-top:26px"><a class="btn ghost" href="tour/"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#compass"/></svg>More demos in the guided tour: exam mode, focus, water, music, Stay active</a></p>
-  </div>
-</section>
-
-<!-- ============ highlights ============ -->
-<section id="highlights" class="tint">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow hand">a closer look</span>
-      <h2>Made for every part of your day</h2>
-    </div>
-    <div class="hl-grid">
-      <a class="hlc rv" href="tour/#exam" style="--c:var(--c-peach)"><img src="img/tour/s-5-exam-mode.webp" alt="Lumi stamping out an Instagram tab during exam mode" loading="lazy" width="1280" height="586"><div><h3>Exam mode</h3><p>Countdown, study planner and a guard that closes the distractions you pick.</p></div></a>
-      <a class="hlc rv" href="tour/#chat" style="--c:var(--c-blue)"><img src="img/tour/s-3-friends.webp" alt="Live tic-tac-toe with a friend and a friend's Lumi visiting" loading="lazy" width="1280" height="586"><div><h3>Friends &amp; visits</h3><p>Live games, duels, and Lumis that walk onto each other's screens.</p></div></a>
-      <a class="hlc rv" href="tour/#life" style="--c:var(--c-mint)"><img src="img/tour/s-2-grows-up.webp" alt="Lumi's life stages from baby to old, for girl and boy" loading="lazy" width="1280" height="586"><div><h3>A whole life</h3><p>Baby, kid, grown-up and wise old Lumi, a life album and a family tree.</p></div></a>
-      <a class="hlc rv" href="tour/#wardrobe" style="--c:var(--c-pink)"><img src="img/tour/s-6-wardrobe.webp" alt="The wardrobe with every outfit for girl and boy" loading="lazy" width="1280" height="586"><div><h3>Wardrobe</h3><p>Weather outfits, festival surprises and unlockable packs.</p></div></a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ download ============ -->
-<section id="download">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow hand">windows &amp; mac</span>
-      <h2>Get Lumi on your computer</h2>
-      <p>Free, no account, no ads. Pick your computer below.</p>
-    </div>
-    <div class="platforms">
-      <div class="plat card rv" id="windows">
-        <div class="plat-h"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg><div><b>Windows</b><span>Windows 10 (2004 or newer) or 11, 64-bit · Lumi 2.1.1</span></div></div>
-        <div class="ctas">
-          <a class="btn" href="https://apps.microsoft.com/detail/9PJQM8C74700" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg><span>Microsoft Store<small>recommended · updates by itself</small></span></a>
-          <a class="btn ghost" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg><span>Lumi.exe<small>direct download</small></span></a>
-        </div>
-        <ol>
-          <li>Click <b>Get</b> in the Microsoft Store. It installs safely, with no warnings.</li>
-          <li>Pick girl or boy, type a name, and choose how Lumi should live. Done.</li>
-        </ol>
-        <details class="more"><summary>Using Lumi.exe instead?</summary><p>If Windows says "Windows protected your PC", click <b>More info → Run anyway</b>. The downloaded version checks for updates once a day and updates in one click. Some new Windows 11 laptops with Smart App Control only allow the Store version.</p></details>
+    <div class="gcards">
+      <div class="gcard" id="windows">
+        <svg class="i gi" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg>
+        <h3>Windows</h3>
+        <p class="gsub">Windows 10 (2004+) or 11 · Lumi 2.1.1</p>
+        <a class="pbtn dark" href="https://apps.microsoft.com/detail/9PJQM8C74700" target="_blank" rel="noopener">Microsoft Store</a>
+        <p class="gnote">Recommended: installs safely and updates by itself.</p>
+        <a class="plink" href="https://github.com/divijmodi/Lumi/releases/latest/download/Lumi.exe">or download Lumi.exe</a>
+        <details><summary>Using Lumi.exe?</summary><p>If Windows says "Windows protected your PC", click More info → Run anyway. It checks for updates once a day and updates in one click. Some new Windows 11 laptops with Smart App Control only allow the Store version.</p></details>
       </div>
-      <div class="plat card rv" id="mac">
-        <div class="plat-h"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#laptop"/></svg><div><b>Mac</b><span>macOS 12 Monterey or newer · Lumi 1.2.4</span></div></div>
-        <div class="ctas">
-          <a class="btn" href="https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-AppleSilicon.dmg"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg><span>Apple Silicon<small>M1 – M4</small></span></a>
-          <a class="btn ghost" href="https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-Intel.dmg"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#download"/></svg><span>Intel Mac<small>.dmg</small></span></a>
+      <div class="gcard" id="mac">
+        <svg class="i gi" aria-hidden="true"><use href="assets/icons.svg#laptop"/></svg>
+        <h3>Mac</h3>
+        <p class="gsub">macOS 12 Monterey or newer · Lumi 1.2.4</p>
+        <div class="gbtns">
+          <a class="pbtn dark" href="https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-AppleSilicon.dmg">Apple Silicon</a>
+          <a class="pbtn outline" href="https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-Intel.dmg">Intel</a>
         </div>
-        <p class="which">Not sure? Apple menu → About This Mac. "Chip: Apple M…" means Apple Silicon. Prefer a .zip? <a href="https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-AppleSilicon.zip">Apple Silicon</a> · <a href="https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-Intel.zip">Intel</a></p>
-        <ol>
-          <li>Open the <b>.dmg</b> and drag <b>Lumi</b> onto <b>Applications</b>.</li>
-          <li>The first time, <b>right-click Lumi → Open → Open</b>. On macOS 15, if it's blocked, go to <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</li>
-          <li>If macOS says the app "is damaged", run <code>xattr -cr /Applications/Lumi.app</code> in Terminal, then open it again.</li>
-        </ol>
-        <details class="more"><summary>What's different on Mac?</summary><p>The Mac app is version 1.2.4: Mochi, quests, gifts, stickers, shop, games, diary, focus sounds and more. Newer Windows features (growing up, Lumi Chat 2.0, exam mode guard) aren't on Mac yet. macOS doesn't allow quiet-during-calls, notification bubbles or window climbing. For Stay active, allow Lumi under Privacy &amp; Security → Accessibility.</p></details>
+        <p class="gnote">Apple menu → About This Mac: "Chip: Apple M…" means Apple Silicon. Prefer .zip? <a href="https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-AppleSilicon.zip">Apple Silicon</a> · <a href="https://github.com/divijmodi/Lumi/releases/download/v1.2.4/Lumi-mac-Intel.zip">Intel</a></p>
+        <details><summary>First time on Mac?</summary><p>Open the .dmg and drag Lumi into Applications. The first time, right-click Lumi → Open → Open (on macOS 15: System Settings → Privacy &amp; Security → Open Anyway). If it says the app "is damaged", run <code>xattr -cr /Applications/Lumi.app</code> in Terminal. The Mac app is 1.2.4, so growing up, Lumi Chat 2.0 and the exam guard aren't on Mac yet. For Stay active, allow Lumi under Privacy &amp; Security → Accessibility.</p></details>
       </div>
     </div>
+    <ol class="start3">
+      <li><b>1</b><span>Install it</span></li>
+      <li><b>2</b><span>Pick girl or boy and a name</span></li>
+      <li><b>3</b><span>Right-click her. That's it.</span></li>
+    </ol>
   </div>
 </section>
 
-<!-- ============ privacy ============ -->
-<section id="privacy" class="tint">
+<!-- ================= PROMISES + FAQ ================= -->
+<section class="promise" id="privacy" aria-labelledby="pr-h">
   <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow hand">pinky promise</span>
-      <h2>A friend, not a tracker</h2>
+    <div class="shead">
+      <p class="kicker dark">Pinky promise</p>
+      <h2 id="pr-h">A friend, not a tracker.</h2>
     </div>
-    <div class="privacy">
-      <div class="card rv" style="--pc:var(--c-blue)"><i><svg class="i" aria-hidden="true"><use href="assets/icons.svg#home"/></svg></i><b>Offline by default</b><span>No account, no ads, no analytics. Lumi Chat and weather are optional, and chat is end-to-end encrypted.</span></div>
-      <div class="card rv" style="--pc:var(--c-mint)"><i><svg class="i" aria-hidden="true"><use href="assets/icons.svg#folder"/></svg></i><b>Stays on your PC</b><span>Moods, diary, photos and notes live only on your PC. Lock the diary with a PIN or Windows Hello.</span></div>
-      <div class="card rv" style="--pc:var(--c-peach)"><i><svg class="i" aria-hidden="true"><use href="assets/icons.svg#camoff"/></svg></i><b>No camera</b><span>Lumi never uses your camera. The microphone is only used when you record a voice note in Lumi Chat.</span></div>
-      <div class="card rv" style="--pc:var(--c-lav)"><i><svg class="i" aria-hidden="true"><use href="assets/icons.svg#eyeoff"/></svg></i><b>Hidden on screen share</b><span>Invisible in screenshots, recordings and calls by default. Photos you send have their location removed first.</span></div>
+    <div class="pgrid">
+      <div><b>Offline by default</b><span>No account, no ads, no analytics. Chat and weather are optional.</span></div>
+      <div><b>Stays on your PC</b><span>Moods, diary, photos and notes never leave it. The diary can be locked.</span></div>
+      <div><b>No camera</b><span>The microphone is only used when you record a voice note in Lumi Chat.</span></div>
+      <div><b>Hidden on screen share</b><span>Invisible in screenshots, recordings and calls by default.</span></div>
     </div>
-    <p class="center rv" style="margin-top:24px"><a class="chip" href="privacy/"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg>Read the full privacy policy</a></p>
-  </div>
-</section>
+    <p class="center"><a class="tlink" href="privacy/">Read the privacy policy <svg class="i" aria-hidden="true"><use href="assets/icons.svg#chev"/></svg></a></p>
 
-<!-- ============ FAQ ============ -->
-<section id="faq">
-  <div class="wrap narrow">
-    <div class="head rv">
-      <span class="eyebrow hand">good questions</span>
-      <h2>Questions people ask</h2>
-    </div>
-    <div class="faq rv">
-      <details><summary>Is Lumi really free?</summary><p>Yes. Lumi is free with no ads and no account. A few optional extra packs (like Starter accessories, or Lumi Chat groups, photos and voice notes) open with unlock codes in Settings → Friends &amp; gifts → enter a code.</p></details>
+    <div class="faq">
+      <h3>Questions</h3>
+      <details><summary>Is Lumi really free?</summary><p>Yes, with no ads and no account. A few optional extra packs open with unlock codes in Settings → Friends &amp; gifts → enter a code.</p></details>
       <details><summary>Who is Lumi for?</summary><p>Anyone who'd like a little friend on their screen: students, people working long hours, kids and grown-ups. Lumi can be a girl or a boy, grow up from a baby or stay grown-up, and speaks English, Hinglish, Gujarati, Hindi, Marathi and Tamil. Lumi Chat is for ages 13 and up and is off until you turn it on.</p></details>
-      <details><summary>Will it slow down my PC?</summary><p>No. Lumi uses very little CPU, moves less on battery (Battery saver) and calms down when you're away. On older PCs, turn on Light mode in Settings → Moods, diary &amp; seasons for the lightest setup.</p></details>
-      <details><summary>Does Lumi need the internet?</summary><p>No. Everything works offline. Only Lumi Chat, the optional weather and update checks go online.</p></details>
-      <details><summary>What does Stay active do?</summary><p>It keeps your PC awake while you're away, for example during a long download or while you read. After a short wait it gently glides the mouse and/or taps F15, a key nothing uses, so it never changes your text, selection or video (it never presses arrow keys). It never moves while you hold a mouse button. Find it in Settings → Care &amp; health.</p></details>
-      <details><summary>What happens if I forget to feed <span class="g" data-boy="him">her</span>?</summary><p><span class="g" data-boy="He">She</span> gets hungry and may catch a cold; medicine and a blanket fix that. With Real life off (Settings → Care &amp; health → Life), <span class="g" data-boy="his">her</span> tummy stops at 5% and <span class="g" data-boy="he">she</span> can never starve. With Real life on, <span class="g" data-boy="he">she</span> can pass away if hungry for too long (only while your PC is on).</p></details>
-      <details><summary>How do I hide <span class="g" data-boy="him">her</span> for a while?</summary><p>Press <kbd>Ctrl+Alt+L</kbd>, or use the tray icon by the clock. <span class="g" data-boy="He">She</span> also stays quiet during calls (Teams, Zoom, Meet…) and your quiet hours.</p></details>
-      <details><summary>How do I keep my Lumi safe when I change PCs?</summary><p>Settings → Backup &amp; help → back up, then restore on the new PC. A weekly automatic backup is also kept in Documents\Lumi\Backups, and a safety copy is saved before any restore.</p></details>
-      <details><summary>How do I uninstall?</summary><p>Settings → Backup &amp; help → Uninstall Lumi, or uninstall it like any app from Windows Settings. We'd love to hear why on the <a href="bye/">goodbye page</a>.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ final CTA + developer ============ -->
-<section style="padding-top:20px">
-  <div class="wrap">
-    <div class="cta rv">
-      <div class="txt">
-        <h2>Ready to meet Lumi?</h2>
-        <p>Your new desk buddy is one click away.</p>
-        <div class="ctas">
-          <a class="btn white" href="https://apps.microsoft.com/detail/9PJQM8C74700" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg>Windows</a>
-          <a class="btn white" href="#mac"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#laptop"/></svg>Mac</a>
-        </div>
-      </div>
-      <div class="duo"><img src="img/girl-excited.png" alt="" loading="lazy"><img src="img/boy-excited.png" alt="" loading="lazy"></div>
-    </div>
-    <div class="about card rv">
-      <img src="https://github.com/divijmodi.png?size=200" alt="Divij P. Modi" width="96" height="96" loading="lazy">
-      <div>
-        <span class="hand" style="font-size:1.3rem;color:var(--coral)">about the developer</span>
-        <h2>Divij P. Modi</h2>
-        <p>I'm a student who designs and builds Lumi on my own: the art, the feelings, the chat server and everything in between.</p>
-        <div class="ctas"><a class="btn sm" href="https://divijmodi.github.io/divijmodiportfolio/" target="_blank" rel="noopener">View my portfolio</a><a class="btn sm ghost" href="https://github.com/divijmodi" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>GitHub</a></div>
-      </div>
+      <details><summary>Will it slow down my PC?</summary><p>No. Lumi uses very little CPU, moves less on battery and calms down when you're away. On older PCs, turn on Light mode in Settings → Moods, diary &amp; seasons.</p></details>
+      <details><summary>What does Stay active do?</summary><p>It keeps your PC awake while you're away. After a short wait it gently glides the mouse and/or taps F15, a key nothing uses, so it never changes your text, selection or video. It never presses arrow keys and never moves while you hold a mouse button. Settings → Care &amp; health.</p></details>
+      <details><summary>What if I forget to feed her?</summary><p>She gets hungry and may catch a cold; medicine and a blanket fix it. With Real life off her tummy stops at 5% and she can never starve. With Real life on she can pass away if hungry too long (only while your PC is on).</p></details>
+      <details><summary>How do I hide her for a while?</summary><p>Press Ctrl+Alt+L, or use the tray icon by the clock. She also stays quiet during calls and your quiet hours.</p></details>
+      <details><summary>How do I move to a new PC?</summary><p>Settings → Backup &amp; help → back up, then restore on the new PC. A weekly backup is also kept in Documents\Lumi\Backups.</p></details>
+      <details><summary>How do I uninstall?</summary><p>Settings → Backup &amp; help → Uninstall Lumi, or uninstall it like any app. We'd love to hear why on the <a href="bye/">goodbye page</a>.</p></details>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <a class="dev" href="https://divijmodi.github.io/divijmodiportfolio/" target="_blank" rel="noopener">
-    <img src="https://github.com/divijmodi.png?size=120" alt="" width="56" height="56" loading="lazy">
-    <span><small>designed &amp; developed by</small><b>Divij P. Modi</b><em>portfolio &amp; other projects</em></span>
-  </a>
-  <span class="madewith hand">made with love for anyone who needs a little friend</span>
-  <div class="flinks">
-    <a href="tour/">Guided tour</a><a href="#download">Download</a><a href="privacy/">Privacy</a><a href="https://github.com/divijmodi/Lumi/releases">Releases</a><a href="https://github.com/divijmodi/Lumi">GitHub</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=divijmodi28@gmail.com&amp;su=Lumi" target="_blank" rel="noopener" title="or copy: divijmodi28@gmail.com">Contact</a><a href="bye/">Leaving us?</a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="fmain">
+      <div class="fbrand"><img src="img/logo-192.png" alt="" width="48" height="48"><div><b>Lumi</b><span>made with love for anyone who needs a little friend</span></div></div>
+      <a class="fdev" href="https://divijmodi.github.io/divijmodiportfolio/" target="_blank" rel="noopener"><img src="https://github.com/divijmodi.png?size=120" alt="" width="44" height="44" loading="lazy"><span><small>designed &amp; built by</small>Divij P. Modi</span></a>
+    </div>
+    <div class="flinks">
+      <a href="tour/">Guided tour</a><a href="#get">Download</a><a href="privacy/">Privacy</a><a href="https://github.com/divijmodi/Lumi/releases">Releases</a><a href="https://github.com/divijmodi/Lumi">GitHub</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=divijmodi28@gmail.com&amp;su=Lumi" target="_blank" rel="noopener">Contact</a><a href="bye/">Leaving us?</a>
+    </div>
+    <p class="fsmall">Lumi v2.1.1 · © 2026 Divij P. Modi</p>
   </div>
-  Lumi v2.1.1 · © 2026 Divij P. Modi
 </footer>
-
-<div id="walker" title="pat me!" aria-hidden="true"><div class="say">hi!</div><div class="spr"></div></div>
 </body>
 </html>

@@ -85,3 +85,47 @@ ul.dots li::marker{color:var(--coral)}
 @media (max-width:520px){.chnav a{max-width:100%;flex:1}}
 .tlayout>main,.cg>*,.ct,.demo{min-width:0}
 .ct p,.ct li{overflow-wrap:anywhere}
+
+/* ===== the new look: bold coral header, soft white cards, one colour per chapter ===== */
+.tourpage{background:#FFF6EE}
+.tourpage .tprog{z-index:130}
+.tourpage .thero{position:relative;overflow:hidden;max-width:none;margin:0 0 50px;padding:130px 22px 70px;background:#E4572E;color:#fff;text-align:left;border-radius:0 0 48px 48px}
+.tourpage .thero .wrap{position:relative;z-index:2;max-width:1180px}
+.tourpage .thero .eyebrow{color:#fff;opacity:.9;font-size:1.8rem}
+.tourpage .thero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:.98;max-width:780px;letter-spacing:-.02em}
+.tourpage .thero .lead{color:rgba(255,255,255,.92);margin:0 0 22px;max-width:620px}
+.tourpage .tmeta{justify-content:flex-start}
+.tourpage .thero .chip{border:0;background:rgba(255,255,255,.2);color:#fff}
+.tourpage .thero .chip .i{color:#fff}
+.tourpage .thero .chip.on{background:#fff;color:#E4572E}
+.tourpage .golden{background:rgba(255,255,255,.16);color:#fff;margin-left:0}
+.therolumi{position:absolute;right:clamp(-40px,4vw,80px);bottom:-10px;height:clamp(200px,34vw,388px);width:auto;z-index:1;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5%);mask-image:linear-gradient(to bottom,transparent 0,#000 5%);filter:drop-shadow(0 20px 24px rgba(0,0,0,.25))}
+@media (max-width:820px){.therolumi{opacity:.22;right:-60px}}
+.tourpage .toc a.on{background:#fff;box-shadow:0 6px 16px -10px rgba(110,50,30,.5)}
+.tourpage .toc a.on .n{background:#E4572E}
+.tourpage .ch{border-bottom:0;padding:40px 0 70px}
+.tourpage .chh .num{border-radius:50%;transform:none;box-shadow:none;background:var(--cc,#E4572E)}
+.tourpage .chh h2{font-size:clamp(1.8rem,3.6vw,2.8rem);letter-spacing:-.02em}
+.tourpage .ct h3{color:var(--cc,#E4572E)}
+.tourpage .how li:before{background:var(--cc,#E4572E);color:#fff}
+.tourpage .tip{background:#fff;box-shadow:0 10px 24px -16px rgba(110,50,30,.45)}
+.tourpage .path span{background:#FFE6D6}
+.tourpage .hc,.tourpage .card{border:0;box-shadow:0 10px 24px -16px rgba(110,50,30,.45)}
+.tourpage .faces figure{border:0;box-shadow:0 10px 24px -16px rgba(110,50,30,.45)}
+.tourpage .wide{border:0}
+.tourpage .keys4 div{border:0;background:#fff;box-shadow:0 8px 20px -16px rgba(110,50,30,.45)}
+.tourpage .chnav .btn{background:#2B1A12;color:#fff !important;box-shadow:none;border-radius:999px}
+.tourpage .chnav .btn.ghost{background:#fff;color:#2B1A12 !important;border:0;box-shadow:0 8px 20px -14px rgba(110,50,30,.5)}
+.tourpage .done{background:#E4572E;color:#fff}
+.tourpage .done p{color:rgba(255,255,255,.9)}
+.tourpage .done .btn{background:#fff;color:#2B1A12 !important;box-shadow:none;border-radius:999px}
+.tourpage .done .btn.ghost{background:transparent;color:#fff !important;border:2px solid #fff}
+.tourpage #start{--cc:#E4572E}.tourpage #home{--cc:#F08A24}.tourpage #care{--cc:#E0892A}.tourpage #feelings{--cc:#D6457A}.tourpage #life{--cc:#2E9B6A}
+.tourpage #mochi{--cc:#C77A2E}.tourpage #wardrobe{--cc:#D94C8C}.tourpage #games{--cc:#E3A21A}.tourpage #chat{--cc:#1F74E8}.tourpage #exam{--cc:#E8466F}
+.tourpage #focus{--cc:#0C8C69}.tourpage #helpers{--cc:#1E8FB8}.tourpage #music{--cc:#6A4CF0}.tourpage #stay{--cc:#B8860B}.tourpage #desktop{--cc:#7A5E50}
+.tourpage #seasons{--cc:#E4572E}.tourpage #settings{--cc:#4B5563}.tourpage #languages{--cc:#2E9B6A}.tourpage #next{--cc:#6A4CF0}
+.tourpage .toc{top:84px}
+@media (max-width:900px){.tourpage .toc{top:66px}}
+.tourpage footer{background:#2B1A12;color:#CDB9AC;margin-top:40px}
+.tourpage footer .dev{background:rgba(255,255,255,.06);border:0}
+.tourpage footer .dev b{color:#fff}
