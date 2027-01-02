@@ -310,3 +310,22 @@ html{scrollbar-color:#E4572E #FFE6D6;scrollbar-width:thin}
 .jspot{background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,0) 70%)}
 .topbar.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:#FFF6EE}
 .journey.off .jlumi,.journey.off .jshadow,.journey.off .prop .gc,.journey.off .gc-eq i,.journey.off .jhint:after{animation-play-state:paused}
+
+/* ===== phone menu ===== */
+.menubtn{display:none;width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:inherit;place-items:center;cursor:pointer}
+.topbar.solid .menubtn{background:rgba(43,26,18,.07)}
+.menubtn span{position:relative;display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:background .2s}
+.menubtn span:before,.menubtn span:after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s}
+.menubtn span:before{transform:translateY(-6px)}.menubtn span:after{transform:translateY(6px)}
+.topbar.open .menubtn span{background:transparent}
+.topbar.open .menubtn span:before{transform:rotate(45deg)}.topbar.open .menubtn span:after{transform:rotate(-45deg)}
+.tlinks .mob{display:none}
+@media (max-width:900px){
+  .menubtn{display:grid}
+  .topbar .tlinks{display:none;position:absolute;left:12px;right:12px;top:calc(100% + 6px);flex-direction:column;gap:2px;margin:0;background:#fff;color:#2B1A12;border-radius:24px;padding:10px;box-shadow:0 24px 50px -20px rgba(0,0,0,.45)}
+  .topbar.open .tlinks{display:flex}
+  .topbar .tlinks a{opacity:1;padding:14px 16px;font-size:1.08rem;border-radius:16px}
+  .topbar .tlinks a:hover,.topbar .tlinks a[aria-current]{background:#FFF0E6}
+  .tlinks .mob{display:block}
+  .getbtn{display:none}
+}

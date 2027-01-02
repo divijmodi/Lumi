@@ -124,6 +124,18 @@
     w.addEventListener('click', () => { heartsOn(w, 6); talk('hehe :)', 1500); pause = 1600; });
   }
 
+  /* ---- phone menu: the three-line button opens every link ---- */
+  function menu() {
+    const bar = document.querySelector('.topbar'), b = bar && bar.querySelector('.menubtn');
+    if (!b) return;
+    const set = o => { bar.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); };
+    b.addEventListener('click', e => { e.stopPropagation(); set(!bar.classList.contains('open')); });
+    bar.querySelectorAll('.tlinks a').forEach(a => a.addEventListener('click', () => set(false)));
+    document.addEventListener('click', e => { if (!bar.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    addEventListener('resize', () => { if (innerWidth > 900) set(false); });
+  }
+
   /* ---- little helpers for demos ---- */
   function bubble(host, text, ms = 2600) {
     let b = host.querySelector(':scope > .bubble');
@@ -149,6 +161,7 @@
     }));
     document.querySelectorAll('.gswitch button').forEach(b => b.addEventListener('click', () => setGender(b.dataset.g)));
     applyGender();
+    menu();
     reveal();
     walker();
   });
