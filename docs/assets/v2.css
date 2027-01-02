@@ -300,3 +300,13 @@ html{scrollbar-color:#E4572E #FFE6D6;scrollbar-width:thin}
 ::-webkit-scrollbar-thumb{background:linear-gradient(#FF8A65,#E4572E);border-radius:999px;border:3px solid #FFEFE3}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(#FF7A50,#C94A22)}
 .scrollprog{position:fixed;left:0;top:0;height:4px;z-index:120;width:100%;transform-origin:0 50%;transform:scaleX(var(--sp,0));background:linear-gradient(90deg,#FFD166,#FF8A65,#E4572E);pointer-events:none}
+
+/* ===== lighter: no live blur, no filters on moving things, animations pause off screen ===== */
+.prop .gc{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 18px 30px -16px rgba(0,0,0,.4);will-change:transform}
+.prop.far .gc{filter:none;opacity:.7}
+.prop{will-change:transform}
+.jlumi img,.llumi img{filter:none}
+.jlumi{will-change:transform}
+.jspot{background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,0) 70%)}
+.topbar.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:#FFF6EE}
+.journey.off .jlumi,.journey.off .jshadow,.journey.off .prop .gc,.journey.off .gc-eq i,.journey.off .jhint:after{animation-play-state:paused}

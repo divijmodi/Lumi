@@ -78,10 +78,10 @@
     if (!still) {
       props.forEach((el, k) => {
         const d = DEPTH[(phone.matches ? PHONE_SLOTS : SLOTS)[k].d];
-        el.style.setProperty('--px', (mx * -30 * d).toFixed(1));
-        el.style.setProperty('--py', (my * -24 * d + (t - .5) * -90 * d).toFixed(1));
+        el.style.setProperty('--px', (mx * -30 * d).toFixed(0));
+        el.style.setProperty('--py', (my * -24 * d + (t - .5) * -90 * d).toFixed(0));
       });
-      word.style.setProperty('--wx', ((t - .5) * -80).toFixed(1));
+      word.style.setProperty('--wx', ((t - .5) * -80).toFixed(0));
     }
   }
   $$('.jmenu button').forEach(b => b.addEventListener('click', () => {
@@ -133,7 +133,7 @@
   /* ---------- loop ---------- */
   let queued = false;
   const sp = document.querySelector(".scrollprog");
-  function frame() { queued = false; const de = document.documentElement; sp.style.setProperty("--sp", (de.scrollTop / Math.max(1, de.scrollHeight - innerHeight)).toFixed(4)); const r = journey.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drawJourney(); drawTop(); }
+  function frame() { queued = false; const de = document.documentElement; const jr = journey.getBoundingClientRect(); journey.classList.toggle("off", jr.bottom < 0 || jr.top > innerHeight); sp.style.setProperty("--sp", (de.scrollTop / Math.max(1, de.scrollHeight - innerHeight)).toFixed(4)); const r = journey.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drawJourney(); drawTop(); }
   function kick() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);

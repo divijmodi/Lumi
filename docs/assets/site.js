@@ -27,7 +27,7 @@
 
   /* ---- girl / boy: one switch for the whole site ---- */
   const listeners = [];
-  let gender = store.get('gender', 'girl') === 'boy' ? 'boy' : 'girl';
+  let gender = 'girl';   // every visit starts with the girl; the switch changes it for this visit only
   /* she / her -> he / his / him, for any text marked data-gx */
   const OBJ = /\bhis(?=[.,!?;:)]|\s*$|\s+(?:to|for|in|on|up|a|an|the|and|or|when|while|if|with|every|again|back|off|out|over|some|something|medicine|dressed|about|at|by|from|into|once|too|so|anything|everything|yourself|first|right|any|more|less|how|what|that|this)\b)/g;
   function boyify(t) {
@@ -59,7 +59,7 @@
     document.querySelectorAll('.gswitch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gender));
     listeners.forEach(f => { try { f(gender); } catch (e) { console.error(e); } });
   }
-  function setGender(g) { gender = g === 'boy' ? 'boy' : 'girl'; store.set('gender', gender); applyGender(); }
+  function setGender(g) { gender = g === 'boy' ? 'boy' : 'girl'; applyGender(); }
 
   /* ---- hearts ---- */
   function hearts(x, y, parent = document.body, n = 6) {
